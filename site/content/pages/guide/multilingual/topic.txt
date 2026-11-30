@@ -165,8 +165,15 @@ Summary: Serve the same page tree in several languages. A translation is one mor
 
     Changing a translated slug in the admin adds such a rule for you.
 
+    ## Collections
+
+    Collection items translate like pages: `item.en.txt` next to
+    `item.txt`, a tab per language on the item form, and
+    `collection()` returns the current language. Fields that are the same
+    everywhere get `translate: false` in `_collection.yaml` — the `people`
+    collection marks names, photo and e-mail that way.
+
     ## Not yet
 
-    Collections are single-language, and a block body is translated as a
-    whole. The full reference is
+    A block body is translated as a whole. The full reference is
     `vendor/lexislav/station0/docs/multilingual.md`.
