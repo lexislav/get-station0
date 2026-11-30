@@ -7,6 +7,9 @@ fields:
     min: 1
     max: 4
     step: 1
+    # translate: false (station0 >= 0.13) = one value for every language;
+    # a translation takes it from the default page's gallery block.
+    translate: false
   images:
     type: list
     label: Images
@@ -14,6 +17,9 @@ fields:
       src:
         type: image
         label: Image
+        # Shared photos: a translation keeps the default gallery's images
+        # (same order) and translates only caption and alt text.
+        translate: false
       caption:
         type: text
         label: Caption

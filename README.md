@@ -787,7 +787,20 @@ fields:
   photo: { type: image, label: Photo, translate: false }      # one value for all
 ```
 
-A block body is still translated as a whole. The demo's `/guide/multilingual` walks through all of it. Details: [docs/multilingual.md](https://github.com/lexislav/station0/blob/main/docs/multilingual.md).
+**Blocks** *(station0 ≥ 0.13)* can share fields too: `translate: false` in a block's `schema.yaml`. A translated block takes those fields from the default page's block at the same position (same type). In a list, a `translate: false` subfield makes the list follow the default — the demo's gallery shares its photos and translates only captions and alt text; a photo added later appears in every language. On a translation tab these fields are read-only. Keep the block order of a translation the same as the original.
+
+```yaml
+# site/templates/blocks/gallery/schema.yaml
+images:
+  type: list
+  item:
+    src: { type: image, label: Image, translate: false }    # shared photos
+    alt: { type: text, label: Alt text }                    # per language
+```
+
+**Browser language** *(station0 ≥ 0.13)*: `"languageDetect" => true` sends a first visit of `/` to the home page in the visitor's preferred language (302, `Vary: Accept-Language`). Clicks from the site's own language switcher are never redirected. Off by default; a cache in front of the site must respect `Vary`.
+
+Translators get a "Not translated: <language>" filter above the page tree and "Start from the default text" on a translated tab. The demo's `/guide/multilingual` walks through all of it. Details: [docs/multilingual.md](https://github.com/lexislav/station0/blob/main/docs/multilingual.md).
 
 ### Plugins
 

@@ -359,7 +359,12 @@ link fields go through `url()` too *(≥ 0.11.1)*: external URLs, `/media`,
   `item.txt`. `collection()` / `collection_item()` follow the current
   language ("404" fallback leaves untranslated items out). In tasks:
   `$task->collections()->in('en')`.
-- A block body is translated as a whole.
+- Blocks *(≥ 0.13)*: `translate: false` in `schema.yaml` — taken from the
+  default body's block at the same index and type; a list with a shared
+  subfield follows the default list (gallery: shared `src`, translated
+  `alt` / `caption`). Keep block order equal across languages.
+- `"languageDetect" => true` *(≥ 0.13)*: `/` → 302 to the best
+  `Accept-Language` match (not for clicks from the site itself).
 
 ## Plugins *(≥ 0.10, experimental)*
 
