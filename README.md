@@ -778,7 +778,16 @@ fields:
 
 **Redirects.** A rule in `_redirects.yaml` without `lang` matches in every language and sends visitors to the target in their own language. `lang: en` limits a rule to English requests; its `from` and `to` are then English public paths without the prefix. Changing a translated slug in the admin adds such a rule automatically, and the 404 log keeps each miss's language prefix.
 
-Collections are single-language for now, and a block body is translated as a whole. The demo's `/guide/multilingual` walks through all of it. Details: [docs/multilingual.md](https://github.com/lexislav/station0/blob/main/docs/multilingual.md).
+**Collections** *(station0 ≥ 0.12)* translate the same way: `site/content/collections/people/ada-novak/item.en.txt` next to `item.txt`, and a tab per language on the item form. `collection()`, `collection_item()` and `render_collection_item()` return the current language with no template changes. Fields that are the same in every language get `translate: false` in `_collection.yaml`; `Sort` is always shared. In `"404"` fallback mode an item without a translation is left out of `collection()` in that language.
+
+```yaml
+# _collection.yaml
+fields:
+  role:  { type: text, label: Role }                          # translated
+  photo: { type: image, label: Photo, translate: false }      # one value for all
+```
+
+A block body is still translated as a whole. The demo's `/guide/multilingual` walks through all of it. Details: [docs/multilingual.md](https://github.com/lexislav/station0/blob/main/docs/multilingual.md).
 
 ### Plugins
 

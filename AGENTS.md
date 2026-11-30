@@ -240,6 +240,8 @@ fields:
   `item.extra.<field>`, `render_collection_item(item)` for the body.
 - Items have `Status` / `PublishAt` / `ExpireAt` like pages; only live items
   are returned.
+- Multilingual sites *(≥ 0.12)*: translations in `<slug>/item.en.txt`; mark
+  language-independent fields `translate: false` (see Languages).
 - **Computed title** *(≥ 0.10)*: `title: {from: "{brand} – {model}", input: readonly | editable | hidden}`.
   Placeholders = fields, `{slug}`, `{collection}`; separators next to empty
   fields are dropped. The result is stored in `Title:` on save. After adding
@@ -352,7 +354,12 @@ link fields go through `url()` too *(≥ 0.11.1)*: external URLs, `/media`,
 - Redirect rules without `lang` match the folder path in every language;
   `lang: en` scopes a rule to English requests (`from` / `to` are then
   English public paths without the prefix; not with `force`).
-- Collections are single-language; a block body is translated as a whole.
+- Collections *(≥ 0.12)*: `item.en.txt` next to `item.txt`, merged the same
+  way; `Sort` and `_collection.yaml` fields with `translate: false` come from
+  `item.txt`. `collection()` / `collection_item()` follow the current
+  language ("404" fallback leaves untranslated items out). In tasks:
+  `$task->collections()->in('en')`.
+- A block body is translated as a whole.
 
 ## Plugins *(≥ 0.10, experimental)*
 
