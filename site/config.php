@@ -24,6 +24,7 @@ return function (
         //     "en" => ["label" => "English", "locale" => "en_GB"],
         // ],
         // "languageFallback" => "404",  // '404' | 'content' (untranslated pages show the default text)
+        // "languageDetect" => true,     // station0 >= 0.13: send first visits of / to the browser's language
 
         // Admin UI language (station0 >= 0.5). Shipped translations: 'en', 'cs'.
         // Unknown locales and missing keys fall back to the English base.

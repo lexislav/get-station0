@@ -173,7 +173,18 @@ Summary: Serve the same page tree in several languages. A translation is one mor
     everywhere get `translate: false` in `_collection.yaml` — the `people`
     collection marks names, photo and e-mail that way.
 
-    ## Not yet
+    ## Blocks
 
-    A block body is translated as a whole. The full reference is
-    `vendor/lexislav/station0/docs/multilingual.md`.
+    Block fields can be shared too. The `gallery` block marks its
+    photos `translate: false`: a translated page keeps the same photos in
+    the same order and translates only captions and alt text. On the
+    translation tab the photos are read-only. Blocks are matched by
+    position, so keep the order the same in every language.
+
+    ## Browser language
+
+    `"languageDetect" => true` in `site/config.php` sends a first visit of
+    `/` to the home page in the visitor's preferred language. Clicks from
+    the language switcher are never redirected.
+
+    The full reference is `vendor/lexislav/station0/docs/multilingual.md`.
