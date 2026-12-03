@@ -3,9 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}{{ app.name }}{% endblock %}</title>
+    {# The SEO plugin writes <title> and hreflang for pages (status 200);
+       these are the fallback for error / sign-in pages and for sites
+       without the plugin. station0 >= 0.15 #}
+    {% set seoPage = (seo.title ?? false) and page is defined and page and (status ?? 200) == 200 %}
+    {% if not seoPage %}<title>{% block title %}{{ app.name }}{% endblock %}</title>{% endif %}
     <link rel="stylesheet" href="/assets/site.css">
-    {% if page is defined and page %}{% for l in translations(page) %}
+    {% if not (seo is defined) and page is defined and page %}{% for l in translations(page) %}
     <link rel="alternate" hreflang="{{ l.code }}" href="{{ app.baseUrl ~ l.url }}">
     {% endfor %}{% endif %}
     {# Tags from plugins (SEO …); empty while no plugin contributes. station0 >= 0.14 #}

@@ -80,6 +80,7 @@ built with, and **`/guide`** walks through all of them in order.
 | `/guide` | `guide` | A stream of `topic` pages, one per feature; lists them with `page_fields()` |
 | `/guide/visibility/…` | `page` | Draft, scheduled, expired, archived, unlisted, nav-hidden pages, `Cascade: false` |
 | `/guide/media` | `topic` | Page-local images, `thumb` / `thumb_srcset`, Markdown images |
+| `/guide/seo` | `topic` | The SEO plugin: head tags, page fields, sitemap, robots.txt / AI policy |
 | `/guide/multilingual` | `topic` | Translations, `translate: false`, translated slugs, `t()`, per-language redirects |
 | `/work` | `blocks` | The page builder — one block of every type |
 | `/shop`, `/shop/…` | `shop`, `product` | **Page fields** of every type, a stream, `Group: Shop` |
@@ -809,11 +810,14 @@ Translators get a "Not translated: <language>" filter above the page tree and "S
 ```php
 "plugins" => [
     "redirects" => [],                            // bundled with Station0
+    "seo" => [],                                  // bundled with Station0
     \Acme\Station0Sitemap\Plugin::class => [],   // from a Composer package
 ],
 ```
 
 **Redirects** *(station0 ≥ 0.10.1)*: `"redirects" => []` turns on the bundled redirect manager. When an editor renames a page's slug or moves it in the tree, the old URL and every URL below it get a 301 to the new place automatically. You can add your own rules in `site/content/_redirects.yaml` or in the admin's **Redirects** tab. The tab also has a log of 404s (stored in SQLite) with filters and a suggested target for each path *(station0 ≥ 0.10.2)*, so fixing broken links is one click. Each page's edit form lists the old URLs that lead to it. Details: [docs/redirects.md](https://github.com/lexislav/station0/blob/main/docs/redirects.md).
+
+**SEO** *(station0 ≥ 0.15)*: `"seo" => [...]` writes the page's `<title>`, meta description, canonical URL, Open Graph / X cards and `hreflang` through `{{ head_tags() }}`, and serves `/sitemap.xml` and `/robots.txt`. Editors get a **Search & sharing** section in the page form (description, share title and image, noindex). The sitemap lists only pages search engines may index — no drafts, members-only pages or noindex pages. robots.txt carries an AI crawler policy with two switches: `ai.training` (crawlers that collect pages for model training) and `ai.search` (AI answers that link to the site). Set `indexing` to false on staging. The layout prints its own `<title>` only where the plugin doesn't (error and sign-in pages, or with the plugin off). Details: [docs/seo.md](https://github.com/lexislav/station0/blob/main/docs/seo.md).
 
 A short name loads a plugin bundled with Station0. Plugins can add admin tabs, routes, console commands, panels on the page edit form and *(station0 ≥ 0.14)* their own fields in it, saved with the page.
 

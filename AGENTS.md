@@ -380,6 +380,15 @@ print their tags there (empty without them). Plugins may add their own field
 sections to the page form, stored in front matter under their prefix
 (`Seo_description`); don't name template page fields with a plugin prefix.
 
+Bundled `"seo" => [...]` *(≥ 0.15)* writes `<title>`, description, canonical,
+OG / X cards and hreflang for pages, serves `/sitemap.xml` and `/robots.txt`
+(AI policy `ai.training` / `ai.search`). `layout.twig` prints its own
+`<title>` / hreflang only where the plugin doesn't (`seoPage`); keep the
+`{% block title %}` in templates as that fallback. Page SEO values are the
+`Seo_*` front-matter keys (form section "Search & sharing"); `Metatitle:`
+stays the search title. Don't add a static `public/robots.txt` — it hides
+the generated one. See `vendor/lexislav/station0/docs/seo.md`.
+
 Bundled: `"redirects" => []` *(≥ 0.10.1)* — automatic 301s on slug change /
 move, rules in `site/content/_redirects.yaml` (exact, `{slug}` / `{path*}`
 patterns, regex, 410; `lang:` per language *(≥ 0.11)*), 404 log. Redirect old URLs with a rule there rather
@@ -419,6 +428,7 @@ than with a page or a site action. See
 - `vendor/lexislav/station0/docs/visibility.md` — publication, scheduling, inheritance.
 - `vendor/lexislav/station0/docs/plugins.md` — plugin config and API.
 - `vendor/lexislav/station0/docs/redirects.md` — the redirect manager.
+- `vendor/lexislav/station0/docs/seo.md` — the SEO plugin.
 - `vendor/lexislav/station0/docs/multilingual.md` — languages, translations, slugs.
 - `vendor/lexislav/station0/README.md` — library README (select options, thumbnails, access, actions in depth).
 - `vendor/lexislav/station0/CHANGELOG.md` — what each version added.
