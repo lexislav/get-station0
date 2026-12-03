@@ -16,10 +16,13 @@ Summary: Everything you can do from the terminal — run it from the project roo
     | `user:reset-password <email>` | Sets a new password |
     | `thumbs:clear`, `thumbs:warm` | Deletes / pre-generates thumbnails |
     | `assets:relink [--dry-run]` | Turns old absolute `/media/…` links into bare file names |
+    | `assets:sanitize-svg [--dry-run]` | Cleans SVG files stored by hand |
     | `collections:retitle <name> [--dry-run]` | Rebuilds computed collection titles |
     | `task:list`, `task:run <name> --param=value` | Site [tasks](/guide/tasks) |
     | `plugins:list` | Enabled plugins, their commands and migrations |
     | `redirects:list`, `redirects:test <url>`, `redirects:404` | The [redirects](/guide/redirects) plugin |
+    | `seo:robots`, `seo:sitemap`, `seo:llms [--full]` | What the [SEO](/guide/seo) plugin serves |
+    | `seo:indexnow [path…\|--all] [--dry-run]` | Submits URLs to IndexNow |
 
     ## Running the site locally
 

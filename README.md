@@ -176,7 +176,9 @@ The body: Markdown, or a YAML list of blocks (see below).
 
 Any other key you add (for example `Subtitle: …`) is kept and available in Twig as `page.extra.subtitle`. Keys are case-insensitive and lower-cased on read. For fields that editors should manage, use [page fields](#page-fields).
 
-You can edit these files by hand, commit them, or deploy them with Git. The admin reads and writes the same files.
+You can edit these files by hand, commit them, or deploy them with Git. The admin reads and writes the same files. If a file changes while someone has its edit form open (a hand edit, a `git pull`, a task, another editor), their save is refused instead of overwriting it: the form comes back with their input and offers **Overwrite with my version** or **Reload** *(station0 ≥ 0.15.7)*.
+
+**One URL per page** *(station0 ≥ 0.15.4)*: a page answers on one address only — lower-case, no trailing slash (except `/`), no `//`, on multilingual sites the translated slug. Other spellings (`/Guide/`, `/en/o-nas`) get a single 301 to it, query kept. `/page.html` and `/index.php` are not aliases (404). Templates that link with `url(page)` are already canonical. Details: [docs/routing.md](https://github.com/lexislav/station0/blob/main/docs/routing.md).
 
 Signed-in editors can open pages that are not public yet: they render with a "not public" bar on top. The full visibility reference lives in the library: [docs/visibility.md](https://github.com/lexislav/station0/blob/main/docs/visibility.md).
 
@@ -749,6 +751,9 @@ php vendor/bin/console task:run import-products --file=products.csv --dry_run
 Events: `page.saved`, `page.moved`, `page.deleted`, `collection.item.saved`,
 `collection.item.deleted`. The filter after `:` is a page path (the page and
 everything below it) or a collection name; `*` wildcards work (`page.*`).
+`visibility.changed` *(station0 ≥ 0.15.6)* fires on the first request after a
+scheduled `PublishAt` / `ExpireAt` passed, with `pages` and `items` in the
+payload.
 
 ---
 
@@ -770,7 +775,7 @@ everything below it) or a collection name; `*` wildcards work (`page.*`).
 | `TASKS_RUNNER` | `auto` | How site tasks run in the background: `auto`, `spawn`, `fastcgi`, `inline` |
 | `TASKS_PHP` | | PHP CLI binary for `spawn` (detected when empty) |
 
-The site name (`name`), paths, session settings, [`access`](#members-only-access) and [`plugins`](#plugins) are set in `site/config.php`.
+The site name (`name`), paths, session settings, `httpCache` (see [Deployment](#deployment)), [`access`](#members-only-access) and [`plugins`](#plugins) are set in `site/config.php`.
 
 ### Languages
 
@@ -878,6 +883,8 @@ php vendor/bin/console plugins:list              # enabled plugins, their comman
 php vendor/bin/console redirects:list            # redirects plugin: rules, test a URL, 404 log
 php vendor/bin/console redirects:test /old/path
 php vendor/bin/console redirects:404
+php vendor/bin/console seo:sitemap               # seo plugin: also seo:robots, seo:llms [--full]
+php vendor/bin/console seo:indexnow --all [--dry-run]   # submit every indexable URL to IndexNow (station0 ≥ 0.15.6)
 ```
 
 ---
@@ -918,6 +925,10 @@ location ~ \.php$ {
     fastcgi_pass unix:/run/php/php8.4-fpm.sock;
 }
 ```
+
+**One host, HTTPS:** Station0 already sends one 301 for other spellings of a page path (case, trailing slash, `//`). Choosing `www` or not and redirecting `http` → `https` is the web server's job, before PHP runs — otherwise every page answers on several origins. `public/.htaccess` has the Apache rules commented out; for nginx and proxies that terminate TLS see [docs/routing.md → Host and scheme](https://github.com/lexislav/station0/blob/main/docs/routing.md#host-and-scheme). Keep `BASE_URL` (and the SEO plugin's `canonicalBase`) on the same host and scheme.
+
+**HTTP caching** *(station0 ≥ 0.15.5)*: anonymous page views start no PHP session and are cacheable — `Cache-Control: public, max-age=0, must-revalidate`, `Vary: Cookie`, a `Last-Modified` header and an empty 304 when the page is unchanged, so a CDN or reverse proxy in front of the site revalidates cheaply. Pages with a form (they print `csrf.name` / `csrf.value`) and signed-in visitors get `private, no-store`; in `layout.twig` keep a form inside `{% if visitor.authenticated %}` (as the demo's sign-out button is), or every page turns private. Templates that show the time or outside data: set `"httpCache" => false` in `site/config.php`. Details: [docs/routing.md → HTTP caching](https://github.com/lexislav/station0/blob/main/docs/routing.md#http-caching).
 
 **Security headers:** the admin (`/admin/…`) already sends headers that stop other sites from framing it (`X-Frame-Options`, `Content-Security-Policy: frame-ancestors`, plus `Referrer-Policy` and `X-Content-Type-Options`). Public pages get none from Station0. Add the ones you want in the web server, for example on Apache with `mod_headers`:
 

@@ -44,6 +44,10 @@ Demo: /contact
     {% if st.sent ?? false %}Thanks!{% endif %}
     ```
 
+    Printing the CSRF fields starts a session, so a page with a form is sent
+    as `private, no-store` and never cached publicly (see
+    [Templates](/guide/templates)) *(≥ 0.15.5)*.
+
     ## What the handler gets
 
     `$ctx->input()`, `ip()`, `state()` (session-backed, with `flash()`),
