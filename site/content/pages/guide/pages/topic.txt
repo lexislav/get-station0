@@ -10,7 +10,7 @@ Summary: A page is a directory with one .txt file. The directory tree is the URL
 
     ```
     site/content/pages/
-      page.txt                    → /            (template page)
+      home.txt                    → /            (template home)
       guide/
         guide.txt                 → /guide       (template guide)
         pages/
@@ -57,7 +57,7 @@ Summary: A page is a directory with one .txt file. The directory tree is the URL
 
     ## The body
 
-    The body is either **Markdown** (like the [homepage](/)) or a **YAML list
+    The body is either **Markdown** (like the text under the [homepage](/)'s hero) or a **YAML list
     of blocks** (like this page — see the [page builder](/guide/page-builder)).
     A Markdown body is treated as one `text` block, so a page can switch to
     blocks at any time.

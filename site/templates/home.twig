@@ -1,0 +1,44 @@
+{#
+  The homepage: a full-width hero built from page fields (home.blocks.yaml),
+  then the page body. `fields.hero` is already a /media/… URL.
+#}
+{% extends 'layout.twig' %}
+
+{% block title %}{{ page.metatitle ?? page.title }}{% endblock %}
+
+{% block hero %}
+<section class="hero">
+    <div class="hero__text">
+        {% if fields.eyebrow %}<p class="hero__eyebrow">{{ fields.eyebrow }}</p>{% endif %}
+        <h1 class="hero__claim">{{ fields.claim ?: page.title }}</h1>
+        {% if fields.lead %}<p class="hero__lead">{{ fields.lead }}</p>{% endif %}
+        <p class="hero__actions">
+            <a class="button" href="{{ url('/guide') }}">Read the guide</a>
+            <a class="hero__link" href="{{ app.adminPath }}">Open the admin →</a>
+        </p>
+    </div>
+    {% if fields.hero %}
+        <img class="hero__image" src="{{ fields.hero|thumb(1600) }}"
+             srcset="{{ fields.hero|thumb_srcset([800, 1600]) }}" sizes="100vw"
+             alt="" width="1584" height="672">
+    {% endif %}
+</section>
+
+{% if fields.requirements %}
+<section class="requirements" aria-labelledby="requirements-title">
+    <h2 id="requirements-title" class="requirements__title">What you need</h2>
+    <ul class="requirements__list">
+        {% for r in fields.requirements %}
+        <li><strong>{{ r.label }}</strong>{% if r.detail %}<span>{{ r.detail }}</span>{% endif %}</li>
+        {% endfor %}
+    </ul>
+    <pre class="requirements__install"><code>composer create-project lexislav/get-station0 mysite</code></pre>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block body %}
+<article>
+    <div class="content">{{ content|raw }}</div>
+</article>
+{% endblock %}

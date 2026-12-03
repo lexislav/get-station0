@@ -1,0 +1,25 @@
+# Manifest of the `home` template — the hero is page fields, the body below
+# it stays Markdown / page builder. See /guide/page-fields.
+fields:
+  eyebrow:
+    type: text
+    label: Eyebrow (small line above the claim)
+  claim:
+    type: text
+    label: Claim
+  lead:
+    type: textarea
+    label: Intro
+  hero:
+    type: image
+    label: Hero picture
+  requirements:
+    type: list
+    label: Requirements
+    item:
+      label:
+        type: text
+        label: Requirement
+      detail:
+        type: text
+        label: Detail
