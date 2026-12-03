@@ -109,6 +109,9 @@ Body: Markdown, or a YAML list of blocks.
 {% endblock %}
 ```
 
+`layout.twig` blocks: `title`, `head`, `hero` (full width, above the content
+column — the homepage's `home.twig` uses it) and `body`.
+
 Variables in a page template: `page` (`title`, `metatitle`, `urlPath`, `slug`,
 `template`, `status`, `state`, `isLive`, `listing`, `publishedAt`,
 `publishAt`, `expireAt`, `author`, `updated`, `sort`, `extra`), `content`

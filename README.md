@@ -76,10 +76,11 @@ built with, and **`/guide`** walks through all of them in order.
 
 | URL | Template | Shows |
 |---|---|---|
-| `/` | `page` | Plain Markdown page, page-local image, a map of the demo |
+| `/` | `home` | Hero from **page fields** (claim, picture, requirements), Markdown body, a map of the demo |
 | `/guide` | `guide` | A stream of `topic` pages, one per feature; lists them with `page_fields()` |
 | `/guide/visibility/…` | `page` | Draft, scheduled, expired, archived, unlisted, nav-hidden pages, `Cascade: false` |
 | `/guide/media` | `topic` | Page-local images, `thumb` / `thumb_srcset`, Markdown images |
+| `/guide/plugins` | `topic` | Turning plugins on, `head_tags()`, plugin fields, `plugins:list` |
 | `/guide/seo` | `topic` | The SEO plugin: head tags, page fields, sitemap, robots.txt / AI policy |
 | `/guide/multilingual` | `topic` | Translations, `translate: false`, translated slugs, `t()`, per-language redirects |
 | `/work` | `blocks` | The page builder — one block of every type |
@@ -101,7 +102,7 @@ Every page is a directory under `site/content/pages/`. The directory name is the
 
 ```
 site/content/pages/
-├── page.txt                  → /
+├── home.txt                  → /             (template "home")
 ├── guide/
 │   ├── guide.txt             → /guide         (template "guide")
 │   └── media/
@@ -167,6 +168,8 @@ Page templates are Twig files in `site/templates/`. They usually extend `layout.
 </article>
 {% endblock %}
 ```
+
+`layout.twig` also has a `hero` block — full width, above the content column. The homepage (`home.twig`) fills it with a hero built from page fields: claim, picture and a list of requirements (plus an optional intro), all editable in the admin.
 
 Every page template receives:
 

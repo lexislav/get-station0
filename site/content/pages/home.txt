@@ -1,0 +1,64 @@
+Title: Home
+Status: published
+Metatitle: Flat-file CMS to fit your content, your agents and your audience
+Eyebrow: Station0
+Claim: Flat-file CMS to fit your content, your agents and your audience.
+Hero: hero.jpg
+Seo_description: A flat-file CMS on Slim and Twig. Pages are text files that your editors, your coding agents and Git all share.
+Seo_image: hero.jpg
+Seo_image_alt: A koala, a beaver and a robot around a campfire
+Requirements:
+  - label: PHP 8.4.1+
+    detail: with pdo_sqlite
+  - label: Composer
+    detail: to install and update
+  - label: GD
+    detail: optional, for thumbnails
+  - label: Any web server
+    detail: or php -S to start
+---
+## A site that explains itself
+
+**Station0** is a flat-file CMS built on Slim 4 and Twig 3. Every page of this
+site is a plain text file in `site/content/pages/`, every look is a Twig
+template in `site/templates/`, and the admin at [/admin](/admin) edits the same
+files. No content goes into a database: a small SQLite file holds only
+runtime data — user accounts, member sign-ins, rate limits and the 404 log
+of the [redirects plugin](/guide/redirects).
+
+Each page of this demo explains the feature it is built with, and the
+[Guide](/guide) walks through all of them in order.
+
+## What's where
+
+| Feature | Read about it | See it live |
+|---|---|---|
+| Pages, front matter, templates | [Pages are folders](/guide/pages) | this page — `site/content/pages/home.txt` |
+| Draft, scheduled, expired, hidden pages | [Visibility](/guide/visibility) | [the demo pages](/guide/visibility) |
+| Page builder and block types | [Page builder](/guide/page-builder) | [Page builder](/work) |
+| Typed page fields | [Page fields](/guide/page-fields) | [Shop](/shop), the hero above |
+| Streams (blog, news) | [Streams](/guide/streams) | [Blog](/blog) |
+| Collections (headless content) | [Collections](/guide/collections) | [Studio](/studio), the bar on top |
+| Titles built from fields | [Collections → Titles built from fields](/guide/collections) | the people on [Studio](/studio) |
+| Images and thumbnails | [Media](/guide/media) | [Media](/guide/media) |
+| Tabs in the admin's sidebar | [Admin menu groups](/guide/admin-menu-groups) | [admin](/admin) → Shop, Marketing |
+| Admin users, roles and their limits | [Users and roles](/guide/users-and-roles) | admin → Users |
+| Members-only pages | [Members](/guide/members) | [Members](/members) |
+| Forms | [Forms and site actions](/guide/forms) | [Contact](/contact) |
+| Scripts and hooks | [Tasks](/guide/tasks) | admin → Tasks |
+| Plugins (optional features) | [Plugins](/guide/plugins) | `site/config.php` → `plugins` |
+| Titles, descriptions, sitemap, robots.txt (plugin) | [SEO and sharing](/guide/seo) | [/sitemap.xml](/sitemap.xml), [/robots.txt](/robots.txt) |
+| Redirects (plugin) | [Redirects](/guide/redirects) | [/history](/history), [/old-offer](/old-offer) |
+| Pages and collections in several languages | [Multilingual pages](/guide/multilingual) | off here — turn on `languages` in `site/config.php` |
+| Twig helpers | [Templates](/guide/templates) | every page |
+| Command line | [Console](/guide/console) | your terminal |
+
+## This page
+
+The homepage is the only page whose file sits directly in
+`site/content/pages/` — here `home.txt`, so it uses the `home` template. The
+hero — claim, picture and requirements — is made of **page fields**
+declared in `site/templates/home.blocks.yaml`; edit them in the admin like any
+other field. The picture is `hero.jpg` — also the page's share image (`Seo_image`, see [SEO](/guide/seo)) —, a file in the same folder, served at
+`/media/~/hero.jpg` and resized for each screen (see [Media](/guide/media)).
+This text is the page body, plain **Markdown**.
