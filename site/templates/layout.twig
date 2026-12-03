@@ -8,6 +8,8 @@
     {% if page is defined and page %}{% for l in translations(page) %}
     <link rel="alternate" hreflang="{{ l.code }}" href="{{ app.baseUrl ~ l.url }}">
     {% endfor %}{% endif %}
+    {# Tags from plugins (SEO …); empty while no plugin contributes. station0 >= 0.14 #}
+    {{ head_tags() }}
     {% block head %}{% endblock %}
 </head>
 <body>

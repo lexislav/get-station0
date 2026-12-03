@@ -375,6 +375,11 @@ site — site actions, tasks and templates cover that; plugins are for features
 shared between sites. `php vendor/bin/console plugins:list` shows what is
 enabled; failures are in `writable/logs/app.log` (`Plugin '…' skipped`).
 
+Keep `{{ head_tags() }}` in the `<head>` of `layout.twig` *(≥ 0.14)*: plugins
+print their tags there (empty without them). Plugins may add their own field
+sections to the page form, stored in front matter under their prefix
+(`Seo_description`); don't name template page fields with a plugin prefix.
+
 Bundled: `"redirects" => []` *(≥ 0.10.1)* — automatic 301s on slug change /
 move, rules in `site/content/_redirects.yaml` (exact, `{slug}` / `{path*}`
 patterns, regex, 410; `lang:` per language *(≥ 0.11)*), 404 log. Redirect old URLs with a rule there rather

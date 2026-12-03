@@ -815,7 +815,9 @@ Translators get a "Not translated: <language>" filter above the page tree and "S
 
 **Redirects** *(station0 ≥ 0.10.1)*: `"redirects" => []` turns on the bundled redirect manager. When an editor renames a page's slug or moves it in the tree, the old URL and every URL below it get a 301 to the new place automatically. You can add your own rules in `site/content/_redirects.yaml` or in the admin's **Redirects** tab. The tab also has a log of 404s (stored in SQLite) with filters and a suggested target for each path *(station0 ≥ 0.10.2)*, so fixing broken links is one click. Each page's edit form lists the old URLs that lead to it. Details: [docs/redirects.md](https://github.com/lexislav/station0/blob/main/docs/redirects.md).
 
-A short name loads a plugin bundled with Station0. Plugins can add admin tabs, routes, console commands, and panels on the page edit form. `php vendor/bin/console plugins:list` shows what is enabled. Details: [docs/plugins.md](https://github.com/lexislav/station0/blob/main/docs/plugins.md).
+A short name loads a plugin bundled with Station0. Plugins can add admin tabs, routes, console commands, panels on the page edit form and *(station0 ≥ 0.14)* their own fields in it, saved with the page.
+
+`{{ head_tags() }}` in `site/templates/layout.twig` *(station0 ≥ 0.14)* prints the `<head>` tags plugins contribute (meta, link, JSON-LD). Without such a plugin it prints nothing, so keep it in your layout: a plugin turned on later works without template changes. `php vendor/bin/console plugins:list` shows what is enabled. Details: [docs/plugins.md](https://github.com/lexislav/station0/blob/main/docs/plugins.md).
 
 ---
 
