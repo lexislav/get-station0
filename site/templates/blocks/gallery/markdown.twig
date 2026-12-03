@@ -1,0 +1,8 @@
+{# Markdown version (seo plugin, station0 >= 0.15.2): the originals with
+   their captions, not the thumbnails of the HTML. #}
+{% for image in block.images|default([]) %}
+![{{ image.alt|default(image.caption|default('')) }}]({{ image.src }})
+{% if image.caption|default('') %}*{{ image.caption }}*
+{% endif %}
+
+{% endfor %}

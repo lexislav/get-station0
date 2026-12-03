@@ -1,0 +1,43 @@
+{#
+  The Markdown version of a product page (seo plugin, station0 >= 0.15.3):
+  /shop/<product>.md and /llms-full.txt. Below the plugin's header (title,
+  summary, URL, dates): the page fields, then `content` = the page builder
+  as Markdown. Site paths and /media URLs become absolute.
+#}
+{%- set cat = fields.category ? collection_item('categories', fields.category) : null -%}
+{%- set related = [] -%}
+{%- for r in fields.related|default([]) -%}
+    {%- set p = r.product ? page(r.product) : null -%}
+    {%- if p %}{% set related = related|merge([p]) %}{% endif -%}
+{%- endfor -%}
+{% if fields.subtitle %}*{{ fields.subtitle }}*
+
+{% endif %}
+{% if fields.hero %}![{{ page.title }}]({{ fields.hero }})
+
+{% endif %}
+- Price: {{ fields.price|number_format(2, '.', ' ') }} €
+- Availability: {{ fields.in_stock ? 'in stock' : 'sold out' }}
+{% if cat %}- Category: {{ cat.title }}
+{% endif %}
+
+{{ content }}
+
+{% if fields.specs %}
+## Specifications
+
+| Specification | Value |
+| --- | --- |
+{% for s in fields.specs %}| {{ s.label }} | {{ s.value }} |
+{% endfor %}
+{% endif %}
+
+{% if fields.datasheet %}[Datasheet (PDF)]({{ fields.datasheet }})
+{% endif %}
+
+{% if related %}
+## Related products
+
+{% for p in related %}- [{{ p.title }}]({{ p.urlPath }}) — {{ page_fields(p).price|number_format(2, '.', ' ') }} €
+{% endfor %}
+{% endif %}

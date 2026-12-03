@@ -1,0 +1,9 @@
+{# Markdown version (seo plugin, station0 >= 0.15.2). Site paths become
+   absolute URLs in the page's language. #}
+{% if block.heading %}## {{ block.heading }}
+
+{% endif %}
+{% for f in block.items|default([]) %}
+- **{% if f.link %}[{{ f.title }}]({{ f.link }}){% else %}{{ f.title }}{% endif %}**{% if f.text %}: {{ f.text }}{% endif %}
+
+{% endfor %}

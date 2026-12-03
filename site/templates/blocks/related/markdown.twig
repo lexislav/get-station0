@@ -1,0 +1,14 @@
+{# Markdown version (seo plugin, station0 >= 0.15.2). The HTML is a <nav>,
+   which the automatic conversion leaves out — these links are content. #}
+{% set links = [] %}
+{% for row in block.pages|default([]) %}
+    {% set p = page(row.path) %}
+    {% if p %}{% set links = links|merge([p]) %}{% endif %}
+{% endfor %}
+{% if links %}
+**{{ block.heading|default('Read next') }}**
+
+{% for p in links %}
+- [{{ p.title }}]({{ p.urlPath }})
+{% endfor %}
+{% endif %}

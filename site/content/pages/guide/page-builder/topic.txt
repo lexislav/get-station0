@@ -60,6 +60,7 @@ Demo: /work
     | `person` | `select` filled from a collection (`options_from: collection:people`) |
     | `related` | `list` of `select`s filled from the page tree (`options_from: pages`) |
     | `shared` | embeds an item of the `shared-blocks` collection |
+    | `faq` | `list` of question / answer rows; also FAQ structured data for search engines |
 
     The [Page builder demo](/work) uses every one of them.
 
@@ -75,5 +76,5 @@ Demo: /work
     defaultBlocks: [text]                            # inserted into new pages
     ```
 
-    Here `topic` pages may use six block types, `product` pages four, and the
+    Here `topic` pages may use seven block types, `product` pages four, and the
     `contact` template switches the builder off with `blocks: false`.

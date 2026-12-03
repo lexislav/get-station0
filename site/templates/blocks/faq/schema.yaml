@@ -1,0 +1,18 @@
+# Questions and answers. With the seo plugin (station0 >= 0.15.1) a page
+# with this block also gets FAQPage structured data (JSON-LD) — the plugin
+# reads `items` / `question` / `answer` (option `faq` to rename them).
+label: FAQ
+fields:
+  heading:
+    type: text
+    label: Heading
+  items:
+    type: list
+    label: Questions
+    item:
+      question:
+        type: text
+        label: Question
+      answer:
+        type: textarea
+        label: Answer (Markdown)

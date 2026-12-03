@@ -1,0 +1,11 @@
+{% if block.heading ?? false %}<h2>{{ block.heading }}</h2>{% endif %}
+<div class="faq">
+    {% for item in block.items|default([]) %}
+        {% if item.question ?? false %}
+            <details class="faq__item">
+                <summary>{{ item.question }}</summary>
+                {{ (item.answer ?? '')|markdown }}
+            </details>
+        {% endif %}
+    {% endfor %}
+</div>
