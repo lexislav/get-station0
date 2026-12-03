@@ -113,6 +113,12 @@ return function (
                 //     "fullLimit"   => "2MB",
                 // ],
                 // "markdown" => true,             // /<page>.md + Accept: text/markdown
+                // IndexNow (station0 >= 0.15.6): tell Seznam, Bing, Yandex … right away
+                // when a page is published, renamed, moved or deleted (Google uses the
+                // sitemap). Key: env INDEXNOW_KEY, else generated writable/indexnow.key,
+                // served at /<key>.txt. Never sent from localhost / *.test / *.local or
+                // while indexing is off. After switching it on: console seo:indexnow --all.
+                // "indexnow" => true,             // or ["endpoint" => "https://search.seznam.cz/indexnow"]
             ],
             // \Acme\Station0Sitemap\Plugin::class => [],
         ],
