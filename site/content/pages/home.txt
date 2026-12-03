@@ -1,8 +1,8 @@
 Title: Home
 Status: published
-Metatitle: Station0 — flat-file CMS to fit your agents and your content
+Metatitle: Station0 — flat-file CMS to fit your content, your agents and your audience
 Eyebrow: Station0
-Claim: Flat-file CMS to fit your agents and your content
+Claim: Flat-file CMS to fit your content, your agents and your audience.
 Hero: hero.jpg
 Requirements:
   - label: PHP 8.4.1+
