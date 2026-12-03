@@ -1,0 +1,7 @@
+{# Markdown version (seo plugin, station0 >= 0.15.2): a blockquote with the
+   title in bold; the text is Markdown already. #}
+{% if block.title ?? false %}> **{{ block.title }}**
+>
+{% endif %}
+{% for line in (block.body ?? '')|trim|split("\n") %}> {{ line }}
+{% endfor %}

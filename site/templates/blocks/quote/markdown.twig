@@ -1,0 +1,5 @@
+{# Markdown version (seo plugin, station0 >= 0.15.2). #}
+{% for line in (block.text ?? '')|trim|split("\n") %}> {{ line }}
+{% endfor %}
+{% if block.author %}>
+> — {{ block.author }}{% endif %}

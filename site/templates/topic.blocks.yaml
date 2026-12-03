@@ -6,5 +6,5 @@ fields:
   demo:
     type: text
     label: Live demo (URL path)
-allowedBlocks: [text, callout, features, related, quote, gallery]
+allowedBlocks: [text, callout, features, related, quote, gallery, faq]
 defaultBlocks: [text]

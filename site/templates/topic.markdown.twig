@@ -1,0 +1,6 @@
+{# Markdown version of a Guide page (seo plugin, station0 >= 0.15.3): the
+   live demo link, then the page builder as Markdown (`content`). #}
+{% if fields.demo %}Live demo: [{{ fields.demo }}]({{ fields.demo }})
+
+{% endif %}
+{{ content }}

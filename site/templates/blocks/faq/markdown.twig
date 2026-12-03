@@ -1,0 +1,12 @@
+{# The Markdown version of the block (seo plugin, station0 >= 0.15.2):
+   /page.md, /llms-full.txt. The answer is Markdown already. #}
+{% if block.heading ?? false %}## {{ block.heading }}
+
+{% endif %}
+{% for item in block.items|default([]) %}{% if item.question ?? false %}
+
+### {{ item.question }}
+
+{{ item.answer ?? '' }}
+
+{% endif %}{% endfor %}

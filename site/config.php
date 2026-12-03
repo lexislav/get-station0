@@ -94,6 +94,25 @@ return function (
                 // Google-Extended, CCBot …), search = AI answers with source links
                 // (OAI-SearchBot, PerplexityBot …). Both allowed by default.
                 // "ai" => ["training" => false, "search" => true],
+                // Structured data (JSON-LD, station0 >= 0.15.1): the publisher,
+                // social profiles, site search and template ⇒ schema.org types.
+                // "organization" => ["type" => "Organization", "name" => "Studio", "logo" => "/assets/logo.png",
+                //     "email" => "hello@example.com"],
+                // "social" => ["https://github.com/studio", "https://www.linkedin.com/company/studio"],
+                // "searchUrl" => "/search?q={query}",
+                // "schema" => ["article" => "BlogPosting", "product" => ["type" => "Product",
+                //     "image" => "hero", "map" => ["offers.price" => "price", "offers.priceCurrency" => "EUR"]]],
+                // "faq" => ["block" => "faq"],     // FAQ blocks ⇒ FAQPage; false = off
+                // For AI readers (station0 >= 0.15.2): /llms.txt, /llms-full.txt and
+                // /<page>.md. The intro is edited on the home page.
+                // "llms" => [
+                //     "summary"     => "One sentence about the site.",
+                //     "sections"    => ["/guide" => "Guide", "/blog" => "Blog", "/"],
+                //     "newestFirst" => ["/blog"],
+                //     "fullExclude" => ["login"],
+                //     "fullLimit"   => "2MB",
+                // ],
+                // "markdown" => true,             // /<page>.md + Accept: text/markdown
             ],
             // \Acme\Station0Sitemap\Plugin::class => [],
         ],
