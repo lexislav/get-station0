@@ -168,7 +168,7 @@ Page templates are Twig files in `site/templates/`. They usually extend `layout.
 {% endblock %}
 ```
 
-`layout.twig` also has a `hero` block — full width, above the content column. The homepage (`home.twig`) fills it with a hero built from page fields: claim, intro, picture and a list of requirements, all editable in the admin.
+`layout.twig` also has a `hero` block — full width, above the content column. The homepage (`home.twig`) fills it with a hero built from page fields: claim, picture and a list of requirements (plus an optional intro), all editable in the admin.
 
 Every page template receives:
 
