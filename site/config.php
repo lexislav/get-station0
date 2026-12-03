@@ -72,6 +72,29 @@ return function (
             // or moved, rules in site/content/_redirects.yaml, 404 log.
             // See /guide/redirects and station0 docs/redirects.md.
             "redirects" => [],
+            // SEO (station0 >= 0.15): <title>, meta description, canonical,
+            // Open Graph / X cards, hreflang, /sitemap.xml, /robots.txt with an
+            // AI crawler policy. Per-page fields in the page form ("Search &
+            // sharing"). See /guide/seo and station0 docs/seo.md.
+            "seo" => [
+                // Production origin for canonical / sitemap URLs (default: baseUrl).
+                // "canonicalBase" => "https://example.com",
+                // Staging / preview hosts: noindex everything (or env STATION0_NOINDEX=1).
+                "indexing" => filter_var($_ENV["SEO_INDEXING"] ?? true, FILTER_VALIDATE_BOOLEAN),
+                // "title" => "{title} · {site}",
+                // "titleHome" => "{site} — a flat-file CMS",
+                // "description" => "Default meta description of the site.",
+                // "image" => "/assets/og.jpg",      // default share image (1200×630)
+                // "locale" => "en_GB",              // og:locale (single-language sites)
+                // "twitter" => "@studio",
+                // "verification" => ["google" => "…", "bing" => "…", "seznam" => "…"],
+                // "noindexTemplates" => [],
+                // "sitemapExclude" => [],
+                // AI crawlers: training = model training (GPTBot, ClaudeBot,
+                // Google-Extended, CCBot …), search = AI answers with source links
+                // (OAI-SearchBot, PerplexityBot …). Both allowed by default.
+                // "ai" => ["training" => false, "search" => true],
+            ],
             // \Acme\Station0Sitemap\Plugin::class => [],
         ],
 

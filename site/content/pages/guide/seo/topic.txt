@@ -1,0 +1,54 @@
+Title: SEO and sharing
+Status: published
+Sort: 122
+Demo: /sitemap.xml
+Summary: The bundled seo plugin writes titles, descriptions, canonical URLs and social cards, and serves sitemap.xml and robots.txt with an AI crawler policy.
+Seo_description: How the bundled seo plugin handles titles, descriptions, social cards, sitemap.xml and robots.txt with an AI crawler policy.
+---
+- type: text
+  body: |
+    This site enables the bundled **seo** plugin in `site/config.php`, with
+    its options listed there as comments. A typical production setup:
+
+    ```php
+    'plugins' => [
+        'seo' => [
+            'canonicalBase' => 'https://example.com',
+            'ai' => ['training' => false],
+        ],
+    ],
+    ```
+
+    ## In the head
+
+    `{{ head_tags() }}` in `layout.twig` prints, for every page: the
+    `<title>` (the page's *Meta title*, else its title, then `· site
+    name`), a meta description, robots, an absolute canonical URL,
+    `hreflang` alternates on multilingual sites, and Open Graph / X cards
+    with a share image cropped to 1200×630. View the source of this page to
+    see them. Error and sign-in pages keep the title from their template.
+
+    ## In the page form
+
+    The **Search & sharing** section edits the page's description, share
+    title, description and image, and its *noindex* / *nofollow* switches —
+    optionally for the whole subtree. Admins also get canonical and
+    snippet settings. The values are stored as `Seo_*` lines in the page's
+    front matter. Without a description the plugin takes the page's
+    `Summary`, then the start of its text.
+
+    ## sitemap.xml and robots.txt
+
+    [/sitemap.xml](/sitemap.xml) lists only pages search engines may index:
+    no drafts, scheduled or expired pages, members-only pages or pages
+    marked noindex. [/robots.txt](/robots.txt) keeps crawlers out of the
+    admin and the sign-in page, and carries the AI policy:
+
+    - `ai.training: false` blocks crawlers that collect pages for model
+      training and adds the EU text-and-data-mining reservation.
+    - `ai.search: false` would also block AI answers that link to the site
+      — usually not what you want.
+
+    On staging set `indexing` to false (here: `SEO_INDEXING=false` in
+    `.env`): every response then says *noindex* and robots.txt disallows
+    everything.
