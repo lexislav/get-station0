@@ -390,7 +390,11 @@ OG / X cards and hreflang for pages, serves `/sitemap.xml` and `/robots.txt`
 `{% block title %}` in templates as that fallback. Page SEO values are the
 `Seo_*` front-matter keys (form section "Search & sharing"); `Metatitle:`
 stays the search title. Don't add a static `public/robots.txt` — it hides
-the generated one. See `vendor/lexislav/station0/docs/seo.md`.
+the generated one. `"indexnow" => true` *(≥ 0.15.6)* pings IndexNow
+(Seznam, Bing …) on page saves / renames / moves / deletes and scheduled
+publishing; key from env `INDEXNOW_KEY` or `writable/indexnow.key` (served
+at `/<key>.txt`), never from local hosts; `console seo:indexnow --all`. See
+`vendor/lexislav/station0/docs/seo.md`.
 
 Bundled: `"redirects" => []` *(≥ 0.10.1)* — automatic 301s on slug change /
 move, rules in `site/content/_redirects.yaml` (exact, `{slug}` / `{path*}`

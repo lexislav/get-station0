@@ -5,6 +5,7 @@
 /writable/logs/*
 /writable/db.sqlite
 /writable/thumbs.key
+/writable/indexnow.key
 /public/thumb/
 /public/uploads/*
 !/writable/cache/.gitkeep

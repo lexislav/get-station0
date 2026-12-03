@@ -53,6 +53,22 @@ Seo_description: How the bundled seo plugin handles titles, descriptions, social
     `.env`): every response then says *noindex* and robots.txt disallows
     everything.
 
+    ## Telling search engines right away: IndexNow
+
+    With `'indexnow' => true` the plugin tells Seznam, Bing, Yandex and the
+    other IndexNow engines about a change the moment it is saved: a page
+    published (also on its scheduled date), edited, renamed, moved or
+    deleted — together with its parent listing and, after a rename, the old
+    URLs. Google does not take part; it keeps reading the sitemap.
+
+    The same rule as the sitemap decides: drafts, members-only and noindex
+    pages are never sent, nothing goes out from `localhost` or a `.test`
+    host, and nothing while `indexing` is off. The key comes from
+    `INDEXNOW_KEY` in `.env` or is generated into `writable/indexnow.key`;
+    engines check it at `/<key>.txt`. After switching it on, submit the
+    whole site once with `php vendor/bin/console seo:indexnow --all`.
+    Failures land in `writable/logs/indexnow.log`.
+
     ## Structured data
 
     Every indexable page also carries one JSON-LD graph: the site
@@ -93,6 +109,10 @@ Seo_description: How the bundled seo plugin handles titles, descriptions, social
         Only if you let them. Set `'ai' => ['training' => false]` and the
         training crawlers are blocked in robots.txt; AI search and answers
         with links to your site keep working.
+    - question: Does IndexNow help with Google?
+      answer: |
+        No — Google ignores it and relies on `sitemap.xml` and its
+        `lastmod` dates. IndexNow matters for Seznam and Bing.
     - question: Can I see what an AI reader gets?
       answer: |
         Open any page with `.md` at the end of its URL, or
