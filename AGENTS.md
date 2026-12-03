@@ -343,6 +343,8 @@ php vendor/bin/console task:run <name> --param=value --flag
 ```
 
 Hooks: `'on' => ['page.saved:/blog', 'collection.item.*:products']`.
+Scheduled publishing / expiry: `'on' => ['visibility.changed']` *(≥ 0.15.6)*
+(`$task->event('pages')`, `$task->event('items')`).
 
 ## Languages *(≥ 0.11)*
 
@@ -428,6 +430,13 @@ than with a page or a site action. See
   `action_state()`.
 - **Gate a section:** `Access: members` on the section's root page and
   `access.loginPath` in config.
+- **Links:** build them with `url(page)` — every page has one canonical URL
+  (lower-case, no trailing slash) and other spellings cost a 301 *(≥ 0.15.4)*.
+- **Forms and caching:** printing `csrf.name` / `csrf.value` starts a session
+  and makes the page `private, no-store` *(≥ 0.15.5)*. Fine on a form page;
+  in `layout.twig` wrap such a form in `{% if visitor.authenticated %}`.
+  Output that changes without a content change (time, outside data) needs
+  `"httpCache" => false` in `site/config.php`.
 
 ## Verify your work
 
@@ -444,6 +453,7 @@ than with a page or a site action. See
 
 - [README.md](README.md) — full, human-oriented guide (same topics, more examples).
 - `vendor/lexislav/station0/docs/visibility.md` — publication, scheduling, inheritance.
+- `vendor/lexislav/station0/docs/routing.md` — canonical URLs (301s), host / HTTPS rules, HTTP caching and sessions.
 - `vendor/lexislav/station0/docs/plugins.md` — plugin config and API.
 - `vendor/lexislav/station0/docs/redirects.md` — the redirect manager.
 - `vendor/lexislav/station0/docs/seo.md` — the SEO plugin.

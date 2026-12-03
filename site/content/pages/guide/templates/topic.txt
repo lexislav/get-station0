@@ -54,6 +54,23 @@ Summary: Twig templates in site/templates/, the variables every page gets, and t
     `<!-- block:<type> render error -->` and the error goes to
     `writable/logs/app.log` (with `DEBUG=true` also into the comment).
 
+    ## HTTP caching
+
+    An anonymous visitor reading a page gets no session cookie, and the page
+    is cacheable *(≥ 0.15.5)*: `Cache-Control: public, max-age=0,
+    must-revalidate`, a `Last-Modified` header and an empty **304** when the
+    browser's copy is still current. `Last-Modified` follows the page, every
+    page and item the render read, the templates and the last cache flush,
+    so a save in the admin shows up at once.
+
+    Printing `{{ csrf.name }}` / `{{ csrf.value }}` starts a session and
+    makes the page `private, no-store`. That is right for a form page, but
+    in `layout.twig` keep such a form inside `{% if visitor.authenticated %}`
+    — like this site's *Sign out* button — or every page turns private.
+    A template that shows the current time or outside data: set
+    `'httpCache' => false` in `site/config.php`, or run `cache:clear` when
+    the data changes.
+
     ## Special templates
 
     - `layout.twig` — the base; never offered as a page template.

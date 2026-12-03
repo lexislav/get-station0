@@ -34,6 +34,12 @@ return function (
         // PublishAt, ExpireAt) are stored and read in this zone.
         "timezone" => $_ENV["TIMEZONE"] ?? "Europe/Prague",
 
+        // HTTP caching of public pages (station0 >= 0.15.5). Anonymous page
+        // views get Cache-Control: public, max-age=0, must-revalidate, a
+        // Last-Modified header and a 304 when unchanged. Set false when
+        // templates show the time or outside data (then: no-cache).
+        // "httpCache" => true,
+
         // Admin editor preferences (station0 >= 0.7).
         // blockCollapse: 'remember' (default) | 'expanded' | 'collapsed' —
         // initial collapse state of block editors on the page edit screen.

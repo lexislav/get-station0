@@ -62,6 +62,16 @@ Summary: A page is a directory with one .txt file. The directory tree is the URL
     A Markdown body is treated as one `text` block, so a page can switch to
     blocks at any time.
 
+    ## One URL per page
+
+    Every page answers on exactly one address: lower-case, no trailing slash
+    (except `/`), no `//`. Any other spelling gets a single **301** to it,
+    with the query string kept — try [/Guide/Pages/](/Guide/Pages/).
+    Link with `url(page)` and you never pay that redirect. `/page.html` or
+    `/index.php` are not aliases: they answer 404. Choosing `www` or not and
+    `http` → `https` is the web server's job (README → *Deployment*).
+    *(≥ 0.15.4)*
+
 - type: callout
   tone: tip
   title: Editing by hand
@@ -69,3 +79,8 @@ Summary: A page is a directory with one .txt file. The directory tree is the URL
     You can edit these files in your editor and commit them to Git. After a
     hand edit run `php vendor/bin/console cache:clear` — saving in the admin
     clears the cache by itself.
+
+    If the file changes while someone has its edit form open (your hand
+    edit, a `git pull`, a task, another editor), their save is refused
+    instead of overwriting it: the form comes back with their input and
+    offers **Overwrite with my version** or **Reload** *(≥ 0.15.7)*.

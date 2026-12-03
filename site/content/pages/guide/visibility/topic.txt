@@ -27,7 +27,10 @@ Summary: Draft, published or archived; scheduled from and until a date; listed, 
     - `Listing: unlisted` — only reachable by its URL or `page('/path')`.
 
     Dates are in the site's timezone (`TIMEZONE` in `.env`). The cache
-    expires by itself when a scheduled date passes.
+    expires by itself when a scheduled date passes, and the first request
+    after that moment fires the `visibility.changed` event, so a
+    [task hook](/guide/tasks) or a plugin (the SEO plugin's IndexNow) can
+    react *(≥ 0.15.6)*.
 
     ## Try it
 
