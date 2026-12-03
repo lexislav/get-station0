@@ -7,11 +7,13 @@ Summary: Optional features you switch on in site/config.php — bundled with Sta
   body: |
     A **plugin** is a feature that not every site needs. It is off until
     `site/config.php` lists it, and an unlisted plugin is never loaded — no
-    classes, routes, admin tabs or database tables. This site enables one:
+    classes, routes, admin tabs or database tables. This site enables the
+    two bundled ones:
 
     ```php
     'plugins' => [
         'redirects' => [],  // bundled with Station0
+        'seo' => [ … ],     // bundled, station0 >= 0.15
         // from a Composer package:
         // \Acme\Station0Sitemap\Plugin::class => [],
     ],
@@ -34,15 +36,17 @@ Summary: Optional features you switch on in site/config.php — bundled with Sta
     | Console | commands (`redirects:list` …) |
     | Database | its own SQLite tables (the 404 log) |
 
-    The [redirects plugin](/guide/redirects) uses almost all of these.
+    The [redirects plugin](/guide/redirects) uses almost all of these; the
+    [seo plugin](/guide/seo) fills the `<head>`, adds the *Search & sharing*
+    section to the page form and answers `/sitemap.xml` and `/robots.txt`.
 
     ## Keep `head_tags()` in your layout
 
     `site/templates/layout.twig` prints `{{ head_tags() }}` in its `<head>`.
     With no plugin that adds tags it prints nothing. Keep it there anyway: a
-    plugin you turn on later — one that writes the meta description, the
-    canonical link or structured data — then works without touching your
-    templates.
+    plugin you turn on later then works without touching your templates —
+    the [seo plugin](/guide/seo) writes the title, meta description,
+    canonical link and social cards there.
 
     ## Fields from plugins
 

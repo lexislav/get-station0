@@ -1,9 +1,12 @@
 Title: Home
 Status: published
-Metatitle: Station0 — flat-file CMS to fit your content, your agents and your audience
+Metatitle: Flat-file CMS to fit your content, your agents and your audience
 Eyebrow: Station0
 Claim: Flat-file CMS to fit your content, your agents and your audience.
 Hero: hero.jpg
+Seo_description: A flat-file CMS on Slim and Twig. Pages are text files that your editors, your coding agents and Git all share.
+Seo_image: hero.jpg
+Seo_image_alt: A koala, a beaver and a robot around a campfire
 Requirements:
   - label: PHP 8.4.1+
     detail: with pdo_sqlite
@@ -44,6 +47,7 @@ Each page of this demo explains the feature it is built with, and the
 | Forms | [Forms and site actions](/guide/forms) | [Contact](/contact) |
 | Scripts and hooks | [Tasks](/guide/tasks) | admin → Tasks |
 | Plugins (optional features) | [Plugins](/guide/plugins) | `site/config.php` → `plugins` |
+| Titles, descriptions, sitemap, robots.txt (plugin) | [SEO and sharing](/guide/seo) | [/sitemap.xml](/sitemap.xml), [/robots.txt](/robots.txt) |
 | Redirects (plugin) | [Redirects](/guide/redirects) | [/history](/history), [/old-offer](/old-offer) |
 | Pages and collections in several languages | [Multilingual pages](/guide/multilingual) | off here — turn on `languages` in `site/config.php` |
 | Twig helpers | [Templates](/guide/templates) | every page |
@@ -55,6 +59,6 @@ The homepage is the only page whose file sits directly in
 `site/content/pages/` — here `home.txt`, so it uses the `home` template. The
 hero — claim, picture and requirements — is made of **page fields**
 declared in `site/templates/home.blocks.yaml`; edit them in the admin like any
-other field. The picture is `hero.jpg`, a file in the same folder, served at
+other field. The picture is `hero.jpg` — also the page's share image (`Seo_image`, see [SEO](/guide/seo)) —, a file in the same folder, served at
 `/media/~/hero.jpg` and resized for each screen (see [Media](/guide/media)).
 This text is the page body, plain **Markdown**.
