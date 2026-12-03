@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{ lang|default('en') }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {# The SEO plugin writes <title> and hreflang for pages (status 200);
+       these are the fallback for error / sign-in pages and for sites
+       without the plugin. station0 >= 0.15 #}
+    {% set seoPage = (seo.title ?? false) and page is defined and page and (status ?? 200) == 200 %}
+    {% if not seoPage %}<title>{% block title %}{{ app.name }}{% endblock %}</title>{% endif %}
+    <link rel="stylesheet" href="/assets/site.css">
+    {% if not (seo is defined) and page is defined and page %}{% for l in translations(page) %}
+    <link rel="alternate" hreflang="{{ l.code }}" href="{{ app.baseUrl ~ l.url }}">
+    {% endfor %}{% endif %}
+    {# Tags from plugins (SEO …); empty while no plugin contributes. station0 >= 0.14 #}
+    {{ head_tags() }}
+    {% block head %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="{{ url('/') }}">{{ app.name }}</a>
+    {# top_level_pages() = live first-level pages, minus nav-hidden / unlisted ones #}
+    <nav class="site-nav">
+        {% for p in top_level_pages() %}
+            <a href="{{ url(p) }}"{% if page is defined and (page.urlPath == p.urlPath or page.urlPath starts with p.urlPath ~ '/') %} aria-current="page"{% endif %}>{{ p.title }}</a>
+        {% endfor %}
+    </nav>
+    {# `visitor` = who is looking at the public site (members, staff) #}
+    <div class="site-visitor">
+        {# Language switcher — only on a multilingual site (`languages` in site/config.php).
+           translations(page) = the languages this page is live in; pages without
+           one (404) fall back to each language's home. #}
+        {% set langs = page is defined and page ? translations(page) : (languages ?? []) %}
+        {% if langs|length > 1 %}
+            <span class="site-langs">
+                {% for l in langs %}<a href="{{ l.url }}" hreflang="{{ l.code }}" lang="{{ l.code }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.code|upper }}</a>{% endfor %}
+            </span>
+        {% endif %}
+        {% if visitor.authenticated %}
+            <span class="muted">{{ visitor.label }}</span>
+            {% if visitor.staff %}<a href="{{ app.adminPath }}">Admin</a>{% endif %}
+            {% if access.logoutPath ?? false %}
+                <form method="post" action="{{ access.logoutPath }}">
+                    <input type="hidden" name="{{ csrf.nameKey }}" value="{{ csrf.name }}">
+                    <input type="hidden" name="{{ csrf.valueKey }}" value="{{ csrf.value }}">
+                    <button type="submit" class="link">Sign out</button>
+                </form>
+            {% endif %}
+        {% else %}
+            {% if access.loginPath ?? false %}<a href="{{ access.loginPath }}">Sign in</a>{% endif %}
+            <a href="{{ app.adminPath }}">Admin</a>
+        {% endif %}
+    </div>
+</header>
+{# Full-width area above the content column, e.g. a hero #}
+{% block hero %}{% endblock %}
+<main class="container">
+    {% block body %}{% endblock %}
+</main>
+<footer class="site-footer">
+    <p>{{ app.name }}</p>
+</footer>
+</body>
+</html>

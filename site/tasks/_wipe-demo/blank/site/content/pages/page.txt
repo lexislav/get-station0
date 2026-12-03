@@ -1,0 +1,8 @@
+Title: Home
+Status: published
+---
+## Welcome
+
+This is the homepage: `site/content/pages/page.txt`, rendered by
+`site/templates/page.twig`. Edit it in the admin or in your editor, add pages
+next to it, and give them templates of your own in `site/templates/`.

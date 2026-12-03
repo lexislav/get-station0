@@ -46,6 +46,37 @@ php -S localhost:8080 -t public public/index.php
 
 `composer create-project` copies `.env.example` to `.env` for you. Start the dev server from the project root.
 
+### Demo site or a blank one
+
+At the end of `composer create-project` you're asked: *Start with a blank site
+instead? [y/N]*. Keep the demo for a first look — it documents itself. Without
+a terminal (`--no-interaction`, CI) the demo stays. To skip the question:
+
+```bash
+STATION0_BLANK=1 composer create-project lexislav/get-station0 mysite   # blank site
+STATION0_BLANK=0 composer create-project lexislav/get-station0 mysite   # demo, no question
+```
+
+Once you know the system, remove the demo with the **`wipe-demo`** task
+(admin → *Tasks* → *Wipe the demo*, or the console). Try a dry run first:
+
+```bash
+php vendor/bin/console task:run wipe-demo --dry_run
+php vendor/bin/console task:run wipe-demo --confirm=WIPE --remove_tool
+```
+
+It removes the demo pages, collections, block types (all but `text`), page
+templates, the contact action, the demo task `log-blog-saves`, the redirect
+rules and menu groups; resets `layout.twig`, `404.twig`, `410.twig` and
+`site.css` to plain versions; creates a one-line homepage
+(`site/content/pages/page.txt`); turns the demo's `/login` page off in
+`site/config.php` and clears the cache. User accounts, `.env`, `vendor/`, the
+plugins and `content-report` stay. Demo files you changed are kept (`--force`
+removes them too) and files you added are never touched — the list of demo
+files with their original hashes is `site/tasks/_wipe-demo/manifest.php`.
+`--remove_tool` deletes the task itself afterwards (a blank site from
+`create-project` comes without it).
+
 ---
 
 ## What's inside

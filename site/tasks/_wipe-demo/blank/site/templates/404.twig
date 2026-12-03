@@ -1,0 +1,8 @@
+{% extends 'layout.twig' %}
+{% block title %}Not found · {{ app.name }}{% endblock %}
+{% block body %}
+<article>
+    <h1>Page not found</h1>
+    <p>There is nothing at this address. Go to the <a href="{{ url('/') }}">homepage</a>.</p>
+</article>
+{% endblock %}
