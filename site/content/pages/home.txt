@@ -43,7 +43,9 @@ Each page of this demo explains the feature it is built with, and the
 | Members-only pages | [Members](/guide/members) | [Members](/members) |
 | Forms | [Forms and site actions](/guide/forms) | [Contact](/contact) |
 | Scripts and hooks | [Tasks](/guide/tasks) | admin → Tasks |
+| Plugins (optional features) | [Plugins](/guide/plugins) | `site/config.php` → `plugins` |
 | Redirects (plugin) | [Redirects](/guide/redirects) | [/history](/history), [/old-offer](/old-offer) |
+| Pages and collections in several languages | [Multilingual pages](/guide/multilingual) | off here — turn on `languages` in `site/config.php` |
 | Twig helpers | [Templates](/guide/templates) | every page |
 | Command line | [Console](/guide/console) | your terminal |
 

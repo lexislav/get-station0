@@ -1,0 +1,70 @@
+Title: Plugins
+Status: published
+Sort: 115
+Summary: Optional features you switch on in site/config.php — bundled with Station0 or installed with Composer. Off means not loaded at all.
+---
+- type: text
+  body: |
+    A **plugin** is a feature that not every site needs. It is off until
+    `site/config.php` lists it, and an unlisted plugin is never loaded — no
+    classes, routes, admin tabs or database tables. This site enables one:
+
+    ```php
+    'plugins' => [
+        'redirects' => [],  // bundled with Station0
+        // from a Composer package:
+        // \Acme\Station0Sitemap\Plugin::class => [],
+    ],
+    ```
+
+    A short name (`redirects`) loads a plugin bundled with Station0; a class
+    name loads one installed with `composer require`. The array holds the
+    plugin's options, for example `'redirects' => ['log404' => false]`.
+    Plugins load in the order they are listed.
+
+    ## What a plugin can add
+
+    | Where | What |
+    |---|---|
+    | Public site | its own URLs (e.g. `/robots.txt`) and answers for pages that would be a 404 |
+    | `<head>` | meta, link and JSON-LD tags, through `{{ head_tags() }}` |
+    | Page edit form | a panel (the *Redirects* panel) or a section of its own fields, saved with the page |
+    | Page tree | a badge next to a page (`↪ 2`) |
+    | Admin menu | its own tab with its own screens (*Redirects*) |
+    | Console | commands (`redirects:list` …) |
+    | Database | its own SQLite tables (the 404 log) |
+
+    The [redirects plugin](/guide/redirects) uses almost all of these.
+
+    ## Keep `head_tags()` in your layout
+
+    `site/templates/layout.twig` prints `{{ head_tags() }}` in its `<head>`.
+    With no plugin that adds tags it prints nothing. Keep it there anyway: a
+    plugin you turn on later — one that writes the meta description, the
+    canonical link or structured data — then works without touching your
+    templates.
+
+    ## Fields from plugins
+
+    A plugin can add its own fields to the page edit form. They are stored
+    in the page's front matter with the plugin's prefix
+    (`Seo_description: …`), so they never mix with your template's
+    [page fields](/guide/page-fields). Don't start your own field names with
+    a plugin's prefix. On a [multilingual](/guide/multilingual) site they are
+    translated like any other field.
+
+    ## Check what is on
+
+    ```
+    php vendor/bin/console plugins:list
+    ```
+
+    lists the enabled plugins with their commands and database migrations.
+    A plugin that fails to load is left out and logged in
+    `writable/logs/app.log` (`Plugin '…' skipped`) — the site keeps working.
+
+    Plugins are still **experimental**: the API may change in a minor
+    release. For one site's own needs, prefer [tasks](/guide/tasks),
+    [site actions](/guide/forms) and templates; plugins are for features
+    shared between sites. Writing one:
+    [docs/plugins.md](https://github.com/lexislav/station0/blob/main/docs/plugins.md).
