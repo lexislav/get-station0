@@ -111,8 +111,8 @@ built with, and **`/guide`** walks through all of them in order.
 | `/guide` | `guide` | A stream of `topic` pages, one per feature; lists them with `page_fields()` |
 | `/guide/visibility/…` | `page` | Draft, scheduled, expired, archived, unlisted, nav-hidden pages, `Cascade: false` |
 | `/guide/media` | `topic` | Page-local images, `thumb` / `thumb_srcset`, Markdown images |
-| `/guide/plugins` | `topic` | Turning plugins on, `head_tags()`, plugin fields, `plugins:list` |
-| `/guide/seo` | `topic` | The SEO plugin: head tags, page fields, sitemap, robots.txt / AI policy, IndexNow |
+| `/guide/plugins` | `topic` | Turning plugins on, `head_tags()`, plugin fields, plugin settings in the admin, `plugins:list` |
+| `/guide/seo` | `topic` | The SEO plugin: head tags, page fields and previews, sitemap, robots.txt / AI policy, IndexNow |
 | `/guide/multilingual` | `topic` | Translations, `translate: false`, translated slugs, `t()`, per-language redirects |
 | `/work` | `blocks` | The page builder — one block of every type |
 | `/shop`, `/shop/…` | `shop`, `product` | **Page fields** of every type, a stream, `Group: Shop` |
@@ -856,9 +856,11 @@ Translators get a "Not translated: <language>" filter above the page tree and "S
 
 **Redirects** *(station0 ≥ 0.10.1)*: `"redirects" => []` turns on the bundled redirect manager. When an editor renames a page's slug or moves it in the tree, the old URL and every URL below it get a 301 to the new place automatically. You can add your own rules in `site/content/_redirects.yaml` or in the admin's **Redirects** tab. The tab also has a log of 404s (stored in SQLite) with filters and a suggested target for each path *(station0 ≥ 0.10.2)*, so fixing broken links is one click. Each page's edit form lists the old URLs that lead to it. Details: [docs/redirects.md](https://github.com/lexislav/station0/blob/main/docs/redirects.md).
 
-**SEO** *(station0 ≥ 0.15)*: `"seo" => [...]` writes the page's `<title>`, meta description, canonical URL, Open Graph / X cards and `hreflang` through `{{ head_tags() }}`, and serves `/sitemap.xml` and `/robots.txt`. Editors get a **Search & sharing** section in the page form (description, share title and image, noindex). The sitemap lists only pages search engines may index — no drafts, members-only pages or noindex pages. robots.txt carries an AI crawler policy with two switches: `ai.training` (crawlers that collect pages for model training) and `ai.search` (AI answers that link to the site). Set `indexing` to false on staging. `"indexnow" => true` *(≥ 0.15.6)* tells Seznam, Bing and the other IndexNow engines about published, changed, moved and deleted pages right away (key from `INDEXNOW_KEY` or a generated `writable/indexnow.key`). The layout prints its own `<title>` only where the plugin doesn't (error and sign-in pages, or with the plugin off). Details: [docs/seo.md](https://github.com/lexislav/station0/blob/main/docs/seo.md).
+**SEO** *(station0 ≥ 0.15)*: `"seo" => [...]` writes the page's `<title>`, meta description, canonical URL, Open Graph / X cards and `hreflang` through `{{ head_tags() }}`, and serves `/sitemap.xml` and `/robots.txt`. Editors get a **Search & sharing** section in the page form (description, share title and image, noindex). The sitemap lists only pages search engines may index — no drafts, members-only pages or noindex pages. robots.txt carries an AI crawler policy with two switches: `ai.training` (crawlers that collect pages for model training) and `ai.search` (AI answers that link to the site). Admins can switch the AI policy at **Settings → Plugins → seo** (`/admin/seo/settings`) *(≥ 0.15.9)* unless `ai` is set in `site/config.php`. Under the form section, a **Search & sharing preview** *(≥ 0.15.10)* shows the search result and the share card as you type, fills every empty field with the value that will be used ("Auto: …") and measures Meta title and Meta description in characters and pixels. Set `indexing` to false on staging. `"indexnow" => true` *(≥ 0.15.6)* tells Seznam, Bing and the other IndexNow engines about published, changed, moved and deleted pages right away (key from `INDEXNOW_KEY` or a generated `writable/indexnow.key`). The layout prints its own `<title>` only where the plugin doesn't (error and sign-in pages, or with the plugin off). Details: [docs/seo.md](https://github.com/lexislav/station0/blob/main/docs/seo.md).
 
 A short name loads a plugin bundled with Station0. Plugins can add admin tabs, routes, console commands, panels on the page edit form and *(station0 ≥ 0.14)* their own fields in it, saved with the page.
+
+**Plugin settings** *(station0 ≥ 0.15.9)*: a plugin may let admins change some of its options in the admin. **Settings → Plugins** lists the enabled plugins (bundled or Composer package, with its version) and links to each one's settings form at `/admin/<plugin>/settings`. Saved values go to `site/content/_plugins/<plugin>.yaml` — only those that differ from the defaults, so commit and deploy the file with the rest of `site/content/`. The order of precedence is plugin defaults ← saved settings ← `site/config.php`: an option set in the config wins and shows read-only in the form. Leave an option out of the config when the people running the site should own it.
 
 `{{ head_tags() }}` in `site/templates/layout.twig` *(station0 ≥ 0.14)* prints the `<head>` tags plugins contribute (meta, link, JSON-LD). Without such a plugin it prints nothing, so keep it in your layout: a plugin turned on later works without template changes. `php vendor/bin/console plugins:list` shows what is enabled. Details: [docs/plugins.md](https://github.com/lexislav/station0/blob/main/docs/plugins.md).
 
@@ -964,7 +966,7 @@ composer update lexislav/station0
 php vendor/bin/console cache:clear
 ```
 
-Your `site/` directory is never touched. Check the [Station0 changelog](https://github.com/lexislav/station0/blob/main/CHANGELOG.md) for new features and upgrade notes.
+Your `site/` directory is never touched. Update regularly: releases also raise the floors of dependencies with security fixes (station0 0.15.8: PHPMailer, Twig, Symfony YAML), and `composer update lexislav/station0` pulls them in. Check the [Station0 changelog](https://github.com/lexislav/station0/blob/main/CHANGELOG.md) for new features and upgrade notes.
 
 ---
 
