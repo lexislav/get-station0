@@ -51,7 +51,8 @@ and `/guide` (a stream of `topic` pages) covers them in order. Live demos:
 `/` (Markdown), `/guide/visibility/*` (every visibility state), `/work` (one
 block of each type), `/catalog` (page fields, `Group: Catalog`), `/blog` (a stream
 of `article` pages with categories), `/studio` (collections, `Group: Marketing`), `/members`
-(`Access: members`, `login.twig`), `/contact` (the `contact` site action).
+(`Access: members`, `login.twig`), `/contact` (the `contact` site action),
+`/search` (`search.twig`, the header search box).
 The `banners` collection feeds the bar in `layout.twig`; redirect rules are
 in `site/content/_redirects.yaml`. When you change a feature's demo, update
 its `/guide` topic too.
@@ -128,6 +129,7 @@ Variables in a page template: `page` (`title`, `metatitle`, `urlPath`, `slug`,
 `template`, `status`, `state`, `isLive`, `listing`, `publishedAt`,
 `publishAt`, `expireAt`, `author`, `updated`, `sort`, `extra`), `content`
 (rendered body HTML — print with `|raw`), `fields` (typed page fields),
+`query` (GET parameters, *≥ 0.17*),
 `preview` (editor viewing a non-live page). Globals: `app` (`name`,
 `baseUrl`, `adminPath`), `csrf`, `visitor`, `access`.
 
@@ -152,6 +154,7 @@ A new `site/templates/<name>.twig` appears in the admin's Template dropdown.
 | `t('key', {name: …}, 'fallback')` | Site string from `site/lang/<lang>.yaml`; falls back to the default language, the third argument, the key *(≥ 0.11)* |
 | `url(page)` / `url('/path')` | Public URL in the current language *(≥ 0.11)* — use for **every** internal link, never `page.urlPath` |
 | `translations(page)` | Languages the page is live in (`code`, `label`, `url`, `current`) — switcher, `hreflang` *(≥ 0.11)* |
+| `search(query.q, {limit, offset, kinds, collections})` | Full-text search → `{total, results}` (`title`, `titleHtml`, `url`, `snippet`, `page` / `item`); live, current language, access-aware; items only from collections with `search: true` *(≥ 0.17)* |
 
 Page helpers take an optional last argument `includeGated = true` to keep
 members-only pages for anonymous visitors (teaser lists).
@@ -443,6 +446,12 @@ than with a page or a site action. See
   `action_state()`.
 - **Gate a section:** `Access: members` on the section's root page and
   `access.loginPath` in config.
+- **Site search** *(≥ 0.17)*: a page with a `search.twig` calling
+  `search(query.q, {limit, offset})` (`query` = GET parameters) and a GET
+  form with `name="q"`; print `r.titleHtml` / `r.snippet` as they are
+  (escaped, `<mark>`). `search: false` on a schema field leaves it out;
+  `search: true` in `_collection.yaml` makes its items searchable.
+  `php vendor/bin/console search:rebuild` in deploy scripts of large sites.
 - **Links:** build them with `url(page)` — every page has one canonical URL
   (lower-case, no trailing slash) and other spellings cost a 301 *(≥ 0.15.4)*.
 - **Forms and caching:** printing `csrf.name` / `csrf.value` starts a session

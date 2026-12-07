@@ -4,7 +4,7 @@
     "type": "project",
     "license": "MIT",
     "require": {
-        "lexislav/station0": "^0.16"
+        "lexislav/station0": "^0.17"
     },
     "scripts": {
         "post-create-project-cmd": [

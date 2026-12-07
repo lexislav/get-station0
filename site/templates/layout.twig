@@ -50,6 +50,10 @@
     </nav>
     {# `visitor` = who is looking at the public site (/guide/members) #}
     <div class="site-visitor">
+        {# Site search (search.twig) — a plain GET form: no session, pages stay cacheable #}
+        <form class="site-search" action="{{ url('/search') }}" method="get" role="search">
+            <input type="search" name="q" placeholder="Search…" aria-label="Search the site">
+        </form>
         {# Language switcher — only on a multilingual site (`languages` in site/config.php).
            translations(page) = the languages this page is live in; pages without
            one (404) fall back to each language's home. #}

@@ -627,6 +627,7 @@ product:
 | `t('key', {name: …}, 'fallback')` | An interface string from `site/lang/<lang>.yaml` *(station0 ≥ 0.11, see [Languages](#languages))* |
 | `url(page)`, `url('/path')` | The public URL of a page or path in the current language *(station0 ≥ 0.11)*. On a one-language site it is the path itself. Use it for every internal link (see [Languages](#languages)) |
 | `translations(page)` | Languages the page is live in: `[{code, label, url, current}]`, for a language switcher and `hreflang` *(station0 ≥ 0.11)* |
+| `search(query.q, {limit, offset, kinds, collections})` | Full-text search: `{total, results: [{title, titleHtml, url, snippet, page, item}]}` — live pages in the current language, members-only pages for signed-in visitors, items of collections with `search: true`; `snippet` / `titleHtml` are escaped with matches in `<mark>` *(station0 ≥ 0.17, see `/guide/search` and `templates/search.twig`)* |
 
 | Filter | Returns |
 |---|---|
@@ -635,7 +636,7 @@ product:
 
 Use `|markdown` for rich text in your own block types: a `textarea` field printed with `{{ block.body|markdown }}`. A block template that throws renders as `<!-- block:<type> render error -->` and the error is logged to `writable/logs/app.log`.
 
-Page templates get `page`, `content` (print with `|raw`), `fields` (typed page fields) and `preview` (an editor viewing a page that isn't live). Globals: `app` (`name`, `baseUrl`, `adminPath`), `csrf` (for POST forms), `visitor` and `access` (see [Members-only access](#members-only-access)), and `lang` / `languages` (see [Languages](#languages)).
+Page templates get `page`, `content` (print with `|raw`), `fields` (typed page fields), `query` (the request's GET parameters, *station0 ≥ 0.17*) and `preview` (an editor viewing a page that isn't live). Globals: `app` (`name`, `baseUrl`, `adminPath`), `csrf` (for POST forms), `visitor` and `access` (see [Members-only access](#members-only-access)), and `lang` / `languages` (see [Languages](#languages)).
 
 Rendered page and block HTML is cached in `writable/cache/`. The cache is cleared automatically whenever content is saved in the admin, and when a scheduled `PublishAt` / `ExpireAt` passes. After editing files by hand, run `php vendor/bin/console cache:clear`.
 
@@ -875,6 +876,7 @@ php vendor/bin/console user:create <username> <email> [admin|editor|member]   # 
 php vendor/bin/console user:reset-password <email>
 php vendor/bin/console cache:clear
 php vendor/bin/console index:rebuild             # re-read all content into the content index (station0 ≥ 0.16)
+php vendor/bin/console search:rebuild            # build the full-text search index in one go (station0 ≥ 0.17)
 php vendor/bin/console assets:relink --dry-run   # convert old absolute /media links to page-local names
 php vendor/bin/console assets:sanitize-svg [--dry-run]   # clean SVGs stored by hand or before 0.11 (station0 ≥ 0.11)
 php vendor/bin/console thumbs:warm [baseUrl]      # pre-generate thumbnails, every language (site must be running)

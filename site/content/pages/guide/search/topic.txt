@@ -1,0 +1,66 @@
+Title: Search
+Status: published
+Sort: 127
+Summary: Full-text search on the site (search()) and ⌘K in the admin. station0 >= 0.17
+---
+- type: text
+  body: |
+    Station0 indexes every page and collection item in
+    `writable/cache/search.sqlite` (SQLite FTS5): titles, text, page fields
+    and the fields of blocks. Try it: the box in the header, or
+    [/search?q=visib](/search?q=visib).
+
+    - **Diacritics don't matter** — `cesky` finds *česky*.
+    - **Every word is a prefix**, all words must match — `visib` finds
+      *Visibility*. Word endings are not reduced to a stem, so type the
+      common beginning.
+    - **Only what the visitor may see** — live pages in the current
+      language; members-only pages ([Members](/guide/members)) for signed-in
+      visitors; collection items only from collections with `search: true`
+      in their `_collection.yaml`.
+
+    ## The search page
+
+    `/search` is a page with the template `search.twig`. Page templates get
+    `query` — the GET parameters — so it reads `query.q` and pages with
+    `query.p`:
+
+    ```twig
+    {% set res = search(query.q, {limit: 10, offset: 0}) %}
+    {{ res.total }} results
+    {% for r in res.results %}
+      <a href="{{ r.url }}">{{ r.titleHtml }}</a>
+      <p>{{ r.snippet }}</p>   {# escaped, matched words in <mark> #}
+    {% endfor %}
+    ```
+
+    Options: `limit`, `offset`, `kinds` (`page` / `item`), `collections`.
+    A collection item has no URL (`r.url` is null): link it where your site
+    shows it (`r.item`, `r.collection`). The form is a plain GET form, so the
+    page starts no session and stays cacheable.
+
+    ## Leaving a field out
+
+    `search: false` on a field in a block's `schema.yaml`, a template's
+    `.blocks.yaml` or a `_collection.yaml`:
+
+    ```yaml
+    fields:
+      internal_note: { type: textarea, label: Internal note, search: false }
+    ```
+
+    ## In the admin
+
+    **⌘K** / **Ctrl+K** (or `/`) anywhere in the admin, or the search box at
+    the top of the sidebar: every page and item, drafts and translations
+    included, with their state. Arrows move, Enter opens the editor.
+
+    ## Keeping it fresh
+
+    Saves in the admin are searchable at once; files edited by hand on the
+    next search (with `index.check: version` after `cache:clear`). Build the
+    whole index ahead on large sites or in a deploy script:
+
+    ```
+    php vendor/bin/console search:rebuild
+    ```
