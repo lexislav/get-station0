@@ -452,6 +452,8 @@ than with a page or a site action. See
   (escaped, `<mark>`). `search: false` on a schema field leaves it out;
   `search: true` in `_collection.yaml` makes its items searchable.
   `php vendor/bin/console search:rebuild` in deploy scripts of large sites.
+  `"search" => ["log" => true]` *(≥ 0.17.1)* counts visitors' queries (words
+  only) for the admin's **Tools → Search log**; `{log: false}` skips a call.
 - **Links:** build them with `url(page)` — every page has one canonical URL
   (lower-case, no trailing slash) and other spellings cost a 301 *(≥ 0.15.4)*.
 - **Forms and caching:** printing `csrf.name` / `csrf.value` starts a session
