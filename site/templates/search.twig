@@ -1,0 +1,52 @@
+{# Site search — search(query, options) (station0 >= 0.17). `query` = the GET
+   parameters of the request: /search?q=… &p=2. Results are live pages in
+   the current language (members-only pages only for signed-in visitors) and
+   items of collections with `search: true` in their _collection.yaml.
+   r.titleHtml / r.snippet are escaped, with the matched words in <mark>. #}
+{% extends 'layout.twig' %}
+
+{% block title %}{{ page.title }} · {{ app.name }}{% endblock %}
+
+{% set q = query.q ?? '' %}
+{% set perPage = 10 %}
+{% set current = max(1, (query.p ?? 1) * 1) %}
+{% set res = search(q, {limit: perPage, offset: (current - 1) * perPage}) %}
+
+{% block body %}
+<article class="search-page">
+    <h1>{{ page.title }}</h1>
+    <form class="search-form" action="{{ url(page) }}" method="get" role="search">
+        <input type="search" name="q" value="{{ q }}" placeholder="Search the site…" aria-label="Search" autofocus>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if q|trim == '' %}
+        <div class="content">{{ content|raw }}</div>
+    {% elseif res.total == 0 %}
+        <p class="muted">Nothing found for “{{ q }}”.</p>
+    {% else %}
+        <p class="muted">{{ res.total }} result{{ res.total == 1 ? '' : 's' }} for “{{ q }}”</p>
+        <ol class="search-results" start="{{ (current - 1) * perPage + 1 }}">
+            {% for r in res.results %}
+                <li>
+                    {% if r.url %}
+                        <a href="{{ r.url }}">{{ r.titleHtml }}</a>
+                    {% else %}
+                        {# A collection item has no URL of its own — link where the site shows it. #}
+                        <strong>{{ r.titleHtml }}</strong> <span class="muted">({{ r.collection }})</span>
+                    {% endif %}
+                    {% if r.snippet|length %}<p>{{ r.snippet }}</p>{% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+        {% set pages = (res.total / perPage)|round(0, 'ceil') %}
+        {% if pages > 1 %}
+            <nav class="pager">
+                {% if current > 1 %}<a href="?q={{ q|url_encode }}&amp;p={{ current - 1 }}">← Previous</a>{% endif %}
+                <span class="muted">Page {{ current }} of {{ pages }}</span>
+                {% if current < pages %}<a href="?q={{ q|url_encode }}&amp;p={{ current + 1 }}">Next →</a>{% endif %}
+            </nav>
+        {% endif %}
+    {% endif %}
+</article>
+{% endblock %}

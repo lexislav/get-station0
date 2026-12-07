@@ -12,6 +12,7 @@ Summary: Everything you can do from the terminal — run it from the project roo
     | Command | Does |
     |---|---|
     | `cache:clear` | Clears the page cache — run it after editing files by hand |
+    | `search:rebuild` | Builds the [search](/guide/search) index in one go (deploys, large sites) |
     | `user:create <user> <email> [role]` | Creates an account: `admin`, `editor` or `member` |
     | `user:reset-password <email>` | Sets a new password |
     | `thumbs:clear`, `thumbs:warm` | Deletes / pre-generates thumbnails |

@@ -254,3 +254,14 @@ article .content .quote blockquote { padding: 0; border: 0; background: none; ma
     .requirements__list li:nth-child(even) { border-left: 1px solid var(--border); }
     .requirements__list li:nth-child(n+3) { border-top: 1px solid var(--border); }
 }
+
+/* Search (search.twig + the header box) */
+.site-search input { font: inherit; font-size: .9rem; padding: .3rem .6rem; border: 1px solid var(--border); border-radius: var(--radius); width: 11rem; }
+.search-form { display: flex; gap: .5rem; margin: 0 0 1.5rem; }
+.search-form input { flex: 1; font: inherit; padding: .55rem .75rem; border: 1px solid var(--border); border-radius: var(--radius); }
+.search-form button { font: inherit; padding: .55rem 1rem; border: 0; border-radius: var(--radius); background: var(--accent); color: #fff; cursor: pointer; }
+.search-results { padding-left: 1.25rem; }
+.search-results li { margin-bottom: 1rem; }
+.search-results li p { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; }
+.search-results mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; }
+.pager { display: flex; gap: 1rem; align-items: center; }

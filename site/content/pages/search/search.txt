@@ -1,0 +1,10 @@
+Title: Search
+Status: published
+Listing: nav-hidden
+Sort: 90
+---
+Full-text search over every live page — titles, text, page fields and
+blocks. Words match without diacritics and as prefixes (*visib* finds
+*Visibility*). The form posts to this page with `?q=`; `search.twig` calls
+`search(query.q, {limit, offset})`. How it works:
+[Search](/guide/search).
