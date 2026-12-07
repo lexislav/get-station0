@@ -3,7 +3,7 @@ Status: published
 Sort: 30
 Subtitle: 130 × 170 cm, merino
 Price: 64.5
-In_stock: true
+Available: true
 Accent: #4f46e5
 Hero: hero.jpg
 Category: textiles

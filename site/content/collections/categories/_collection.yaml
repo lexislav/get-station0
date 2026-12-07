@@ -1,6 +1,6 @@
-# Shares the admin's "Shop" tab with the /shop page subtree.
+# Shares the admin's "Catalog" tab with the /catalog page subtree.
 label: Categories
-group: Shop
+group: Catalog
 fields:
   color:
     type: color

@@ -115,7 +115,7 @@ built with, and **`/guide`** walks through all of them in order.
 | `/guide/seo` | `topic` | The SEO plugin: head tags, page fields and previews, sitemap, robots.txt / AI policy, IndexNow |
 | `/guide/multilingual` | `topic` | Translations, `translate: false`, translated slugs, `t()`, per-language redirects |
 | `/work` | `blocks` | The page builder — one block of every type |
-| `/shop`, `/shop/…` | `shop`, `product` | **Page fields** of every type, a stream, `Group: Shop` |
+| `/catalog`, `/catalog/…` | `catalog`, `product` | **Page fields** of every type, a stream, `Group: Catalog` |
 | `/blog`, `/blog/…` | `blog`, `article` | A **stream**; `PublishedAt`, `Author`, a perex field, a scheduled article, **categories** (`blog-categories` collection, `/blog/categories`) |
 | `/studio` | `showcase` | Content pulled from **collections** (`people`, `shared-blocks`, `categories`) |
 | `/members` | `page` | `Access: members` — sign-in at `/login` (`login.twig`) |
@@ -507,7 +507,7 @@ Group: Marketing
 ---
 ```
 
-In this starter kit the **Marketing** tab holds the `/studio` page and the `banners` and `shared-blocks` collections; the **Shop** tab holds the `/shop` subtree and the `categories` collection.
+In this starter kit the **Marketing** tab holds the `/studio` page and the `banners` and `shared-blocks` collections; the **Catalog** tab holds the `/catalog` subtree and the `categories` collection.
 
 The optional `site/content/_groups.yaml` sets each group's label, icon, the roles that can see it, and the tab order:
 
@@ -795,7 +795,7 @@ Templates need two things:
 - **Link with `url()`**, never with `page.urlPath`: `<a href="{{ url(p) }}">`, `<a href="{{ url('/guide') }}">`. `url()` adds the language prefix and translated slugs. `page.urlPath` stays the folder path that identifies a page in every language (`page('/o-nas')`, comparisons).
 - **Say which language a page is in:** `<html lang="{{ lang|default('en') }}">`, plus a switcher from `translations(page)`. The skeleton's `layout.twig` has both; they appear only once `languages` is set.
 
-Interface text that isn't content goes in `site/lang/<code>.yaml` and is printed with `{{ t('nav.menu') }}`. Links that editors type into fields can go through `url()` as well *(station0 ≥ 0.11.1)*: a page path like `/shop` gets the language, while external URLs, `/media/…` files and `#anchors` come back unchanged.
+Interface text that isn't content goes in `site/lang/<code>.yaml` and is printed with `{{ t('nav.menu') }}`. Links that editors type into fields can go through `url()` as well *(station0 ≥ 0.11.1)*: a page path like `/catalog` gets the language, while external URLs, `/media/…` files and `#anchors` come back unchanged.
 
 ```yaml
 # site/lang/en.yaml

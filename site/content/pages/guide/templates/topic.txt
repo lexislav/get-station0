@@ -37,7 +37,7 @@ Summary: Twig templates in site/templates/, the variables every page gets, and t
     | `nav_pages('/path')` | a submenu |
     | `child_pages('/path')` | children for a listing — the [Blog](/blog) |
     | `page('/path')` | one live page or `null` |
-    | `page_fields(page)` | typed fields of any page — the [Shop](/shop) cards |
+    | `page_fields(page)` | typed fields of any page — the [Catalog](/catalog) cards |
     | `collection('name')`, `collection_item('name', 'slug')` | [collections](/guide/collections) |
     | `render_collection_item(item)` | an item's body as HTML |
     | `src\|thumb(w, h, fit)`, `src\|thumb_srcset([…])` | [thumbnails](/guide/media) |

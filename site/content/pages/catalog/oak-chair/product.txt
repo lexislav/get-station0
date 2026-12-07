@@ -3,7 +3,7 @@ Status: published
 Sort: 20
 Subtitle: Solid oak, oiled
 Price: 249
-In_stock: false
+Available: false
 Accent: #78350f
 Hero: hero.jpg
 Category: furniture
@@ -13,7 +13,7 @@ Specs:
   - label: Wood
     value: European oak
 Related:
-  - product: /shop/desk-lamp
+  - product: /catalog/desk-lamp
 ---
-Sold out — `In_stock: false` is a `boolean` page field, and the template
-shows *Sold out* both here and on the card in the [Shop](/shop).
+Unavailable — `Available: false` is a `boolean` page field, and the template
+shows *Unavailable* both here and on the card in the [Catalog](/catalog).

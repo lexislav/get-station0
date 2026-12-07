@@ -40,7 +40,7 @@ Summary: Who can do what in the admin. Three fixed roles — admin, editor, memb
     These are the only places where you decide who sees what:
 
     - **Admin menu groups** — `roles` in `site/content/_groups.yaml`. On this
-      site *🛒 Shop* is for `[editor]` (and admins), *📣 Marketing* for
+      site *🗂️ Catalog* is for `[editor]` (and admins), *📣 Marketing* for
       `[admin]` only. For **collections** in a group this is enforced: an
       editor gets *403 Forbidden* on the `banners` and `shared-blocks`
       collections. For **pages** it only hides the tab — an editor can still

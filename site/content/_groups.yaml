@@ -1,9 +1,9 @@
 # Admin menu groups — tabs in the admin's sidebar (see /guide/admin-menu-groups). A tab collects page subtrees
 # (`Group: X` in a page's front matter) and collections (`group: X` in
 # _collection.yaml). This file adds a label, an icon, role limits and order.
-shop:
-  label: Shop
-  icon: "🛒"
+catalog:
+  label: Catalog
+  icon: "🗂️"
   roles: [editor]
 marketing:
   label: Marketing

@@ -49,7 +49,7 @@ migrations and (redirects plugin) the 404 log and hit counts.
 The demo content explains itself — every page describes the feature it uses,
 and `/guide` (a stream of `topic` pages) covers them in order. Live demos:
 `/` (Markdown), `/guide/visibility/*` (every visibility state), `/work` (one
-block of each type), `/shop` (page fields, `Group: Shop`), `/blog` (a stream
+block of each type), `/catalog` (page fields, `Group: Catalog`), `/blog` (a stream
 of `article` pages with categories), `/studio` (collections, `Group: Marketing`), `/members`
 (`Access: members`, `login.twig`), `/contact` (the `contact` site action).
 The `banners` collection feeds the bar in `layout.twig`; redirect rules are
@@ -83,7 +83,7 @@ Listing: nav-hidden            # listed (default) | nav-hidden | unlisted
 Cascade: false                 # optional: hidden page does NOT hide its subtree
 Sort: 10                       # order among siblings
 AllowedChildTemplates: article # makes it a stream (comma list)
-Group: Shop                    # admin menu tab for this page + subtree
+Group: Catalog                 # admin menu tab for this page + subtree
 Access: members                # public | members (see Members-only access)
 Metatitle: …                   # optional <title> override
 Subtitle: any extra key        # → page.extra.subtitle
@@ -285,11 +285,11 @@ fields:
 - **Stream** = a page with `AllowedChildTemplates: article`; its template
   lists `child_pages(page.urlPath)`. New children may only use the listed
   templates.
-- **Admin menu groups** (tabs in the admin sidebar, not the site menu): `Group: Shop` (page front matter, whole subtree) and
-  `group: Shop` (`_collection.yaml`) share one admin tab. Optional
+- **Admin menu groups** (tabs in the admin sidebar, not the site menu): `Group: Catalog` (page front matter, whole subtree) and
+  `group: Catalog` (`_collection.yaml`) share one admin tab. Optional
   `site/content/_groups.yaml`:
   ```yaml
-  shop: { label: Shop, icon: "🛒", roles: [editor] }
+  catalog: { label: Catalog, icon: "🗂️", roles: [editor] }
   ```
 
 ## Members-only access *(≥ 0.9)*

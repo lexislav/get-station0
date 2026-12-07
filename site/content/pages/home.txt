@@ -36,12 +36,12 @@ Each page of this demo explains the feature it is built with, and the
 | Pages, front matter, templates | [Pages are folders](/guide/pages) | this page — `site/content/pages/home.txt` |
 | Draft, scheduled, expired, hidden pages | [Visibility](/guide/visibility) | [the demo pages](/guide/visibility) |
 | Page builder and block types | [Page builder](/guide/page-builder) | [Page builder](/work) |
-| Typed page fields | [Page fields](/guide/page-fields) | [Shop](/shop), the hero above |
+| Typed page fields | [Page fields](/guide/page-fields) | [Catalog](/catalog), the hero above |
 | Streams (blog, news) | [Streams](/guide/streams) | [Blog](/blog) |
 | Collections (headless content) | [Collections](/guide/collections) | [Studio](/studio), the bar on top |
 | Titles built from fields | [Collections → Titles built from fields](/guide/collections) | the people on [Studio](/studio) |
 | Images and thumbnails | [Media](/guide/media) | [Media](/guide/media) |
-| Tabs in the admin's sidebar | [Admin menu groups](/guide/admin-menu-groups) | [admin](/admin) → Shop, Marketing |
+| Tabs in the admin's sidebar | [Admin menu groups](/guide/admin-menu-groups) | [admin](/admin) → Catalog, Marketing |
 | Admin users, roles and their limits | [Users and roles](/guide/users-and-roles) | admin → Users |
 | Members-only pages | [Members](/guide/members) | [Members](/members) |
 | Forms | [Forms and site actions](/guide/forms) | [Contact](/contact) |

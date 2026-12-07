@@ -140,7 +140,7 @@ details.explain summary { cursor: pointer; font-weight: 600; }
 .related { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1rem; }
 .related__heading { font-weight: 700; margin: 0; }
 
-/* ── Shop ────────────────────────────────────────────────────────────── */
+/* ── Catalog ────────────────────────────────────────────────────────────────── */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; }
 .card {
     --card-accent: var(--accent);

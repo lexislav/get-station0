@@ -4,11 +4,11 @@
 #}
 {% extends 'layout.twig' %}
 
-{% block title %}{{ page.metatitle ?? page.title }} · Shop · {{ app.name }}{% endblock %}
+{% block title %}{{ page.metatitle ?? page.title }} · Catalog · {{ app.name }}{% endblock %}
 
 {% block body %}
 <article class="product"{% if fields.accent %} style="--card-accent: {{ fields.accent }}"{% endif %}>
-    <p class="crumb"><a href="{{ url('/shop') }}">← Shop</a></p>
+    <p class="crumb"><a href="{{ url('/catalog') }}">← Catalog</a></p>
     <h1>{{ page.title }}</h1>
     {% if fields.subtitle %}<p class="lead">{{ fields.subtitle }}</p>{% endif %}
 
@@ -18,7 +18,7 @@
     {% endif %}
 
     <p class="price">{{ fields.price|number_format(2, '.', ' ') }} €
-        <span class="badge">{{ fields.in_stock ? 'In stock' : 'Sold out' }}</span>
+        <span class="badge">{{ fields.available ? 'Available' : 'Unavailable' }}</span>
         {% set cat = fields.category ? collection_item('categories', fields.category) : null %}
         {% if cat %}<span class="badge" style="background: {{ cat.extra.color ?? '#eee' }}">{{ cat.title }}</span>{% endif %}
     </p>

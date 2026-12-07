@@ -3,7 +3,7 @@ Status: published
 Sort: 10
 Subtitle: Warm light, adjustable arm
 Price: 89.9
-In_stock: true
+Available: true
 Accent: #d97706
 Hero: hero.jpg
 Category: lighting
@@ -16,8 +16,8 @@ Specs:
     value: 1.8 m, fabric
 Datasheet: datasheet.pdf
 Related:
-  - product: /shop/oak-chair
-  - product: /shop/wool-throw
+  - product: /catalog/oak-chair
+  - product: /catalog/wool-throw
 ---
 - type: text
   body: |-

@@ -107,4 +107,4 @@ Demo: /blog
     only.
 
     This site has three streams: the [Blog](/blog) (articles), the
-    [Shop](/shop) (products) and this [Guide](/guide) (topics).
+    [Catalog](/catalog) (products) and this [Guide](/guide) (topics).
