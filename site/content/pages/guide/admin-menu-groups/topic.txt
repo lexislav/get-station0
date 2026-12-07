@@ -13,14 +13,14 @@ Summary: Give a part of the site its own tab in the admin's sidebar — pages an
     and *Collections*. A group adds a tab of its own, so an editor finds
     everything about one part of the site in one place. It collects:
 
-    - a page and its whole subtree — `Group: Shop` in the page's front matter;
-    - collections — `group: Shop` in `_collection.yaml`.
+    - a page and its whole subtree — `Group: Catalog` in the page's front matter;
+    - collections — `group: Catalog` in `_collection.yaml`.
 
     On this site:
 
     | Tab | Holds | Visible to |
     |---|---|---|
-    | 🛒 **Shop** | the `/shop` subtree + the `categories` collection | editors and admins |
+    | 🗂️ **Catalog** | the `/catalog` subtree + the `categories` collection | editors and admins |
     | 📣 **Marketing** | the `/studio` page + the `banners` and `shared-blocks` collections | admins |
 
     The `people` collection has no group, so it stays in the generic
@@ -30,9 +30,9 @@ Summary: Give a part of the site its own tab in the admin's sidebar — pages an
     `site/content/_groups.yaml`:
 
     ```yaml
-    shop:
-      label: Shop
-      icon: "🛒"
+    catalog:
+      label: Catalog
+      icon: "🗂️"
       roles: [editor]   # admins always pass
     marketing:
       label: Marketing

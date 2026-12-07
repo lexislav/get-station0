@@ -1,6 +1,6 @@
 {#
   The Markdown version of a product page (seo plugin, station0 >= 0.15.3):
-  /shop/<product>.md and /llms-full.txt. Below the plugin's header (title,
+  /catalog/<product>.md and /llms-full.txt. Below the plugin's header (title,
   summary, URL, dates): the page fields, then `content` = the page builder
   as Markdown. Site paths and /media URLs become absolute.
 #}
@@ -17,7 +17,7 @@
 
 {% endif %}
 - Price: {{ fields.price|number_format(2, '.', ' ') }} €
-- Availability: {{ fields.in_stock ? 'in stock' : 'sold out' }}
+- Availability: {{ fields.available ? 'available' : 'unavailable' }}
 {% if cat %}- Category: {{ cat.title }}
 {% endif %}
 

@@ -15,10 +15,10 @@ Summary: A page is a directory with one .txt file. The directory tree is the URL
         guide.txt                 → /guide       (template guide)
         pages/
           topic.txt               → /guide/pages (template topic) ← you are here
-      shop/
-        shop.txt                  → /shop
+      catalog/
+        catalog.txt               → /catalog
         desk-lamp/
-          product.txt             → /shop/desk-lamp
+          product.txt             → /catalog/desk-lamp
           hero.jpg                → a file of that page
     ```
 

@@ -9,9 +9,9 @@ fields:
     label: Price (€)
     step: 0.01
     min: 0
-  in_stock:
+  available:
     type: boolean
-    label: In stock
+    label: Available
   accent:
     type: color
     label: Accent colour
@@ -43,7 +43,7 @@ fields:
       product:
         type: select
         label: Product
-        options_from: "pages:/shop"
+        options_from: "pages:/catalog"
         template: product
         option_label: "{title} — {price} €"
         sort_by: title

@@ -7,4 +7,4 @@ Role: Editor
 Photo: photo.jpg
 Email: clara@example.com
 ---
-Runs the blog and the shop, mostly from the admin.
+Runs the blog and the catalogue, mostly from the admin.

@@ -2,7 +2,7 @@ Title: Page fields
 Status: published
 Sort: 40
 Summary: Give a template its own typed fields — price, hero image, specs — edited above the page builder and stored in the front matter.
-Demo: /shop/desk-lamp
+Demo: /catalog/desk-lamp
 ---
 - type: text
   body: |
@@ -13,9 +13,9 @@ Demo: /shop/desk-lamp
     ```yaml
     # site/templates/product.blocks.yaml
     fields:
-      price:    { type: number, label: Price (€), step: 0.01 }
-      in_stock: { type: boolean, label: In stock }
-      hero:     { type: image, label: Hero image }
+      price:     { type: number, label: Price (€), step: 0.01 }
+      available: { type: boolean, label: Available }
+      hero:      { type: image, label: Hero image }
       category:
         type: select
         label: Category
@@ -35,7 +35,7 @@ Demo: /shop/desk-lamp
     ```
     Title: Desk lamp
     Price: 89.9
-    In_stock: true
+    Available: true
     Hero: hero.jpg
     Category: lighting
     Specs:
@@ -49,13 +49,13 @@ Demo: /shop/desk-lamp
 
     ```twig
     {{ fields.price|number_format(2) }} €
-    {% if fields.in_stock %}In stock{% endif %}
+    {% if fields.available %}Available{% endif %}
     <img src="{{ fields.hero|thumb(1200) }}">
     {% for s in fields.specs %}{{ s.label }}: {{ s.value }}{% endfor %}
     ```
 
     For another page — a child in a listing — use `page_fields(child)`. The
-    [Shop](/shop) cards do exactly that.
+    [Catalog](/catalog) cards do exactly that.
 
     ## Field types
 
@@ -77,7 +77,7 @@ Demo: /shop/desk-lamp
     ```yaml
     options_from: collection:categories   # value = item slug
     options_from: collections:a,b         # value = "a/slug"
-    options_from: pages:/shop             # value = URL path; read it with page()
+    options_from: pages:/catalog             # value = URL path; read it with page()
     template: product                     # only pages with this template
     option_label: "{title} — {price} €"   # placeholders: title, slug, any field
     group_by: category
@@ -85,7 +85,7 @@ Demo: /shop/desk-lamp
     ```
 
     Several relations ("related products") are a `list` whose item is one
-    `select` — see *Related products* on the [desk lamp](/shop/desk-lamp).
+    `select` — see *Related products* on the [desk lamp](/catalog/desk-lamp).
 
     Field names must not clash with reserved keys (`title`, `status`, `sort`,
     `group`, `listing`, …) — such fields are dropped. Use `snake_case`.
