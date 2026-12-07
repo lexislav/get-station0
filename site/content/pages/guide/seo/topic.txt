@@ -37,6 +37,18 @@ Seo_description: How the bundled seo plugin handles titles, descriptions, social
     front matter. Without a description the plugin takes the page's
     `Summary`, then the start of its text.
 
+    Under the section, the **Search & sharing preview** shows what the page
+    will look like: as a search result (site name, URL, title, description)
+    and as a share card (the image cropped to 1200×630, title,
+    description). Every empty field shows, greyed out, the value that will
+    be used instead (*Auto: …*), so you only type what you want to change.
+    **Meta title** and **Meta description** get a length meter in characters
+    and pixels — Google shows about 580 px of a title and 920 px of a
+    description. The preview follows your typing; a description or image
+    taken from the page text updates after the save. If the page is hidden
+    from search (a draft, noindex, members only), the panel says so. Open
+    this page in the admin to try it.
+
     ## sitemap.xml and robots.txt
 
     [/sitemap.xml](/sitemap.xml) lists only pages search engines may index:
@@ -48,6 +60,10 @@ Seo_description: How the bundled seo plugin handles titles, descriptions, social
       training and adds the EU text-and-data-mining reservation.
     - `ai.search: false` would also block AI answers that link to the site
       — usually not what you want.
+
+    Admins can flip both switches in the admin, under **Settings → Plugins
+    → seo**, without touching the code — unless `site/config.php` sets
+    `ai`; a key set there wins and the switch is shown locked.
 
     On staging set `indexing` to false (here: `SEO_INDEXING=false` in
     `.env`): every response then says *noindex* and robots.txt disallows
@@ -106,7 +122,9 @@ Seo_description: How the bundled seo plugin handles titles, descriptions, social
         useful, and the home page intro tells AI readers what the site is.
     - question: Will AI crawlers train on my content?
       answer: |
-        Only if you let them. Set `'ai' => ['training' => false]` and the
+        Only if you let them. Turn off *AI training* in
+        **Settings → Plugins → seo** (or set
+        `'ai' => ['training' => false]` in `site/config.php`) and the
         training crawlers are blocked in robots.txt; AI search and answers
         with links to your site keep working.
     - question: Does IndexNow help with Google?

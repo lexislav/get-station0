@@ -36,6 +36,7 @@ migrations and (redirects plugin) the 404 log and hit counts.
 | `site/content/pages/` | Page tree — one directory per page |
 | `site/content/collections/` | Headless content (no URL) |
 | `site/content/_groups.yaml` | Admin menu tabs: label, icon, roles, order |
+| `site/content/_plugins/<name>.yaml` | Plugin settings saved in the admin *(≥ 0.15.9)* — written by the admin, `site/config.php` wins |
 | `site/templates/<name>.twig` | Page templates (`layout.twig` = base, never a page template) |
 | `site/templates/<name>.blocks.yaml` | Optional manifest per page template: page fields, builder rules |
 | `site/templates/blocks/<type>/` | Page-builder block types: `schema.yaml` + `template.twig` |
@@ -396,13 +397,25 @@ print their tags there (empty without them). Plugins may add their own field
 sections to the page form, stored in front matter under their prefix
 (`Seo_description`); don't name template page fields with a plugin prefix.
 
+Plugin settings *(≥ 0.15.9)*: a plugin may let admins change some of its
+options at `/admin/<plugin>/settings` (listed under **Settings → Plugins**).
+The values are stored in `site/content/_plugins/<plugin>.yaml` (only those
+that differ from the defaults). Precedence: plugin defaults ← saved settings
+← `site/config.php` — a key set in the config wins and shows read-only in
+the form, so leave an option out of the config when editors should own it.
+
 Bundled `"seo" => [...]` *(≥ 0.15)* writes `<title>`, description, canonical,
 OG / X cards and hreflang for pages, serves `/sitemap.xml` and `/robots.txt`
-(AI policy `ai.training` / `ai.search`). `layout.twig` prints its own
+(AI policy `ai.training` / `ai.search`, also switchable at
+`/admin/seo/settings` *(≥ 0.15.9)* unless `ai` is set in the config). `layout.twig` prints its own
 `<title>` / hreflang only where the plugin doesn't (`seoPage`); keep the
 `{% block title %}` in templates as that fallback. Page SEO values are the
 `Seo_*` front-matter keys (form section "Search & sharing"); `Metatitle:`
-stays the search title. Don't add a static `public/robots.txt` — it hides
+stays the search title. Under the section a preview panel *(≥ 0.15.10)*
+shows the search result and share card, puts the value used for each empty
+field in as an "Auto: …" placeholder and measures Meta title / description
+(≈580 / 920 px) — all from `{adminPath}/seo/resolve`, the same code as the
+head tags. Don't add a static `public/robots.txt` — it hides
 the generated one. `"indexnow" => true` *(≥ 0.15.6)* pings IndexNow
 (Seznam, Bing …) on page saves / renames / moves / deletes and scheduled
 publishing; key from env `INDEXNOW_KEY` or `writable/indexnow.key` (served

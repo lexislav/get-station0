@@ -30,7 +30,7 @@ Summary: Who can do what in the admin. Three fixed roles — admin, editor, memb
     | [Redirects](/guide/redirects): exact rules | ✓ | ✓ | — |
     | Redirects: patterns, regexes, `force` rules; clear the 404 log | ✓ | — | — |
     | **Users**: list, create, delete | ✓ | — | — |
-    | **Settings** (site info, versions, templates) | ✓ | — | — |
+    | **Settings** (site info, versions, templates, plugin settings) | ✓ | — | — |
     | See members-only pages on the site | ✓ | ✓ | ✓ |
 
     ¹ Unless the group the collection belongs to is limited to other roles.

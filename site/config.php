@@ -72,7 +72,9 @@ return function (
 
         // Plugins (station0 >= 0.10, experimental) — optional features; a plugin
         // that is not listed is never loaded. Short name = bundled with station0,
-        // otherwise the class of a Composer package. See station0 docs/plugins.md.
+        // otherwise the class of a Composer package. Some options can also be
+        // changed in the admin (Settings → Plugins, station0 >= 0.15.9); an option
+        // set here wins over the saved one. See station0 docs/plugins.md.
         "plugins" => [
             // Redirect manager (station0 >= 0.10.1): 301s when a page is renamed
             // or moved, rules in site/content/_redirects.yaml, 404 log.
@@ -99,6 +101,9 @@ return function (
                 // AI crawlers: training = model training (GPTBot, ClaudeBot,
                 // Google-Extended, CCBot …), search = AI answers with source links
                 // (OAI-SearchBot, PerplexityBot …). Both allowed by default.
+                // Without "ai" here, admins switch them at Settings → Plugins → seo
+                // (station0 >= 0.15.9, saved in site/content/_plugins/seo.yaml);
+                // a key set here wins and is shown read-only there.
                 // "ai" => ["training" => false, "search" => true],
                 // Structured data (JSON-LD, station0 >= 0.15.1): the publisher,
                 // social profiles, site search and template ⇒ schema.org types.

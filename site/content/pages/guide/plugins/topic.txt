@@ -33,6 +33,7 @@ Summary: Optional features you switch on in site/config.php — bundled with Sta
     | Page edit form | a panel (the *Redirects* panel) or a section of its own fields, saved with the page |
     | Page tree | a badge next to a page (`↪ 2`) |
     | Admin menu | its own tab with its own screens (*Redirects*) |
+    | Settings | a form for the options admins may change (*seo*: AI crawlers) |
     | Console | commands (`redirects:list` …) |
     | Database | its own SQLite tables (the 404 log) |
 
@@ -56,6 +57,19 @@ Summary: Optional features you switch on in site/config.php — bundled with Sta
     [page fields](/guide/page-fields). Don't start your own field names with
     a plugin's prefix. On a [multilingual](/guide/multilingual) site they are
     translated like any other field.
+
+    ## Settings in the admin
+
+    Some options don't need a developer. **Settings → Plugins** lists the
+    enabled plugins — bundled or from a Composer package, with its version
+    — and links to the settings of those that have any: here the
+    [seo plugin's](/guide/seo) AI crawler switches at `/admin/seo/settings`.
+
+    Saved values are written to `site/content/_plugins/<plugin>.yaml`, only
+    those that differ from the plugin's defaults; commit and deploy the
+    file like the rest of the content. An option set in `site/config.php`
+    always wins and is shown locked in the form — so leave out of the config
+    what the people running the site should decide.
 
     ## Check what is on
 
