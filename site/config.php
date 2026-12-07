@@ -40,6 +40,14 @@ return function (
         // templates show the time or outside data (then: no-cache).
         // "httpCache" => true,
 
+        // Content index (station0 >= 0.16): listings read
+        // writable/cache/content-index.php instead of parsing every content
+        // file. 'mtime' (default) notices files edited by hand on the next
+        // request; 'version' is faster on large sites but needs
+        // `php vendor/bin/console cache:clear` after edits outside the admin
+        // (add it to the deploy script).
+        // "index" => ["check" => "mtime"],
+
         // Admin editor preferences (station0 >= 0.7).
         // blockCollapse: 'remember' (default) | 'expanded' | 'collapsed' —
         // initial collapse state of block editors on the page edit screen.

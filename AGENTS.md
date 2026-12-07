@@ -450,6 +450,12 @@ than with a page or a site action. See
   in `layout.twig` wrap such a form in `{% if visitor.authenticated %}`.
   Output that changes without a content change (time, outside data) needs
   `"httpCache" => false` in `site/config.php`.
+- **Content index** *(≥ 0.16)*: listings come from
+  `writable/cache/content-index.php` (front matter only; bodies are read on
+  use). Default `"index" => ["check" => "mtime"]` sees hand edits on the next
+  request; with `"version"` run `php vendor/bin/console cache:clear` after
+  editing files by hand and in deploy scripts. `index:rebuild` re-reads
+  everything. See `vendor/lexislav/station0/docs/content-index.md`.
 
 ## Verify your work
 
@@ -467,6 +473,7 @@ than with a page or a site action. See
 - [README.md](README.md) — full, human-oriented guide (same topics, more examples).
 - `vendor/lexislav/station0/docs/visibility.md` — publication, scheduling, inheritance.
 - `vendor/lexislav/station0/docs/routing.md` — canonical URLs (301s), host / HTTPS rules, HTTP caching and sessions.
+- `vendor/lexislav/station0/docs/content-index.md` — the content index, `index.check`, deploy step.
 - `vendor/lexislav/station0/docs/plugins.md` — plugin config and API.
 - `vendor/lexislav/station0/docs/redirects.md` — the redirect manager.
 - `vendor/lexislav/station0/docs/seo.md` — the SEO plugin.

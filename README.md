@@ -874,6 +874,7 @@ Run from the project root:
 php vendor/bin/console user:create <username> <email> [admin|editor|member]   # role defaults to editor
 php vendor/bin/console user:reset-password <email>
 php vendor/bin/console cache:clear
+php vendor/bin/console index:rebuild             # re-read all content into the content index (station0 ≥ 0.16)
 php vendor/bin/console assets:relink --dry-run   # convert old absolute /media links to page-local names
 php vendor/bin/console assets:sanitize-svg [--dry-run]   # clean SVGs stored by hand or before 0.11 (station0 ≥ 0.11)
 php vendor/bin/console thumbs:warm [baseUrl]      # pre-generate thumbnails, every language (site must be running)
@@ -931,6 +932,8 @@ location ~ \.php$ {
 **One host, HTTPS:** Station0 already sends one 301 for other spellings of a page path (case, trailing slash, `//`). Choosing `www` or not and redirecting `http` → `https` is the web server's job, before PHP runs — otherwise every page answers on several origins. `public/.htaccess` has the Apache rules commented out; for nginx and proxies that terminate TLS see [docs/routing.md → Host and scheme](https://github.com/lexislav/station0/blob/main/docs/routing.md#host-and-scheme). Keep `BASE_URL` (and the SEO plugin's `canonicalBase`) on the same host and scheme.
 
 **HTTP caching** *(station0 ≥ 0.15.5)*: anonymous page views start no PHP session and are cacheable — `Cache-Control: public, max-age=0, must-revalidate`, `Vary: Cookie`, a `Last-Modified` header and an empty 304 when the page is unchanged, so a CDN or reverse proxy in front of the site revalidates cheaply. Pages with a form (they print `csrf.name` / `csrf.value`) and signed-in visitors get `private, no-store`; in `layout.twig` keep a form inside `{% if visitor.authenticated %}` (as the demo's sign-out button is), or every page turns private. Templates that show the time or outside data: set `"httpCache" => false` in `site/config.php`. Details: [docs/routing.md → HTTP caching](https://github.com/lexislav/station0/blob/main/docs/routing.md#http-caching-0155).
+
+**Content index** *(station0 ≥ 0.16)*: menus, `child_pages()`, `collection()` and the admin lists read a compiled index (`writable/cache/content-index.php`) instead of parsing every content file per request. By default (`"index" => ["check" => "mtime"]`) files changed by hand, by `git pull` or rsync are noticed on the next request. Large sites can set `"check" => "version"` (no per-request file checks); then add `php vendor/bin/console cache:clear` to the deploy script, or listings keep showing the old content. Details: [docs/content-index.md](https://github.com/lexislav/station0/blob/main/docs/content-index.md).
 
 **Security headers:** the admin (`/admin/…`) already sends headers that stop other sites from framing it (`X-Frame-Options`, `Content-Security-Policy: frame-ancestors`, plus `Referrer-Policy` and `X-Content-Type-Options`). Public pages get none from Station0. Add the ones you want in the web server, for example on Apache with `mod_headers`:
 
