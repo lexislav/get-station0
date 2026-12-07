@@ -17,6 +17,8 @@ Requirements:
   - label: Any web server
     detail: or php -S to start
 ---
+![A beaver in a hooded cloak, holding a smoking twig](beaver.jpg)
+
 ## A site that explains itself
 
 **Station0** is a flat-file CMS built on Slim 4 and Twig 3. Every page of this
