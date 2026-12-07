@@ -55,6 +55,22 @@ Summary: Full-text search on the site (search()) and ⌘K in the admin. station0
     the top of the sidebar: every page and item, drafts and translations
     included, with their state. Arrows move, Enter opens the editor.
 
+    ## What visitors search for
+
+    *(station0 >= 0.17.1)* Turn on the search log in `site/config.php`:
+
+    ```php
+    "search" => ["log" => true],   // "logDays" => 365 (default)
+    ```
+
+    Every search on the site is then counted — per query, language and day,
+    with the number of results. Only the words are stored: no IP address,
+    visitor or time of day. **Tools → Search log** in the admin lists the
+    most searched queries and, under **Without results**, what visitors
+    looked for and did not find — the content worth writing next. "Search in
+    admin" opens ⌘K with the query. `search(q, {log: false})` leaves a call
+    out (e.g. a "related pages" box).
+
     ## Keeping it fresh
 
     Saves in the admin are searchable at once; files edited by hand on the

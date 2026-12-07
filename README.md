@@ -627,7 +627,7 @@ product:
 | `t('key', {name: …}, 'fallback')` | An interface string from `site/lang/<lang>.yaml` *(station0 ≥ 0.11, see [Languages](#languages))* |
 | `url(page)`, `url('/path')` | The public URL of a page or path in the current language *(station0 ≥ 0.11)*. On a one-language site it is the path itself. Use it for every internal link (see [Languages](#languages)) |
 | `translations(page)` | Languages the page is live in: `[{code, label, url, current}]`, for a language switcher and `hreflang` *(station0 ≥ 0.11)* |
-| `search(query.q, {limit, offset, kinds, collections})` | Full-text search: `{total, results: [{title, titleHtml, url, snippet, page, item}]}` — live pages in the current language, members-only pages for signed-in visitors, items of collections with `search: true`; `snippet` / `titleHtml` are escaped with matches in `<mark>` *(station0 ≥ 0.17, see `/guide/search` and `templates/search.twig`)* |
+| `search(query.q, {limit, offset, kinds, collections})` | Full-text search: `{total, results: [{title, titleHtml, url, snippet, page, item}]}` — live pages in the current language, members-only pages for signed-in visitors, items of collections with `search: true`; `snippet` / `titleHtml` are escaped with matches in `<mark>` *(station0 ≥ 0.17, see `/guide/search` and `templates/search.twig`)*. With `"search" => ["log" => true]` in `site/config.php` *(≥ 0.17.1)* queries are counted (words only, no visitor data) for the admin's **Tools → Search log**: top queries and those without results; `{log: false}` skips a call |
 
 | Filter | Returns |
 |---|---|

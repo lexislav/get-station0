@@ -48,6 +48,11 @@ return function (
         // (add it to the deploy script).
         // "index" => ["check" => "mtime"],
 
+        // Search log (station0 >= 0.17.1): count what visitors search for on the
+        // site — words only, no IP or visitor — and show top queries and those
+        // without results in the admin (Tools → Search log). Off by default.
+        // "search" => ["log" => true, "logDays" => 365],
+
         // Admin editor preferences (station0 >= 0.7).
         // blockCollapse: 'remember' (default) | 'expanded' | 'collapsed' —
         // initial collapse state of block editors on the page edit screen.
