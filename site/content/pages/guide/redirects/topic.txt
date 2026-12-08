@@ -1,7 +1,7 @@
 Title: Redirects
 Status: published
 Sort: 120
-Summary: The bundled redirects plugin keeps old URLs working — automatically when a page is renamed, plus your own rules and a 404 log.
+Summary: The bundled redirects plugin keeps old URLs working — automatically when a page is renamed, plus your own rules and a 404 log with trends and fix-it tools.
 ---
 - type: text
   body: |
@@ -38,11 +38,38 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     Rules apply only where no live page answers, so they cost nothing on
     normal requests. `force: true` redirects even over an existing page.
 
+    ## The 404 log
+
+    Every miss that no rule answers is counted in SQLite: the path (without
+    its query), hits per day and up to ten referrers. No IP addresses or user
+    agents. Scanner noise (`/wp-*`, `*.php`, `/.env`, …) is skipped — see
+    `ignore404` in `docs/redirects.md`.
+
+    The **Redirects → 404 log** tab *(≥ 0.17.2)* shows:
+
+    - **Misses per day** — a chart over 7, 30 or 90 days, each bar split
+      into misses still open and those fixed or ignored since, so you see the
+      effect of a new rule.
+    - **Every path** with its hits, a 30-day sparkline, *new* / *rising*
+      tags and a **suggested target**; *Redirect* adds the rule in one click
+      *(≥ 0.10.2)*.
+    - **Linked from your site** — misses whose referrer is one of your own
+      pages. The referrer links to that page's edit form, so you fix the
+      broken link at its source. Try it: [this link is broken on
+      purpose](/guide/no-such-topic), then open the log.
+    - **Misses that share a folder** — when several misses live under one
+      old folder (`/old-shop/…`), one `/old-shop/{path*}` rule answers them
+      all; admins get it prefilled.
+    - **Redirect selected** to send several paths to one target, **Ignore**
+      for noise, and **Export CSV**.
+
+    Daily history is kept for 90 days (`'logDays' => 90` in the plugin
+    options); the log keeps the 5,000 most recent paths (`logLimit`).
+
     ## Admin and console
 
-    The **Redirects** tab lists the rules, tests a URL, and shows the **404
-    log** — kept in SQLite, with filters, sorting and a suggested target per
-    path, so *Redirect* fixes a broken link in one click *(≥ 0.10.2)*. From the console:
+    The **Redirects** tab also lists the rules and tests a URL. From the
+    console:
 
     ```
     php vendor/bin/console redirects:list
