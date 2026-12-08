@@ -119,24 +119,24 @@ Demo: /blog
        and [/blog/categories](/blog/categories) — a page with the
        `blog-categories` template, allowed under `/blog` by
        `AllowedChildTemplates: article, blog-categories` — lists every
-       category with its articles:
+       category with its articles. `referrers()` *(station0 >= 0.18)* finds
+       the pages whose select fields point at an item:
 
        ```twig
        {% for cat in collection('blog-categories') %}
          <h2 id="{{ cat.slug }}">{{ cat.title }}</h2>
-         {% for a in articles|filter(a => cat.slug in
-               page_fields(a).categories|map(r => r.category)) %}
-           <a href="{{ a.urlPath }}">{{ a.title }}</a>
+         {% for a in referrers(cat, {kind: 'page', template: 'article'}) %}
+           <a href="{{ url(a) }}">{{ a.title }}</a>
          {% endfor %}
        {% endfor %}
        ```
 
-    Why one page with anchors and not `/blog?category=news`? Station0 caches
-    whole pages and templates don't see the query string. For a separate URL
-    per category, add a page per category instead — e.g. a `blog-category`
-    template whose page field selects the category it lists.
+    The blog itself filters by category too —
+    [/blog?category=how-to](/blog?category=how-to) — with a query:
+    `pages({parent: page, references: category})`. See
+    [Queries and relations](/guide/queries).
 
-    *News* shows "No articles in this category yet": its only article is
+    *News* lists one article although two pick it: the other one is
     [scheduled for 2030](/blog/coming-soon), and lists contain live pages
     only.
 

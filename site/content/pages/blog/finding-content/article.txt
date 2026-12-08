@@ -1,0 +1,35 @@
+Title: Lists that find themselves
+Status: published
+PublishedAt: 2026-12-08 09:00
+Author: Ada Novak
+Sort: 5
+Perex: The blog list is a query — newest first, two per page, filtered by category — and every article knows who links to it.
+Categories:
+  - category: news
+  - category: behind-the-scenes
+---
+- type: text
+  body: |-
+    The [blog](/blog) used to print every child page and filter in the
+    template. Now it asks for exactly what it shows:
+
+    ```twig
+    {% set articles = pages({parent: page, template: 'article',
+                             sort: '-publishedat', limit: 2, page: query.page ?? 1}) %}
+    ```
+
+    With three articles and two per page, the blog has a second page —
+    [/blog?page=2](/blog?page=2). The category badges above the list filter
+    it: [/blog?category=how-to](/blog?category=how-to) keeps the articles
+    whose *Categories* field picks *How-to*.
+
+    Each article also lists the pages that link to it with a *Related pages*
+    block ("Linked from" at the bottom of
+    [Writing in Markdown](/blog/editing-basics)). Nobody maintains that list:
+    Station0 reads the select fields of every page and keeps the reverse
+    direction for you.
+- type: related
+  heading: Read next
+  pages:
+    - path: /blog/editing-basics
+    - path: /guide/queries

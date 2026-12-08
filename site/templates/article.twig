@@ -12,5 +12,15 @@
     {% endif %}
     {% if fields.perex %}<p class="lead">{{ fields.perex }}</p>{% endif %}
     <div class="content">{{ content|raw }}</div>
+
+    {# "What links here": pages that pick this one in a select field (here
+       the Related pages block) — a reverse relation, station0 >= 0.18. #}
+    {% set linked = referrers(page, {kind: 'page'}) %}
+    {% if linked|length %}
+    <aside class="linked-from">
+        <p class="related__heading">Linked from</p>
+        <ul>{% for p in linked %}<li><a href="{{ url(p) }}">{{ p.title }}</a></li>{% endfor %}</ul>
+    </aside>
+    {% endif %}
 </article>
 {% endblock %}

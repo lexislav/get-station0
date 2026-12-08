@@ -52,7 +52,8 @@ and `/guide` (a stream of `topic` pages) covers them in order. Live demos:
 block of each type), `/catalog` (page fields, `Group: Catalog`), `/blog` (a stream
 of `article` pages with categories), `/studio` (collections, `Group: Marketing`), `/members`
 (`Access: members`, `login.twig`), `/contact` (the `contact` site action),
-`/search` (`search.twig`, the header search box).
+`/search` (`search.twig`, the header search box), `/blog` paging and
+`?category=` + `/blog/categories` (queries and relations, `/guide/queries`).
 The `banners` collection feeds the bar in `layout.twig`; redirect rules are
 in `site/content/_redirects.yaml`. When you change a feature's demo, update
 its `/guide` topic too.
@@ -155,6 +156,9 @@ A new `site/templates/<name>.twig` appears in the admin's Template dropdown.
 | `t('key', {name: …}, 'fallback')` | Site string from `site/lang/<lang>.yaml`; falls back to the default language, the third argument, the key *(≥ 0.11)* |
 | `url(page)` / `url('/path')` | Public URL in the current language *(≥ 0.11)* — use for **every** internal link, never `page.urlPath` |
 | `translations(page)` | Languages the page is live in (`code`, `label`, `url`, `current`) — switcher, `hreflang` *(≥ 0.11)* |
+| `pages({parent, template, where, sort, limit, page})` | Content query → iterable result (`total`, `page`, `pageCount`, `hasNext`, `hasPrevious`); also `deep`, `offset`, `includeUnlisted`, `includeGated`, `references`, `via`. Live, current language, access-aware, reads no content file *(≥ 0.18)* |
+| `collection('name', {where, sort, limit, page, references})` | The same over a collection's live items; without options the plain list *(≥ 0.18)* |
+| `referrers(target, {kind, template, collection, via, sort, limit})` | Live pages / items whose `options_from` selects point at `target` (page, item, `/path`, `coll/slug`) *(≥ 0.18)* |
 | `search(query.q, {limit, offset, kinds, collections})` | Full-text search → `{total, results}` (`title`, `titleHtml`, `url`, `snippet`, `page` / `item`); live, current language, access-aware; items only from collections with `search: true` *(≥ 0.17)* |
 
 Page helpers take an optional argument `includeGated = true` to keep
@@ -162,6 +166,18 @@ members-only pages for anonymous visitors (teaser lists).
 `order` *(≥ 0.18)* overrides the parent's `ChildOrder` for one call:
 `child_pages(page.urlPath, order: 'title-asc')` (named or positional; an
 unknown value falls back to the parent's order).
+
+Query options *(≥ 0.18)*: `where: {field: value | [any, of] | {'>=': 10, contains: 'x', exists: true}}`
+(operators `=` `!=` `<` `<=` `>` `>=` `in` `not in` `contains` `exists`;
+fields = lower-cased front-matter keys + `title`, `slug`, `template`,
+`parent`; case-insensitive, numeric-aware, list fields match any value).
+`sort: '-publishedat'` / `['category', 'title']` / a child order mode
+(`date-desc` …); default = the parent's order. Relations come from
+`select` fields with `options_from` in page fields, collection fields and
+blocks (also in lists), stored in `writable/cache/relations.sqlite`
+(`php vendor/bin/console relations:rebuild`). Reference:
+`vendor/lexislav/station0/docs/content-query.md`; demo `/blog`,
+`/blog/categories`, `/guide/queries`.
 
 ## Blocks (page builder)
 
@@ -463,6 +479,13 @@ than with a page or a site action. See
   `action_state()`.
 - **Gate a section:** `Access: members` on the section's root page and
   `access.loginPath` in config.
+- **Paged / filtered listings** *(≥ 0.18)*: `pages({parent: page, template:
+  'article', sort: '-publishedat', limit: 10, page: query.page ?? 1})`, pager
+  from `.page` / `.pageCount` / `.hasNext`; filters with `where`. Don't load
+  `child_pages()` and filter in Twig for large sections.
+- **"Articles in this category" / "what links here"** *(≥ 0.18)*:
+  `referrers(item, {kind: 'page', template: 'article'})` or
+  `pages({references: item, via: 'categories'})` — no hand-kept lists.
 - **Site search** *(≥ 0.17)*: a page with a `search.twig` calling
   `search(query.q, {limit, offset})` (`query` = GET parameters) and a GET
   form with `name="q"`; print `r.titleHtml` / `r.snippet` as they are

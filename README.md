@@ -441,6 +441,22 @@ ChildOrder: custom      # date-desc (stream default) | date-asc | title-asc | ti
 
 Upgrading from before 0.18: streams used to follow `Sort`. Add `ChildOrder: custom` to any stream whose order is made by hand. Full reference: [docs/ordering.md](https://github.com/lexislav/station0/blob/main/docs/ordering.md).
 
+### Queries, paging and relations *(station0 ≥ 0.18)*
+
+When a template needs *some* entries — newest first, one category, ten per page — ask with a query. `pages()` and `collection(name, {...})` filter, sort and page over the content index (no file reads) and keep the listing rules (live only, current language, members-only pages for signed-in visitors):
+
+```twig
+{% set posts = pages({parent: page, template: 'article', where: {category: 'news'},
+                      sort: '-publishedat', limit: 10, page: query.page ?? 1}) %}
+{% for p in posts %}<a href="{{ url(p) }}">{{ p.title }}</a>{% endfor %}
+{% if posts.hasNext %}<a href="?page={{ posts.page + 1 }}">Older</a>{% endif %}
+Page {{ posts.page }} of {{ posts.pageCount }} · {{ posts.total }} posts
+```
+
+`where` takes a value (equal, letter case ignored), a list (any of) or operators — `{price: {'>=': 10, '<': 100}}`, `{subtitle: {exists: true}}` (`=` `!=` `<` `<=` `>` `>=` `in` `not in` `contains` `exists`); numbers compare as numbers, list fields match any value. `sort` takes a field, `-field`, a list of them or a child order mode (`date-desc`, `title-asc`, `custom`…).
+
+**Relations.** A `select` with `options_from` points at an item or a page; Station0 also keeps the other direction (`writable/cache/relations.sqlite`, from page fields, collection fields and block fields, also inside lists). `referrers(item)` lists the live pages and items that point at it — "articles in this category", "what links here"; `pages({references: item, via: 'categories'})` uses it as a filter. The admin shows a **Used by** card on every edit form. The demo: `/blog` (paging, `?category=how-to`), `/blog/categories`, "Linked from" under each article, and `/guide/queries`. Reference: [docs/content-query.md](https://github.com/lexislav/station0/blob/main/docs/content-query.md).
+
 ---
 
 ## Collections (headless content)
@@ -646,6 +662,9 @@ product:
 | `page('/path')` | A live page by path, or `null` |
 | `page_fields(page)` | Typed, resolved page fields of any page |
 | `collection('name')` | Live items of a collection (published, not scheduled / expired) |
+| `pages({parent, template, where, sort, limit, page})` | A content query over pages: an iterable result with `total`, `page`, `pageCount`, `hasNext`, `hasPrevious`; also `deep`, `offset`, `includeUnlisted`, `includeGated`, `references`, `via` *(station0 ≥ 0.18, see [Queries](#queries-paging-and-relations-station0--018))* |
+| `collection('name', {where, sort, limit, page})` | The same query over a collection's live items (without options: the plain list as before) *(≥ 0.18)* |
+| `referrers(target, {kind, template, collection, via, sort, limit})` | Live pages and items whose `select` fields point at `target` (a page, an item, `/path` or `collection/slug`) — "what links here" *(≥ 0.18)* |
 | `collection_item('name', 'slug')` | One live item, or `null` |
 | `render_collection_item(item)` | The item body as HTML |
 | `action_state('name')` | State / flash messages of a [site action](#site-actions-forms) — read once per render |
@@ -902,6 +921,7 @@ php vendor/bin/console user:reset-password <email>
 php vendor/bin/console cache:clear
 php vendor/bin/console index:rebuild             # re-read all content into the content index (station0 ≥ 0.16)
 php vendor/bin/console search:rebuild            # build the full-text search index in one go (station0 ≥ 0.17)
+php vendor/bin/console relations:rebuild         # build the reverse-relation store in one go (station0 ≥ 0.18)
 php vendor/bin/console assets:relink --dry-run   # convert old absolute /media links to page-local names
 php vendor/bin/console assets:sanitize-svg [--dry-run]   # clean SVGs stored by hand or before 0.11 (station0 ≥ 0.11)
 php vendor/bin/console thumbs:warm [baseUrl]      # pre-generate thumbnails, every language (site must be running)
