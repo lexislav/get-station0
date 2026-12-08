@@ -90,8 +90,9 @@ return function (
         // set here wins over the saved one. See station0 docs/plugins.md.
         "plugins" => [
             // Redirect manager (station0 >= 0.10.1): 301s when a page is renamed
-            // or moved, rules in site/content/_redirects.yaml, 404 log.
-            // See /guide/redirects and station0 docs/redirects.md.
+            // or moved, rules in site/content/_redirects.yaml, 404 log with a
+            // trend chart, referrers and bulk tools (>= 0.17.2; daily history
+            // kept "logDays" => 90). See /guide/redirects and station0 docs/redirects.md.
             "redirects" => [],
             // SEO (station0 >= 0.15): <title>, meta description, canonical,
             // Open Graph / X cards, hreflang, /sitemap.xml, /robots.txt with an
