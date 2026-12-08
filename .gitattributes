@@ -1,0 +1,6 @@
+# Development-only files of the skeleton repo: left out of `composer create-project` (dist archives).
+/.claude/settings.json export-ignore
+/.claude/CLAUDE.md export-ignore
+/.gitattributes export-ignore
+/scripts export-ignore
+/sessions export-ignore
