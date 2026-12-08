@@ -1,8 +1,12 @@
 Title: Admin menu groups
+Template: topic
 Status: published
+Published: true
+Updated: 2026-12-08 19:42:38
 Sort: 80
 Summary: Give a part of the site its own tab in the admin's sidebar — pages and collections together, optionally only for some roles. Not the site's menu.
 ---
+
 - type: text
   body: |
     An **admin menu group** is a tab in the **admin's sidebar** — it has

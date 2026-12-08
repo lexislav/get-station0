@@ -1,8 +1,12 @@
 Title: Users and roles
+Template: topic
 Status: published
-Sort: 85
+Published: true
+Updated: 2026-12-08 19:42:38
+Sort: 90
 Summary: Who can do what in the admin. Three fixed roles — admin, editor, member — plus a few per-feature limits. No per-page permissions.
 ---
+
 - type: text
   body: |
     User accounts live in the SQLite database `writable/db.sqlite`, next to

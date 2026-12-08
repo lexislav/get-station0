@@ -1,10 +1,14 @@
 Title: SEO and sharing
+Template: topic
 Status: published
-Sort: 122
+Published: true
+Updated: 2026-12-08 19:42:38
+Sort: 150
 Demo: /sitemap.xml
 Summary: The bundled seo plugin writes titles, descriptions, canonical URLs, social cards and structured data, and serves sitemap.xml, robots.txt with an AI crawler policy, llms.txt and a Markdown version of every page.
 Seo_description: How the bundled seo plugin handles titles, descriptions, social cards, structured data, sitemap.xml, robots.txt, llms.txt and Markdown versions of pages.
 ---
+
 - type: text
   body: |
     This site enables the bundled **seo** plugin in `site/config.php`, with

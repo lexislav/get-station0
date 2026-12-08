@@ -1,9 +1,13 @@
 Title: Forms and site actions
+Template: topic
 Status: published
-Sort: 100
+Published: true
+Updated: 2026-12-08 19:42:38
+Sort: 110
 Summary: Handle a form post with a small PHP file in site/actions/ — validation, rate limiting, flash messages, mail.
 Demo: /contact
 ---
+
 - type: text
   body: |
     A **site action** is the site's own request handler — one PHP file in

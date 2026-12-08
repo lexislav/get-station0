@@ -1,9 +1,13 @@
 Title: Page builder
+Template: topic
 Status: published
+Published: true
+Updated: 2026-12-08 19:42:38
 Sort: 30
 Summary: Compose a page from typed blocks. A block type is a folder with a schema (the admin form) and a Twig template (the HTML).
 Demo: /work
 ---
+
 - type: text
   body: |
     A page body can be a **list of blocks**. In the admin the editor adds,

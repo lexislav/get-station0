@@ -1,8 +1,12 @@
 Title: Console
+Template: topic
 Status: published
-Sort: 140
+Published: true
+Updated: 2026-12-08 19:42:38
+Sort: 190
 Summary: Everything you can do from the terminal — run it from the project root.
 ---
+
 - type: text
   body: |
     ```

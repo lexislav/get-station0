@@ -1,8 +1,12 @@
 Title: Pages are folders
+Template: topic
 Status: published
+Published: true
+Updated: 2026-12-08 19:42:38
 Sort: 10
 Summary: A page is a directory with one .txt file. The directory tree is the URL tree, the file name picks the template.
 ---
+
 - type: text
   body: |
     Every page lives in `site/content/pages/`. The **directory** gives the

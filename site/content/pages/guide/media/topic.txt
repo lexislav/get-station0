@@ -1,8 +1,12 @@
 Title: Media
+Template: topic
 Status: published
+Published: true
+Updated: 2026-12-08 19:42:38
 Sort: 70
 Summary: Files live next to the page that uses them. Images are resized on demand into signed, cached thumbnails.
 ---
+
 - type: text
   body: |
     Upload an image in the admin and it lands **in the page's folder**:

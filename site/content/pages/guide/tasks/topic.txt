@@ -1,8 +1,12 @@
 Title: Tasks
+Template: topic
 Status: published
-Sort: 110
+Published: true
+Updated: 2026-12-08 19:42:38
+Sort: 120
 Summary: Your own scripts — imports, exports, reports — run from the admin or the console, or automatically after a save.
 ---
+
 - type: text
   body: |
     A **task** is a PHP file in `site/tasks/`. It shows up in the admin under

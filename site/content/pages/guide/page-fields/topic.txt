@@ -1,9 +1,13 @@
 Title: Page fields
+Template: topic
 Status: published
+Published: true
+Updated: 2026-12-08 19:42:38
 Sort: 40
 Summary: Give a template its own typed fields — price, hero image, specs — edited above the page builder and stored in the front matter.
 Demo: /catalog/desk-lamp
 ---
+
 - type: text
   body: |
     Blocks are for free-form content. When every page of a kind has the
