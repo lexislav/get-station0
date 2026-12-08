@@ -50,7 +50,7 @@ return [
     'site/content/pages/guide/collections/topic.txt' => 'a6011868bd808ca463c5e63e69eb0349604f5555',
     'site/content/pages/guide/console/topic.txt' => '417cc45732595e8853e54e3f05de2ca28985e74b',
     'site/content/pages/guide/forms/topic.txt' => 'ed38c780d5fc015e362017e9a197f22145e275c1',
-    'site/content/pages/guide/guide.txt' => 'c142501dd7ea8dc457ff3bcf98c44ba320733a27',
+    'site/content/pages/guide/guide.txt' => '62c7d09d03f659c6081f3e15fad6499ccd891bb0',
     'site/content/pages/guide/media/dunes.jpg' => '6320ba9a569874322e33192e049d8e69830fe024',
     'site/content/pages/guide/media/forest.jpg' => '74d91ca1c4bbf7652e2bc8848451442368c752f6',
     'site/content/pages/guide/media/lake.jpg' => '82d7a686256554885ac490492f4dd3b24465453e',
