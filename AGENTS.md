@@ -313,10 +313,11 @@ fields:
   `date-desc`, newest first (date = `PublishedAt` → `PublishAt` → `Updated`
   → file mtime; undated last); other pages to `custom` (`Sort:`, then
   title). On the homepage it orders the top level. A hand-ordered stream
-  needs `ChildOrder: custom` — `/guide` and `/catalog` have it. The admin's
-  stream records panel has an Order switch; records are draggable **only in
-  Custom**, and switching to Custom writes the shown order as `Sort:` 10,
-  20…. It is a structure key (default-language file only). See
+  needs `ChildOrder: custom` — `/guide` and `/catalog` have it. The order is
+  part of the stream's definition, set in its front matter like
+  `AllowedChildTemplates`: the admin's stream panel only shows it, and
+  editors can drag records **only with `ChildOrder: custom`** (the first drag
+  writes `Sort:` 10, 20…). It is a structure key (default-language file only). See
   `vendor/lexislav/station0/docs/ordering.md`.
 - **Admin menu groups** (tabs in the admin sidebar, not the site menu): `Group: Catalog` (page front matter, whole subtree) and
   `group: Catalog` (`_collection.yaml`) share one admin tab. Optional
@@ -523,7 +524,7 @@ than with a page or a site action. See
 
 - [README.md](README.md) — full, human-oriented guide (same topics, more examples).
 - `vendor/lexislav/station0/docs/visibility.md` — publication, scheduling, inheritance.
-- `vendor/lexislav/station0/docs/ordering.md` — `ChildOrder`, the admin Order switch, the `order` argument *(≥ 0.18)*.
+- `vendor/lexislav/station0/docs/ordering.md` — `ChildOrder`, dragging in the admin, the `order` argument *(≥ 0.18)*.
 - `vendor/lexislav/station0/docs/routing.md` — canonical URLs (301s), host / HTTPS rules, HTTP caching and sessions.
 - `vendor/lexislav/station0/docs/content-index.md` — the content index, `index.check`, deploy step.
 - `vendor/lexislav/station0/docs/plugins.md` — plugin config and API.
