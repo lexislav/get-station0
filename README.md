@@ -171,8 +171,9 @@ The body: Markdown, or a YAML list of blocks (see below).
 | `Listing` | `listed` (default) / `nav-hidden` (live, not in menus) / `unlisted` (live, URL only — not in menus or `child_pages()`) |
 | `Cascade` | `false` = when this page is not live, its subpages stay live. By default a hidden page hides its whole subtree. |
 | `Author`, `Updated` | Informational; `Updated` is set on save |
-| `Sort` | Order among siblings (lower first; otherwise alphabetical). Drag & drop in the admin sets it. |
+| `Sort` | Order among siblings (lower first; otherwise alphabetical) when the parent's order is `custom`. Drag & drop in the admin sets it. |
 | `AllowedChildTemplates` | Turns the page into a **stream** (see below) |
+| `ChildOrder` | *(station0 ≥ 0.18)* Order of this page's children: `date-desc` / `date-asc` / `title-asc` / `title-desc` / `custom` (`Sort`, then title). Default: `date-desc` for a stream, `custom` otherwise. On the homepage it orders the main menu. See [ordering](#ordering-the-children). |
 
 Any other key you add (for example `Subtitle: …`) is kept and available in Twig as `page.extra.subtitle`. Keys are case-insensitive and lower-cased on read. For fields that editors should manage, use [page fields](#page-fields).
 
@@ -414,7 +415,31 @@ AllowedChildTemplates: article
 {% endfor %}
 ```
 
-`child_pages()` returns only live pages (published, not scheduled or expired, under live parents) in `Sort` order, including `nav-hidden` ones but not `unlisted` ones (`child_pages(path, true)` includes those too).
+`child_pages()` returns only live pages (published, not scheduled or expired, under live parents) in the parent's order (below), including `nav-hidden` ones but not `unlisted` ones (`child_pages(path, true)` includes those too).
+
+### Ordering the children
+
+*(station0 ≥ 0.18)* A stream lists its entries **newest first**. The date is `PublishedAt`, else `PublishAt`, else `Updated`, else the file's modification time; pages without a date go last, and ties break on title. Other pages keep the `Sort` order. `ChildOrder:` on the parent changes it:
+
+```
+Title: Guide
+AllowedChildTemplates: topic
+ChildOrder: custom      # date-desc (stream default) | date-asc | title-asc | title-desc | custom
+---
+```
+
+- The admin's stream records panel has an **Order** switch (Date ↓ · Date ↑ · A–Z · Z–A · Custom) that writes `ChildOrder:`. Entries can be dragged **only in Custom**. Switching to Custom first writes the order shown as `Sort:` 10, 20, 30…, so nothing moves.
+- A stream with a hand-made order (chapters, products) needs `ChildOrder: custom`. In the demo, `/guide` and `/catalog` have it; `/blog` stays on the date default.
+- `ChildOrder` is a structure key like `Sort`: it is read from the default-language file only.
+- A template can override the order for one call with the `order` argument (named or positional; an unknown value falls back to the parent's order):
+
+```twig
+{% for child in child_pages(page.urlPath, order: 'title-asc') %}…{% endfor %}
+{% for p in nav_pages('/docs', order: 'custom') %}…{% endfor %}
+{% for p in top_level_pages(order: 'title-asc') %}…{% endfor %}
+```
+
+Upgrading from before 0.18: streams used to follow `Sort`. Add `ChildOrder: custom` to any stream whose order is made by hand. Full reference: [docs/ordering.md](https://github.com/lexislav/station0/blob/main/docs/ordering.md).
 
 ---
 
@@ -615,9 +640,9 @@ product:
 
 | Function | Returns |
 |---|---|
-| `top_level_pages()` | Live first-level pages for the main navigation (skips `nav-hidden` / `unlisted`); same as `nav_pages('/')` |
-| `nav_pages('/services')` | Live children for a submenu (skips `nav-hidden` / `unlisted`) |
-| `child_pages('/blog')` | Live direct children of a page, sorted (skips `unlisted`; `child_pages('/blog', true)` includes them) |
+| `top_level_pages()` | Live first-level pages for the main navigation (skips `nav-hidden` / `unlisted`); same as `nav_pages('/')`. Full signature: `top_level_pages(includeGated = false, order = null)` |
+| `nav_pages('/services')` | Live children for a submenu (skips `nav-hidden` / `unlisted`). Full signature: `nav_pages(url, includeGated = false, order = null)` |
+| `child_pages('/blog')` | Live direct children of a page in its `ChildOrder` (skips `unlisted`; `child_pages('/blog', true)` includes them). Full signature: `child_pages(url, includeUnlisted = false, includeGated = false, order = null)`; `order` *(≥ 0.18)* overrides the parent's order, e.g. `child_pages('/blog', order: 'title-asc')` |
 | `page('/path')` | A live page by path, or `null` |
 | `page_fields(page)` | Typed, resolved page fields of any page |
 | `collection('name')` | Live items of a collection (published, not scheduled / expired) |
@@ -807,7 +832,7 @@ greeting: Hello {name}
 
 `{{ t('greeting', {name: visitor.label}) }}` fills the placeholder. A missing key falls back to the default language, then to the third argument of `t()`, then to the key itself.
 
-**What is shared and what isn't.** The page's structure — `Template`, `Sort`, `AllowedChildTemplates`, `Group`, `Listing`, `Cascade`, `Access` — always comes from the default file, so the tree is the same in every language. `Status` and the publish dates can differ, so a translation can stay a draft while the original is live. Values that shouldn't be translated, such as a price or a product photo, get `translate: false` in the template manifest; they are edited on the default tab only:
+**What is shared and what isn't.** The page's structure — `Template`, `Sort`, `ChildOrder`, `AllowedChildTemplates`, `Group`, `Listing`, `Cascade`, `Access` — always comes from the default file, so the tree is the same in every language. `Status` and the publish dates can differ, so a translation can stay a draft while the original is live. Values that shouldn't be translated, such as a price or a product photo, get `translate: false` in the template manifest; they are edited on the default tab only:
 
 ```yaml
 fields:

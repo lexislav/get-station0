@@ -2,6 +2,7 @@ Title: Guide
 Status: published
 Sort: 10
 AllowedChildTemplates: topic
+ChildOrder: custom
 ---
 Station0 in eighteen short chapters. Each one explains a feature and points
 to the page of this site that uses it — open that page in the
@@ -9,5 +10,7 @@ to the page of this site that uses it — open that page in the
 
 This page is a small **stream**: its front matter says
 `AllowedChildTemplates: topic`, so the admin only lets you add `topic` pages
-below it, and `guide.twig` lists them with `child_pages()`. The line under
-each title is the topic's `summary` page field, read with `page_fields()`.
+below it, and `guide.twig` lists them with `child_pages()`. Streams list
+newest first by default; `ChildOrder: custom` keeps these chapters in their
+`Sort:` order instead. The line under each title is the topic's `summary`
+page field, read with `page_fields()`.
