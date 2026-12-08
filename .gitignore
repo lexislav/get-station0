@@ -16,3 +16,4 @@
 .DS_Store
 .claude/worktrees/
 /.stats/
+__pycache__/
