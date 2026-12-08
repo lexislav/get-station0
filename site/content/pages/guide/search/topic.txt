@@ -1,8 +1,12 @@
 Title: Search
+Template: topic
 Status: published
-Sort: 127
+Published: true
+Updated: 2026-12-08 19:42:38
+Sort: 170
 Summary: Full-text search on the site (search()) and ⌘K in the admin. station0 >= 0.17
 ---
+
 - type: text
   body: |
     Station0 indexes every page and collection item in

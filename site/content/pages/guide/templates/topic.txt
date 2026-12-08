@@ -1,8 +1,12 @@
 Title: Templates
+Template: topic
 Status: published
-Sort: 130
+Published: true
+Updated: 2026-12-08 19:42:38
+Sort: 180
 Summary: Twig templates in site/templates/, the variables every page gets, and the helpers that load other content.
 ---
+
 - type: text
   body: |
     A page template extends `layout.twig` and fills its blocks:

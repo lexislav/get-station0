@@ -1,8 +1,12 @@
 Title: Redirects
+Template: topic
 Status: published
-Sort: 120
+Published: true
+Updated: 2026-12-08 19:42:38
+Sort: 140
 Summary: The bundled redirects plugin keeps old URLs working — automatically when a page is renamed, plus your own rules and a 404 log with trends and fix-it tools.
 ---
+
 - type: text
   body: |
     Plugins are optional features you switch on in `site/config.php`. This

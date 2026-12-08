@@ -1,8 +1,12 @@
 Title: Plugins
+Template: topic
 Status: published
-Sort: 115
+Published: true
+Updated: 2026-12-08 19:42:38
+Sort: 130
 Summary: Optional features you switch on in site/config.php — bundled with Station0 or installed with Composer. Off means not loaded at all.
 ---
+
 - type: text
   body: |
     A **plugin** is a feature that not every site needs. It is off until

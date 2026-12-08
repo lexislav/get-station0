@@ -1,8 +1,12 @@
 Title: Multilingual pages
+Template: topic
 Status: published
-Sort: 125
+Published: true
+Updated: 2026-12-08 19:42:38
+Sort: 160
 Summary: Serve the same page tree in several languages. A translation is one more file next to the page; folders, images and sub-pages are shared. (station0 ≥ 0.11)
 ---
+
 - type: text
   body: |
     Languages are off until you list them in `site/config.php`. This demo

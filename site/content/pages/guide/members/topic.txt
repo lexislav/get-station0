@@ -1,9 +1,13 @@
 Title: Members
+Template: topic
 Status: published
-Sort: 90
+Published: true
+Updated: 2026-12-08 19:42:38
+Sort: 100
 Summary: Gate a page, a section or the whole site to signed-in members, with sign-in by password or e-mailed link.
 Demo: /members
 ---
+
 - type: text
   body: |
     Members-only access is off until you configure it. This site has, in

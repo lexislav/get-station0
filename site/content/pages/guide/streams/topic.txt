@@ -1,9 +1,13 @@
 Title: Streams
+Template: topic
 Status: published
+Published: true
+Updated: 2026-12-08 19:42:38
 Sort: 50
 Summary: A blog or a news section: a parent page that accepts only one kind of child page and lists them — with categories.
 Demo: /blog
 ---
+
 - type: text
   body: |
     A **stream** is a page with `AllowedChildTemplates` in its front matter:

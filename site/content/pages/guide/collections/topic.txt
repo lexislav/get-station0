@@ -1,9 +1,13 @@
 Title: Collections
+Template: topic
 Status: published
+Published: true
+Updated: 2026-12-08 19:42:38
 Sort: 60
 Summary: Headless content with no URL of its own — banners, people, categories, reusable blocks — loaded by templates. Item titles can be built from the fields.
 Demo: /studio
 ---
+
 - type: text
   body: |
     A **collection** is a folder of items in `site/content/collections/`.
