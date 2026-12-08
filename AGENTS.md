@@ -427,7 +427,10 @@ at `/<key>.txt`), never from local hosts; `console seo:indexnow --all`. See
 
 Bundled: `"redirects" => []` *(≥ 0.10.1)* — automatic 301s on slug change /
 move, rules in `site/content/_redirects.yaml` (exact, `{slug}` / `{path*}`
-patterns, regex, 410; `lang:` per language *(≥ 0.11)*), 404 log. Redirect old URLs with a rule there rather
+patterns, regex, 410; `lang:` per language *(≥ 0.11)*), 404 log — with a
+daily trend chart, referrers (links from your own site point to the page to
+fix), folder clusters, bulk "Redirect selected" and CSV export *(≥ 0.17.2)*,
+history kept `logDays` (90). Redirect old URLs with a rule there rather
 than with a page or a site action. See
 `vendor/lexislav/station0/docs/redirects.md`.
 
