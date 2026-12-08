@@ -1,0 +1,111 @@
+Title: Queries and relations
+Template: topic
+Status: published
+Sort: 175
+Summary: Ask for pages and items by their fields — filter, sort, page — and find who points at a page or item. station0 >= 0.18
+Demo: /blog
+---
+- type: text
+  body: |
+    `child_pages()` and `collection()` give you everything in one place.
+    When a template needs *some* of it — the five newest articles of a
+    category, products under 100 €, page 2 of the blog — ask with a query.
+    Queries read only the [content index](/guide/console) (front matter),
+    never the files, and return only what a visitor may see: live pages in
+    the current language, [members-only](/guide/members) pages for signed-in
+    visitors.
+
+    ## pages()
+
+    The [blog](/blog) lists its articles like this:
+
+    ```twig
+    {% set articles = pages({
+        parent: page,                 {# its children; deep: true = all descendants #}
+        template: 'article',
+        sort: '-publishedat',         {# "-" = newest first #}
+        limit: 2,
+        page: query.page ?? 1,        {# /blog?page=2 #}
+    }) %}
+
+    {% for a in articles %}<a href="{{ url(a) }}">{{ a.title }}</a>{% endfor %}
+
+    {% if articles.hasNext %}<a href="?page={{ articles.page + 1 }}">Older</a>{% endif %}
+    Page {{ articles.page }} of {{ articles.pageCount }}, {{ articles.total }} articles
+    ```
+
+    Without `parent` it searches the whole site. `includeUnlisted: true`
+    adds unlisted pages, `includeGated: true` members-only ones (teasers).
+
+    ## Filtering with where
+
+    ```twig
+    pages({template: 'product', where: {
+        color: 'red',                      {# equal (letter case ignored) #}
+        size: ['m', 'l'],                  {# any of #}
+        price: {'>=': 10, '<': 100},       {# numbers compare as numbers, 9,5 too #}
+        publishedat: {'>=': '2026-01-01'},
+        subtitle: {exists: true},
+    }})
+    ```
+
+    Fields are the front-matter keys in lower case — your page fields
+    (`price`), `publishedat`, `author`, plus `title`, `slug`, `template`,
+    `parent`. A list field (tags) matches when any of its values does.
+    Operators: `=` `!=` `<` `<=` `>` `>=` `in` `not in` `contains` `exists`.
+    `sort` takes one field or a list: `['category', '-publishedat']`.
+
+    ## Collections
+
+    `collection('people')` stays as it was. Give it options and it filters,
+    sorts and pages like `pages()`:
+
+    ```twig
+    {% for p in collection('people', {where: {role: ['Designer', 'Editor']}, sort: 'surname'}) %}
+    ```
+
+    ## Relations: who points here
+
+    A `select` with `options_from` stores a reference — an item's slug, a
+    page's path. Station0 keeps the other direction too (in
+    `writable/cache/relations.sqlite`), from page fields, collection fields
+    and block fields, also inside lists:
+
+    ```twig
+    {# the articles in a category — on /blog/categories #}
+    {% for a in referrers(cat, {kind: 'page', template: 'article', via: 'categories'}) %}
+
+    {# "Linked from" under each article: pages whose Related pages block picks it #}
+    {% for p in referrers(page, {kind: 'page'}) %}
+
+    {# the same as a filter: /blog?category=how-to #}
+    pages({parent: page, references: category, via: 'categories'})
+    ```
+
+    `via` names the field the reference sits in (a block field as just its
+    name, or `related.pages`). Try it: [/blog/categories](/blog/categories),
+    [/blog?category=how-to](/blog?category=how-to), and "Linked from" at the
+    end of [Writing in Markdown](/blog/editing-basics).
+
+    ## In the admin
+
+    The edit form of a page or a collection item shows **Used by** in its
+    side column: every page and item that points at it, drafts included,
+    with a link to each. Deleting something that is used warns how many
+    links will break.
+
+    ## Keeping it fresh
+
+    Like search, relations follow the content by themselves: saves at once,
+    files edited by hand on the next request. On large sites build them
+    ahead in the deploy script:
+
+    ```
+    php vendor/bin/console relations:rebuild
+    ```
+- type: related
+  heading: Related
+  pages:
+    - path: /guide/streams
+    - path: /guide/collections
+    - path: /guide/search
