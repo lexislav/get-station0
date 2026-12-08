@@ -1,6 +1,7 @@
 # Embeds an item of the shared-blocks collection — edit it once, it changes
 # on every page that uses it.
 label: Shared block
+icon: "♻️"
 fields:
   item:
     type: select

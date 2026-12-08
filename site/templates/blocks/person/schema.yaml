@@ -1,13 +1,16 @@
 # Shows a `select` filled from a collection: the editor picks a person,
 # the block stores the item's slug.
 label: Person card
+icon: "👤"
 fields:
   person:
     type: select
     label: Person
+    width: 1/2
     options_from: collection:people
     option_label: "{title} ({role})"
     sort_by: surname
   note:
     type: text
     label: Note under the card
+    width: 1/2

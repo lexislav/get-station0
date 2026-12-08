@@ -1,6 +1,7 @@
 # Shows the `image` field type: stored as a bare filename next to the page,
 # delivered to the template as a /media/… URL.
 label: Quote
+icon: "❝"
 fields:
   text:
     type: textarea
@@ -8,6 +9,8 @@ fields:
   author:
     type: text
     label: Author
+    width: 1/2
   photo:
     type: image
     label: Photo
+    width: 1/2

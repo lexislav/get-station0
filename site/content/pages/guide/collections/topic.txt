@@ -98,6 +98,28 @@ Demo: /studio
       `php vendor/bin/console collections:retitle people --dry-run`, then
       without `--dry-run`.
 
+    ## Arranging the item form
+
+    `_collection.yaml` lays out the item form like a page manifest
+    *(station0 ≥ 0.16)*: `tabs:` (a tab holds the item's body with
+    `body: true`), per field `tab:`, `section: meta` for the right-hand
+    column, `width:` for fields side by side and `type: info` for a help box.
+    The `people` collection has a *Person* tab with the name fields in two
+    columns, a *Profile* tab with the bio and the photo on the right:
+
+    ```yaml
+    tabs:
+      person:  { label: Person }
+      profile: { label: Profile, body: true }
+    fields:
+      name:    { type: text, label: First name, width: 1/2 }
+      surname: { type: text, label: Surname, width: 1/2 }
+      photo:   { type: image, label: Photo, section: meta }
+    ```
+
+    Collections have no SEO tab, so `seo` is an ordinary tab id there. More
+    in [Editor layout](/guide/editor-layout).
+
 - type: callout
   tone: warning
   title: Collections only

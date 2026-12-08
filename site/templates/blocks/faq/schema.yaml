@@ -2,6 +2,7 @@
 # with this block also gets FAQPage structured data (JSON-LD) — the plugin
 # reads `items` / `question` / `answer` (option `faq` to rename them).
 label: FAQ
+icon: "❓"
 fields:
   heading:
     type: text

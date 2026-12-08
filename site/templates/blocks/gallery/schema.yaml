@@ -1,4 +1,5 @@
 label: Gallery
+icon: "🖼️"
 fields:
   columns:
     type: number
@@ -23,6 +24,8 @@ fields:
       caption:
         type: text
         label: Caption
+        width: 1/2
       alt:
         type: text
         label: Alt text
+        width: 1/2

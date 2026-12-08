@@ -33,8 +33,9 @@ Demo: /catalog/desk-lamp
     allowedBlocks: [text, gallery, callout, quote]
     ```
 
-    The admin shows them in a *Page fields* panel above the blocks, and saves
-    them into the front matter:
+    The admin shows them above the blocks — or on tabs and in the right
+    column, see [Editor layout](/guide/editor-layout) — and saves them into
+    the front matter:
 
     ```
     Title: Desk lamp
@@ -72,6 +73,10 @@ Demo: /catalog/desk-lamp
     | `color` | `#rrggbb` | |
     | `image`, `file` | `/media/…` URL | |
     | `list` | array of rows | `item:` = the sub-fields |
+    | `info` | — (a help box, never stored) | `label`, `text` (Markdown) |
+
+    Every field also takes `width:` (`1/2`, `1/3`, `2/3`, `1/4`, `3/4`)
+    *(station0 ≥ 0.16)*.
 
     The same types work in block schemas, collection schemas and task
     parameters.

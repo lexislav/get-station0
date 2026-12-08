@@ -7,8 +7,9 @@ is in [README.md](README.md).
 Station0 is a flat-file CMS on Slim 4 + Twig 3. Content is plain text in
 `site/content/`, templates are Twig in `site/templates/`, the admin edits the
 same files. SQLite (`writable/db.sqlite`) holds no content — only runtime
-data: user accounts, member sign-ins and links, rate limits, plugin
-migrations and (redirects plugin) the 404 log and hit counts.
+data: user accounts and their admin preferences, member sign-ins and links,
+rate limits, plugin migrations, the opt-in search log and (redirects plugin)
+the 404 log and hit counts.
 
 ## Ground rules
 
@@ -49,7 +50,7 @@ migrations and (redirects plugin) the 404 log and hit counts.
 The demo content explains itself — every page describes the feature it uses,
 and `/guide` (a stream of `topic` pages) covers them in order. Live demos:
 `/` (Markdown), `/guide/visibility/*` (every visibility state), `/work` (one
-block of each type), `/catalog` (page fields, `Group: Catalog`), `/blog` (a stream
+block of each type), `/catalog` (page fields, editor layout: tabs / right column / widths / info, `Group: Catalog`), `/blog` (a stream
 of `article` pages with categories), `/studio` (collections, `Group: Marketing`), `/members`
 (`Access: members`, `login.twig`), `/contact` (the `contact` site action),
 `/search` (`search.twig`, the header search box).
@@ -184,6 +185,9 @@ fields:
 `blocks/callout/`. A block whose template throws renders as
 `<!-- block:<type> render error -->` and is logged to `writable/logs/app.log`.
 A new block directory shows up in the admin's "+ Add block" bar immediately.
+`icon:` in `schema.yaml` *(≥ 0.16)* — an emoji, short text or inline
+`<svg …>` — is shown in that list and in the block's header in the builder
+(generic icon without it). Block fields take `width:` and `type: info` too.
 
 ## Template manifest (`<template>.blocks.yaml`)
 
@@ -205,6 +209,36 @@ URL), `{% for f in fields.features %}`. For other pages:
 (`title`, `template`, `status`, `sort`, `body`, `group`, `listing`, …) —
 such fields are dropped.
 
+**Editor layout** *(≥ 0.16)* — the same manifest arranges the page form:
+
+```yaml
+tabs:              # content tabs, in order; "SEO & sharing" is always last
+  content: { label: Description, blocks: true }   # the builder sits here
+  details: { label: Details, fields: [specs, datasheet] }
+fields:
+  howto:    { type: info, label: How to fill in, text: "Price is in the **right column**." }
+  subtitle: { type: text, label: Subtitle, width: 2/3 }
+  badge:    { type: text, label: Badge, width: 1/3 }
+  price:    { type: number, label: Price, section: meta }  # right column
+  accent:   { type: color, label: Accent, tab: details }
+  teaser:   { type: text, label: Teaser, tab: seo }        # SEO & sharing tab
+```
+
+- A field goes to `section: meta` (right column, under Publication and
+  Address) → else its own `tab:` → else the tab whose `fields:` lists it →
+  else the first tab. `tab: seo` = the SEO & sharing tab. The builder sits
+  on the first tab with `blocks: true`, else the first tab. Empty tabs are
+  hidden; no `tabs:` = one Content tab, as before.
+- `width: 1/2 | 1/3 | 2/3 | 1/4 | 3/4` puts fields side by side on a
+  12-column grid (page fields, block schemas, collection schemas, task
+  params, list sub-fields = share of the row). Any other value = full
+  width; so is everything below 760 px and in the right column.
+- `type: info`: an instructions box (`label` = optional heading, `text` =
+  Markdown). No input, never stored, not in `fields` — works in manifests,
+  block schemas and `_collection.yaml`.
+- The right column also lists the page's files (thumbnails, copy file
+  name, upload).
+
 ## Field types
 
 Used in block `schema.yaml`, manifest `fields`, collection `_collection.yaml`
@@ -220,6 +254,11 @@ and task `params`:
 | `image` | `/media/…` URL (stored: bare filename) | |
 | `file` | `/media/…` URL | |
 | `list` | array of rows | `item:` = sub-fields (an `image` sub-field enables multi-upload) |
+| `info` *(≥ 0.16)* | — (display only, never stored) | `label`, `text` (Markdown) |
+
+Every field also takes `label`, `width` (`1/2`, `1/3`, `2/3`, `1/4`, `3/4`;
+*≥ 0.16*), and in manifests / `_collection.yaml` `tab:` and `section: meta`
+(see Template manifest).
 
 Select options:
 
@@ -258,6 +297,17 @@ fields:
   `item.extra.<field>`, `render_collection_item(item)` for the body.
 - Items have `Status` / `PublishAt` / `ExpireAt` like pages; only live items
   are returned.
+- Item form layout *(≥ 0.16)*: `_collection.yaml` takes `tabs:`, per-field
+  `tab:`, `section: meta`, `width:` and `type: info` like a page manifest.
+  A tab holds the item's body with `body: true` (else the first tab);
+  there is no SEO tab, so `seo` is an ordinary tab id:
+  ```yaml
+  tabs:
+    main:  { label: Product, body: true }
+    specs: { label: Specs, fields: [weight, size] }
+  fields:
+    price: { type: number, label: Price, section: meta, width: 1/2 }
+  ```
 - Multilingual sites *(≥ 0.12)*: translations in `<slug>/item.en.txt`; mark
   language-independent fields `translate: false` (see Languages).
 - **Computed title** *(≥ 0.10)*: `title: {from: "{brand} – {model}", input: readonly | editable | hidden}`.
@@ -294,6 +344,11 @@ fields:
   ```yaml
   catalog: { label: Catalog, icon: "🗂️", roles: [editor] }
   ```
+- **Admin for editors** *(≥ 0.16)*: the sidebar shows `name` from
+  `site/config.php` and collapses to icons; **⌘K / Ctrl+K** (or `/`)
+  searches all pages and items *(≥ 0.17)*; the profile page (user block at
+  the bottom of the sidebar) changes one's own password and sets
+  **Appearance**: System / Dark / Light (stored per account).
 
 ## Members-only access *(≥ 0.9)*
 

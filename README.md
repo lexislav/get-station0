@@ -282,6 +282,16 @@ fields:
 
 **Adding a block type:** create the directory with both files. It appears in the admin's "+ Add block" bar immediately. Image values are stored as bare file names and arrive in `template.twig` as full `/media/…` URLs.
 
+**Block icon** *(station0 ≥ 0.16)*: `icon:` in `schema.yaml` — an emoji, short text or inline `<svg …>` markup — is shown in the "+ Add block" list and in the block's header in the builder; without it a generic icon is used. Block fields also take `width:` and `type: info` (see [Editor layout](#editor-layout-tabs-side-column-widths-instructions)).
+
+```yaml
+label: Callout
+icon: "💡"
+fields:
+  title: { type: text, label: Title, width: 2/3 }
+  tone:  { type: select, label: Tone, options: [info, tip], width: 1/3 }
+```
+
 All field types are listed in the [field types reference](#field-types-reference).
 
 ---
@@ -383,6 +393,42 @@ Details:
 - A new page starts from the schema `default` values.
 - Field names must not clash with built-in keys (`title`, `template`, `published`, `sort`, `body`, …); such fields are ignored. Keys are case-insensitive on disk, so prefer `snake_case` names.
 
+### Editor layout: tabs, side column, widths, instructions
+
+*(station0 ≥ 0.16)* The same manifest arranges the page's edit form. All keys are optional; without them the form has one *Content* tab with the fields above the builder.
+
+```yaml
+# site/templates/product.blocks.yaml
+tabs:                       # content tabs, in this order (SEO & sharing is always last)
+  product: { label: Product, blocks: true }                  # blocks: true = the builder sits here
+  details: { label: Details, fields: [specs, datasheet] }
+fields:
+  howto:
+    type: info              # instructions for editors: Markdown, no input, never stored
+    label: How to fill in a product
+    text: Price and stock are in the **right column**.
+  subtitle: { type: text, label: Subtitle, width: 2/3 }
+  category: { type: select, label: Category, options_from: collection:categories, width: 1/3 }
+  price:    { type: number, label: Price, section: meta }   # right column
+  accent:   { type: color, label: Accent, tab: details }
+  teaser:   { type: text, label: Teaser, tab: seo }         # on the SEO & sharing tab
+  specs:
+    type: list
+    label: Specifications
+    item:
+      label: { type: text, label: Label, width: 1/3 }       # share of the row
+      value: { type: text, label: Value, width: 2/3 }
+  datasheet: { type: file, label: Datasheet }
+```
+
+- **Where a field goes:** `section: meta` → the right column, under Publication and Address & template; else its own `tab:` (`seo` = the SEO & sharing tab); else the tab whose `fields:` lists it; else the first tab.
+- **The builder** sits on the first tab with `blocks: true`, else on the first tab. A tab with no fields and no builder is not shown. The open tab is kept in the URL hash and survives saving.
+- **`width`** — `1/2`, `1/3`, `2/3`, `1/4` or `3/4` of a 12-column row; any other value (or none) is the full width. Works in page fields, block schemas, collection schemas and task params; on `list` sub-fields it is the share of the row. Below 760 px, and in the right column, every field is full width.
+- **`type: info`** shows `label` (optional heading) and `text` (Markdown). It has no input, is never stored and never reaches `fields` in the template.
+- The layout changes only the form: stored front matter and `fields` stay the same, so you can rearrange an existing template at any time.
+
+The right column also lists the page's **files** (images and documents next to the content file): open one, copy its file name (what fields and Markdown store), or upload more. The demo's `/catalog` products and `/guide/editor-layout` show all of this.
+
 ### Allowed and default blocks
 
 - `allowedBlocks` limits the palette, in the order you list. Unknown names are ignored.
@@ -461,6 +507,19 @@ Without a schema, items are free-form (title + body).
 ```
 
 Collection field values are available as `item.extra.<field>`.
+
+**Item form layout** *(station0 ≥ 0.16)*: `_collection.yaml` takes the same `tabs:`, per-field `tab:`, `section: meta`, `width:` and `type: info` as a [page manifest](#editor-layout-tabs-side-column-widths-instructions). A tab holds the item's body with `body: true` (else the first tab). There is no SEO tab, so `seo` is an ordinary tab id here.
+
+```yaml
+# site/content/collections/people/_collection.yaml
+tabs:
+  person:  { label: Person }
+  profile: { label: Profile, body: true }
+fields:
+  name:    { type: text, label: First name, width: 1/2 }
+  surname: { type: text, label: Surname, width: 1/2 }
+  photo:   { type: image, label: Photo, section: meta }
+```
 
 ### Computed titles
 
@@ -584,8 +643,9 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 | `image` | upload button | `/media/…` URL |
 | `file` | upload button (documents) | `/media/…` URL |
 | `list` | repeatable rows of `item:` sub-fields | array of rows |
+| `info` | a help box: `label` + Markdown `text` *(station0 ≥ 0.16)* | — (never stored) |
 
-Common options: `label`, `default`.
+Common options: `label`, `default`, `width` (`1/2`, `1/3`, `2/3`, `1/4`, `3/4`; *station0 ≥ 0.16*). In a template manifest and `_collection.yaml` also `tab:` and `section: meta` — see [Editor layout](#editor-layout-tabs-side-column-widths-instructions).
 
 A list whose items contain an `image` field gets drag & drop multi-upload, like the gallery block.
 
@@ -653,6 +713,8 @@ Three fixed roles; an account has exactly one:
 | `member` | no admin access — signs in on the public site to see [members-only pages](#members-only-access) |
 
 The only finer controls are `roles` on [admin menu groups](#admin-menu-groups) and on [tasks](#site-tasks--hooks), and `admin.roles` in `site/config.php` (who may enter the admin, default `admin` + `editor`). There are **no per-page permissions** and no approval workflow: any editor can publish, move or delete any page.
+
+**Profile** *(station0 ≥ 0.16)*: the user block at the bottom of the admin sidebar opens your profile — account facts, changing your own password (current password required) and **Appearance**: System (follows the OS, default), Dark or Light, stored per account. **⌘K / Ctrl+K** (or `/`) anywhere in the admin searches every page and item *(station0 ≥ 0.17)*.
 
 Create users in the admin (*Users*, admins only) or with `php vendor/bin/console user:create <username> <email> [admin|editor|member]`. Accounts can be created and deleted, not edited. You can't delete your own account or the last admin. Password reset by e-mail needs working SMTP settings. The demo's `/guide/users-and-roles` page has the full permission table.
 
@@ -957,6 +1019,8 @@ Content never goes into the database. `writable/db.sqlite` (created automaticall
 | Rate limits for sign-ins and site actions | `station0_throttle` | 0.9 |
 | Which plugin migrations have run | `station0_migrations` | 0.10 |
 | 404 log and redirect hit counts (redirects plugin, only when enabled) | `station0_404`, `station0_redirect_hits` | 0.10.1 |
+| Admin preferences per account (Appearance: dark / light) | `station0_user_prefs` | 0.16 |
+| Site search query counts (only with `"search" => ["log" => true]`; words only, no visitor data) | `station0_search_log` | 0.17.1 |
 | 404 daily counts and referrers (redirects plugin; no IPs or user agents) | `station0_404_daily`, `station0_404_refs` | 0.17.2 |
 
 Losing it means re-creating accounts, and members sign in again; the content is unaffected.
