@@ -47,11 +47,12 @@ Demo: /blog
     ---
     ```
 
-    In the admin the stream's records panel has an **Order** switch
-    (Date ↓ · Date ↑ · A–Z · Z–A · Custom) that writes this key. Records can
-    be dragged only in *Custom*, which orders them by `Sort:`; switching to
-    Custom first saves the order shown as `Sort:` 10, 20, 30…, so nothing
-    jumps. Other pages keep the `Sort:` order unless they set `ChildOrder:`.
+    The order is part of the stream's definition, like
+    `AllowedChildTemplates`: editors see it in the stream's records panel
+    (*Order: Newest first*) but don't change it there. Records can be dragged
+    only when the stream says `ChildOrder: custom`, which orders them by
+    `Sort:`; the first drag writes `Sort:` 10, 20, 30…. Other pages keep the
+    `Sort:` order unless they set `ChildOrder:`.
 
     A template can ask for a different order than the page's:
 

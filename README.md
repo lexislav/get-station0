@@ -428,7 +428,7 @@ ChildOrder: custom      # date-desc (stream default) | date-asc | title-asc | ti
 ---
 ```
 
-- The admin's stream records panel has an **Order** switch (Date ↓ · Date ↑ · A–Z · Z–A · Custom) that writes `ChildOrder:`. Entries can be dragged **only in Custom**. Switching to Custom first writes the order shown as `Sort:` 10, 20, 30…, so nothing moves.
+- The order is part of the stream's definition: you set `ChildOrder:` in the stream page's front matter, like `AllowedChildTemplates`, and editors can't change it in the admin. The stream's records panel shows it (e.g. *Order: Newest first*). Entries can be dragged **only with `ChildOrder: custom`**; until the first drag, entries without `Sort:` follow their titles, and the drag then writes `Sort:` 10, 20, 30….
 - A stream with a hand-made order (chapters, products) needs `ChildOrder: custom`. In the demo, `/guide` and `/catalog` have it; `/blog` stays on the date default.
 - `ChildOrder` is a structure key like `Sort`: it is read from the default-language file only.
 - A template can override the order for one call with the `order` argument (named or positional; an unknown value falls back to the parent's order):
