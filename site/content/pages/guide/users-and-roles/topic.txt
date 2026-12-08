@@ -96,6 +96,16 @@ Summary: Who can do what in the admin. Three fixed roles — admin, editor, memb
     - **Safety nets:** you can't delete your own account, nor the last
       admin. Deleting a member ends their sign-ins on the next request.
 
+    ## Your profile
+
+    The user block at the bottom of the admin sidebar opens **your
+    profile** *(station0 ≥ 0.16)*: account facts, changing your own password
+    (the current one is required), and **Appearance** — *System* (follows
+    the operating system), *Dark* or *Light*. The choice is stored with the
+    account, so it follows you to other browsers. Anywhere in the admin,
+    **⌘K** / **Ctrl+K** searches all pages and items
+    (see [Search](/guide/search)).
+
     ## Try it
 
     Create an editor, sign in to [the admin](/admin) in a private window and

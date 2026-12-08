@@ -1,9 +1,13 @@
+# icon (station0 >= 0.16): shown in the "Add block" list and the block header.
+# width (>= 0.16): 1/2, 1/3, 2/3, 1/4, 3/4 of the row; other values = full width.
 # Shows the `select` (static options), `color` and `boolean` field types.
 label: Callout
+icon: "💡"
 fields:
   tone:
     type: select
     label: Tone
+    width: 1/3
     options:
       info: Info
       tip: Tip
@@ -11,12 +15,15 @@ fields:
   title:
     type: text
     label: Title
+    width: 2/3
   body:
     type: textarea
     label: Text (Markdown)
   accent:
     type: color
     label: Accent colour (overrides the tone)
+    width: 1/2
   compact:
     type: boolean
     label: Compact
+    width: 1/2

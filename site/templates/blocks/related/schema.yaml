@@ -1,6 +1,7 @@
 # Shows a list of `select` fields filled from the page tree — the usual way
 # to model "related pages". Each value is a URL path, read with page().
 label: Related pages
+icon: "🔗"
 fields:
   heading:
     type: text

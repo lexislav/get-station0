@@ -1,5 +1,6 @@
 # Shows the `list` field type: repeatable rows of sub-fields.
 label: Feature grid
+icon: "▦"
 fields:
   heading:
     type: text
@@ -11,9 +12,11 @@ fields:
       icon:
         type: text
         label: Icon (emoji)
+        width: 1/4
       title:
         type: text
         label: Title
+        width: 3/4
       text:
         type: textarea
         label: Text

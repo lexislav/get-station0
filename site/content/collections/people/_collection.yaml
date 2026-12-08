@@ -5,25 +5,39 @@ label: People
 title:
   from: "{name} {surname}"
   input: readonly
+# Item form layout (station0 >= 0.16): tabs (`body: true` = the tab with the
+# item's body), `section: meta` = right-hand column, `width:` side by side,
+# `type: info` = help box, never stored. See /guide/editor-layout.
+tabs:
+  person:  { label: Person }
+  profile: { label: Profile, body: true }
 fields:
+  help:
+    type: info
+    text: Name, role and photo appear on the person card; the **Profile** tab holds the bio under it.
   # translate: false (station0 >= 0.12) = the same in every language;
   # only `role` is translated on a multilingual site (item.en.txt).
   name:
     type: text
     label: First name
     translate: false
+    width: 1/2
   surname:
     type: text
     label: Surname
     translate: false
+    width: 1/2
   role:
     type: text
     label: Role
-  photo:
-    type: image
-    label: Photo
-    translate: false
+    width: 1/2
   email:
     type: text
     label: E-mail
     translate: false
+    width: 1/2
+  photo:
+    type: image
+    label: Photo
+    translate: false
+    section: meta
