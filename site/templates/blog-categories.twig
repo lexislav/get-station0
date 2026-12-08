@@ -1,8 +1,8 @@
 {#
   /blog/categories — every category of the blog-categories collection with
-  its articles. Station0 caches whole pages and templates can't read the
-  query string, so instead of /blog?category=x this one page lists all
-  categories, and each category badge links to its #anchor here.
+  its articles. referrers(cat) (station0 >= 0.18) returns the live pages
+  whose select fields point at the category item — here the articles'
+  `categories` field. /blog?category=<slug> filters the blog the same way.
 #}
 {% extends 'layout.twig' %}
 
@@ -10,7 +10,6 @@
 
 {% block body %}
 {% set parent = page.urlPath|split('/')|slice(0, -1)|join('/') %}
-{% set articles = child_pages(parent)|filter(a => a.template == 'article') %}
 <article>
     <p class="crumb"><a href="{{ url(parent) }}">← Blog</a></p>
     <h1>{{ page.title }}</h1>
@@ -21,7 +20,7 @@
             <h2><span class="badge" style="background: {{ cat.extra.color ?? '#eef2ff' }}">{{ cat.title }}</span></h2>
             {% if cat.extra.description %}<p class="muted">{{ cat.extra.description }}</p>{% endif %}
             <ul class="article-list">
-                {% for a in articles|filter(a => cat.slug in page_fields(a).categories|default([])|map(r => r.category)) %}
+                {% for a in referrers(cat, {kind: 'page', template: 'article', via: 'categories', sort: '-publishedat'}) %}
                     <li><a href="{{ url(a) }}">{{ a.title }}</a>
                         {% if a.publishedAt %}<span class="muted"> — {{ a.publishedAt|date('j M Y') }}</span>{% endif %}</li>
                 {% else %}

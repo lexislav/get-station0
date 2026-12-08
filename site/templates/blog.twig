@@ -1,25 +1,35 @@
 {#
   A stream: this page has `AllowedChildTemplates: article, blog-categories`,
-  so only those templates can be created below it. child_pages() lists the
-  live children, sorted; the filter keeps the articles.
+  so only those templates can be created below it.
+
+  The list is a content query (station0 >= 0.18): pages() picks the live
+  articles under this page, newest first, two per page. `?page=2` turns
+  the page; `?category=how-to` keeps the articles whose `categories` field
+  points at that blog-categories item (`references` = a reverse relation).
+  See /guide/queries.
 #}
 {% extends 'layout.twig' %}
 
 {% block title %}{{ page.metatitle ?? page.title }} · {{ app.name }}{% endblock %}
 
 {% block body %}
+{% set category = query.category is defined and query.category ? collection_item('blog-categories', query.category) : null %}
+{% set options = {parent: page, template: 'article', sort: '-publishedat', limit: 2, page: query.page ?? 1} %}
+{% if category %}{% set options = options|merge({references: category, via: 'categories'}) %}{% endif %}
+{% set articles = pages(options) %}
 <article>
     <h1>{{ page.title }}</h1>
     <div class="content">{{ content|raw }}</div>
 
     <p class="category-nav">Categories:
+        <a class="badge{{ category ? '' : ' is-current' }}" href="{{ url(page) }}">All</a>
         {% for cat in collection('blog-categories') %}
-            <a class="badge" href="{{ url(page.urlPath ~ '/categories#' ~ cat.slug) }}" style="background: {{ cat.extra.color ?? '#eef2ff' }}">{{ cat.title }}</a>
+            <a class="badge{{ category and category.slug == cat.slug ? ' is-current' : '' }}" href="{{ url(page) }}?category={{ cat.slug|url_encode }}" style="background: {{ cat.extra.color ?? '#eef2ff' }}">{{ cat.title }}</a>
         {% endfor %}
     </p>
 
     <ul class="article-list">
-        {% for child in child_pages(page.urlPath)|filter(c => c.template == 'article') %}
+        {% for child in articles %}
             {% set f = page_fields(child) %}
             <li>
                 <a href="{{ url(child) }}">{{ child.title }}</a>
@@ -30,8 +40,17 @@
                 {% if f.perex %}<p>{{ f.perex }}</p>{% endif %}
             </li>
         {% else %}
-            <li class="muted">No articles yet.</li>
+            <li class="muted">{{ category ? 'No articles in ' ~ category.title ~ ' yet.' : 'No articles yet.' }}</li>
         {% endfor %}
     </ul>
+
+    {% if articles.pageCount > 1 %}
+        {% set base = url(page) ~ '?' ~ (category ? 'category=' ~ category.slug|url_encode ~ '&' : '') ~ 'page=' %}
+        <nav class="pager">
+            {% if articles.hasPrevious %}<a href="{{ base ~ (articles.page - 1) }}">← Newer</a>{% endif %}
+            <span class="muted">Page {{ articles.page }} of {{ articles.pageCount }} · {{ articles.total }} articles</span>
+            {% if articles.hasNext %}<a href="{{ base ~ (articles.page + 1) }}">Older →</a>{% endif %}
+        </nav>
+    {% endif %}
 </article>
 {% endblock %}

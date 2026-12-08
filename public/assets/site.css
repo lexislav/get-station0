@@ -182,6 +182,9 @@ a.badge:hover { text-decoration: underline; }
 .category-nav { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; color: var(--muted); font-size: .92rem; }
 .category { scroll-margin-top: 1rem; }
 .category h2 { margin-bottom: .25rem; }
+.category-nav .badge.is-current { outline: 2px solid var(--fg); }
+.pager { display: flex; gap: 1rem; align-items: center; margin-top: 1.5rem; }
+.linked-from { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1rem; }
 .category h2 .badge { font-size: 1.1rem; padding: .2rem .75rem; }
 .category:target h2 .badge { outline: 2px solid var(--fg); }
 
