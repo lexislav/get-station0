@@ -265,3 +265,54 @@ article .content .quote blockquote { padding: 0; border: 0; background: none; ma
 .search-results li p { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; }
 .search-results mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; }
 .pager { display: flex; gap: 1rem; align-items: center; }
+
+/* ── Homepage intro picture: the image paragraph that opens the body
+   (home.txt) floats beside the first section; multiply + a radial mask melt
+   its paper into the page. */
+.home-body .content > p:first-child:has(> img:only-child) {
+    float: right; width: 230px; margin: -.5rem -3rem 1rem 2rem;
+}
+.home-body .content > p:first-child > img {
+    display: block; width: 100%; height: auto; border-radius: 0; mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent);
+            mask-image: radial-gradient(closest-side, #000 72%, transparent);
+}
+.home-body .content > p:first-child:has(> img:only-child) + h2 { margin-top: 0; }
+.home-body .content h2:has(+ table) { clear: both; }
+@media (max-width: 900px) {
+    .home-body .content > p:first-child:has(> img:only-child) { margin-right: -.5rem; }
+}
+@media (max-width: 600px) {
+    .home-body .content > p:first-child:has(> img:only-child) { width: 130px; margin: 0 -.5rem .5rem 1rem; }
+}
+
+/* ── Homepage "What's where" (the Markdown table in home.txt) ─────────
+   As wide as the requirements strip above; rows alternate between the
+   hero's paper and a lighter half-tone, cells split by white lines. */
+.home-body .content h2:has(+ table) + table {
+    --w: min(812px, 100vw - 3rem);
+    /* separate + 2px spacing on white = the white lines; lets the corner cells round */
+    display: table; width: calc(var(--w) + 4px); margin: 1.25rem 0 2.5rem calc(50% - var(--w) / 2 - 2px);
+    border-collapse: separate; border-spacing: 2px; font-size: .9rem;
+}
+.home-body .content h2:has(+ table) + table th,
+.home-body .content h2:has(+ table) + table td {
+    padding: .7rem .9rem; border: 0; vertical-align: top; color: #4a463f;
+}
+.home-body .content h2:has(+ table) + table thead th {
+    padding-block: .9rem .6rem; background: #fff;
+    font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8a847b;
+}
+.home-body .content h2:has(+ table) + table tbody tr:nth-child(odd) td { background: #f3f1ec; }
+.home-body .content h2:has(+ table) + table tbody tr:nth-child(even) td { background: #f9f8f5; }
+.home-body .content h2:has(+ table) + table tbody tr:first-child td:first-child { border-top-left-radius: 12px; }
+.home-body .content h2:has(+ table) + table tbody tr:first-child td:last-child { border-top-right-radius: 12px; }
+.home-body .content h2:has(+ table) + table tbody tr:last-child td:first-child { border-bottom-left-radius: 12px; }
+.home-body .content h2:has(+ table) + table tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
+.home-body .content h2:has(+ table) + table td:first-child { font-weight: 600; color: #2b2925; }
+.home-body .content h2:has(+ table) + table a { color: #2b2925; text-decoration-color: #b8b1a5; text-underline-offset: .2em; }
+.home-body .content h2:has(+ table) + table a:hover { text-decoration-color: currentColor; }
+.home-body .content h2:has(+ table) + table code { background: rgba(43, 41, 37, .07); font-size: .85em; }
+@media (max-width: 600px) {
+    .home-body .content h2:has(+ table) + table { display: block; overflow-x: auto; }
+}

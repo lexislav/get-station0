@@ -4,7 +4,7 @@
 // Demo files of get-station0 => sha1 (CRLF read as LF).
 
 return [
-    'public/assets/site.css' => '283040707b930a3e58d9bf05700a64a7be69fcf6',
+    'public/assets/site.css' => '45ecf212df6334a1adf95e187e4e4d2ce87bd5e0',
     'site/actions/contact.php' => '5fdf902e41380f0c83facc7299dbff34b9dd9c25',
     'site/content/_groups.yaml' => '83020c2e1aba7683060bf0036c430471edb74cd9',
     'site/content/_redirects.yaml' => 'e4ea255f9f704ff154640d4ef8122535603db658',
@@ -30,6 +30,7 @@ return [
     'site/content/collections/shared-blocks/_collection.yaml' => '752003596878c4d4f660ddd85e2ce706ae94ba99',
     'site/content/collections/shared-blocks/about-callout/item.txt' => '1c2ecc50b5e7bd36231aeda69f7e391664722c4a',
     'site/content/collections/shared-blocks/intro-cta/item.txt' => '8616cc22c22cf478dfdfb7ec42e2e7ec9bfafd21',
+    'site/content/pages/beaver.jpg' => 'f9692d580a870c49fb54693a3c8d3e3ccf170f02',
     'site/content/pages/blog/blog.txt' => '112581e7d262f2668098aa39a983092dfbc69405',
     'site/content/pages/blog/categories/blog-categories.txt' => '120b86643c4fb4aedbdf236bf61f57836eaabe08',
     'site/content/pages/blog/coming-soon/article.txt' => '436167c490c58143cacae894e192a1c0fccc7f3c',
@@ -80,7 +81,7 @@ return [
     'site/content/pages/guide/visibility/unlisted/page.txt' => 'd0f1dad46aae2a4b572fe996736b6a000a078944',
     'site/content/pages/hero.jpg' => '926bc1126937b8d3bdc775f4edb002fd5ab6b442',
     'site/content/pages/home.png' => '91fd539dc201c963ed263b6d5ec31d7c93ab85a4',
-    'site/content/pages/home.txt' => 'f7a2916cbd8a901f0a9ea3799d7b6c52705739fd',
+    'site/content/pages/home.txt' => 'a90fc4decd8d3f9c556ad18f93ffdd09162233bb',
     'site/content/pages/members/page.txt' => '2e218769119dfb36aecc1d4581cbcd4bedf8877f',
     'site/content/pages/search/search.txt' => '627b512074dc28ba2eca9a11cc6be0674bec7745',
     'site/content/pages/studio/showcase.txt' => '355bbeb2a8f7583878721f00075e0b8770583124',
@@ -126,7 +127,7 @@ return [
     'site/templates/contact.twig' => '2834ecf619377d39111d452b2370c817036df070',
     'site/templates/guide.twig' => 'eec36e5070566e33f2acb58eceb748046adb6312',
     'site/templates/home.blocks.yaml' => '231f20987979efc6b2ddc1da91a50c0d6a02044a',
-    'site/templates/home.twig' => 'f558e58985db7425f216c99e8918310691d0f801',
+    'site/templates/home.twig' => '7edadd30d1858e962a7bd4ce4ec12896c38d2dba',
     'site/templates/layout.twig' => '829158592d92f2865707ef9956dd649adeabdbed',
     'site/templates/login.twig' => '70cac85ff201bd020a2e2faf4facd709709738ce',
     'site/templates/partials/category-badges.twig' => '334c771a6f14973842626f9130bdfb897b462811',
