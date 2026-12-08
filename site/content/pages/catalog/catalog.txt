@@ -2,13 +2,15 @@ Title: Catalog
 Status: published
 Sort: 30
 AllowedChildTemplates: product
+ChildOrder: custom
 Group: Catalog
 ---
 A demo product catalogue for [page fields](/guide/page-fields). Each product
 is a page with the `product` template; price, availability, colour, hero
 image, category, specifications, datasheet and related products are **typed
 page fields** declared in `site/templates/product.blocks.yaml`. The cards
-below read them with `page_fields(child)`.
+below read them with `page_fields(child)`. Products have no dates, so the
+page says `ChildOrder: custom` and lists them in their `Sort:` order.
 
 The page has `Group: Catalog`, so in the admin it sits — with its products
 and the `categories` collection — in its own **🗂️ Catalog** tab.

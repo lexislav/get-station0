@@ -31,8 +31,38 @@ Demo: /blog
     {% endfor %}
     ```
 
-    `child_pages()` returns only live, listed children, sorted by `Sort`.
-    Articles carry `PublishedAt` (the date shown) and `Author`.
+    `child_pages()` returns only live, listed children in the stream's
+    order. Articles carry `PublishedAt` (the date shown) and `Author`.
+
+    ## Order *(station0 ≥ 0.18)*
+
+    A stream lists its records **newest first** — by `PublishedAt`, else
+    `PublishAt`, else the last change. `ChildOrder:` on the stream page picks
+    another order:
+
+    ```
+    Title: Guide
+    AllowedChildTemplates: topic
+    ChildOrder: custom      # date-desc (default) | date-asc | title-asc | title-desc | custom
+    ---
+    ```
+
+    In the admin the stream's records panel has an **Order** switch
+    (Date ↓ · Date ↑ · A–Z · Z–A · Custom) that writes this key. Records can
+    be dragged only in *Custom*, which orders them by `Sort:`; switching to
+    Custom first saves the order shown as `Sort:` 10, 20, 30…, so nothing
+    jumps. Other pages keep the `Sort:` order unless they set `ChildOrder:`.
+
+    A template can ask for a different order than the page's:
+
+    ```twig
+    {% for child in child_pages(page.urlPath, order: 'title-asc') %}…{% endfor %}
+    ```
+
+    `nav_pages()` and `top_level_pages()` take the same `order` argument.
+    This [Guide](/guide) and the [Catalog](/catalog) say `ChildOrder: custom`
+    (chapters and products have a fixed order); the [Blog](/blog) keeps the
+    date default.
 
     A comma list allows several templates: `AllowedChildTemplates: article, video`.
 

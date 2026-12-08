@@ -83,8 +83,9 @@ ExpireAt: 2026-09-30 23:59     # optional, 410 Gone from then on
 PublishedAt: 2026-06-01        # optional, display / sort date
 Listing: nav-hidden            # listed (default) | nav-hidden | unlisted
 Cascade: false                 # optional: hidden page does NOT hide its subtree
-Sort: 10                       # order among siblings
+Sort: 10                       # order among siblings (ChildOrder: custom)
 AllowedChildTemplates: article # makes it a stream (comma list)
+ChildOrder: date-desc          # order of the children (≥ 0.18): date-desc | date-asc | title-asc | title-desc | custom
 Group: Catalog                 # admin menu tab for this page + subtree
 Access: members                # public | members (see Members-only access)
 Metatitle: …                   # optional <title> override
@@ -140,9 +141,9 @@ A new `site/templates/<name>.twig` appears in the admin's Template dropdown.
 
 | Helper | Returns |
 |---|---|
-| `top_level_pages()` | Live first-level pages for the main menu (skips `nav-hidden`, `unlisted`) |
-| `nav_pages('/path')` | Live children for a submenu (same skips) |
-| `child_pages('/path', includeUnlisted = false)` | Live children, sorted (skips `unlisted`) — listings, streams |
+| `top_level_pages(includeGated = false, order = null)` | Live first-level pages for the main menu (skips `nav-hidden`, `unlisted`) |
+| `nav_pages('/path', includeGated = false, order = null)` | Live children for a submenu (same skips) |
+| `child_pages('/path', includeUnlisted = false, includeGated = false, order = null)` | Live children in the parent's `ChildOrder` (skips `unlisted`) — listings, streams |
 | `page('/path')` | A live page or `null` |
 | `page_fields(page)` | Typed page fields of any page (e.g. children in a listing) |
 | `collection('name')` | Live items of a collection, sorted by `Sort`, then title |
@@ -160,8 +161,11 @@ A new `site/templates/<name>.twig` appears in the admin's Template dropdown.
 | `referrers(target, {kind, template, collection, via, sort, limit})` | Live pages / items whose `options_from` selects point at `target` (page, item, `/path`, `coll/slug`) *(≥ 0.18)* |
 | `search(query.q, {limit, offset, kinds, collections})` | Full-text search → `{total, results}` (`title`, `titleHtml`, `url`, `snippet`, `page` / `item`); live, current language, access-aware; items only from collections with `search: true` *(≥ 0.17)* |
 
-Page helpers take an optional last argument `includeGated = true` to keep
+Page helpers take an optional argument `includeGated = true` to keep
 members-only pages for anonymous visitors (teaser lists).
+`order` *(≥ 0.18)* overrides the parent's `ChildOrder` for one call:
+`child_pages(page.urlPath, order: 'title-asc')` (named or positional; an
+unknown value falls back to the parent's order).
 
 Query options *(≥ 0.18)*: `where: {field: value | [any, of] | {'>=': 10, contains: 'x', exists: true}}`
 (operators `=` `!=` `<` `<=` `>` `>=` `in` `not in` `contains` `exists`;
@@ -304,6 +308,16 @@ fields:
 - **Stream** = a page with `AllowedChildTemplates: article`; its template
   lists `child_pages(page.urlPath)`. New children may only use the listed
   templates.
+- **Child order** *(≥ 0.18)*: `ChildOrder:` on the parent orders its
+  children everywhere (admin, menus, `child_pages()`). A stream defaults to
+  `date-desc`, newest first (date = `PublishedAt` → `PublishAt` → `Updated`
+  → file mtime; undated last); other pages to `custom` (`Sort:`, then
+  title). On the homepage it orders the top level. A hand-ordered stream
+  needs `ChildOrder: custom` — `/guide` and `/catalog` have it. The admin's
+  stream records panel has an Order switch; records are draggable **only in
+  Custom**, and switching to Custom writes the shown order as `Sort:` 10,
+  20…. It is a structure key (default-language file only). See
+  `vendor/lexislav/station0/docs/ordering.md`.
 - **Admin menu groups** (tabs in the admin sidebar, not the site menu): `Group: Catalog` (page front matter, whole subtree) and
   `group: Catalog` (`_collection.yaml`) share one admin tab. Optional
   `site/content/_groups.yaml`:
@@ -379,7 +393,7 @@ link fields go through `url()` too *(≥ 0.11.1)*: external URLs, `/media`,
 `languages`; site strings: `t('key')` from `site/lang/<code>.yaml`. See
 `vendor/lexislav/station0/docs/multilingual.md`.
 
-- Structure keys (`Template`, `Sort`, `AllowedChildTemplates`, `Group`,
+- Structure keys (`Template`, `Sort`, `ChildOrder`, `AllowedChildTemplates`, `Group`,
   `Listing`, `Cascade`, `Access`) always come from the default file;
   `Status` and the publish dates can differ per translation.
 - Manifest fields with `translate: false` (price, image) are edited on the
@@ -509,6 +523,7 @@ than with a page or a site action. See
 
 - [README.md](README.md) — full, human-oriented guide (same topics, more examples).
 - `vendor/lexislav/station0/docs/visibility.md` — publication, scheduling, inheritance.
+- `vendor/lexislav/station0/docs/ordering.md` — `ChildOrder`, the admin Order switch, the `order` argument *(≥ 0.18)*.
 - `vendor/lexislav/station0/docs/routing.md` — canonical URLs (301s), host / HTTPS rules, HTTP caching and sessions.
 - `vendor/lexislav/station0/docs/content-index.md` — the content index, `index.check`, deploy step.
 - `vendor/lexislav/station0/docs/plugins.md` — plugin config and API.
