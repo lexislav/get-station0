@@ -658,7 +658,24 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 | `list` | repeatable rows of `item:` sub-fields | array of rows |
 | `info` | Markdown instructions (`text`), no input *(≥ 0.16)* | — (never stored) |
 
-Common options: `label`, `default`, `width` (`1/2`, `1/3`, `2/3`, `1/4`, `3/4`) *(≥ 0.16)*.
+Common options: `label`, `default`, `width` (`1/2`, `1/3`, `2/3`, `1/4`, `3/4`) *(≥ 0.16)*, `required` *(≥ 0.19)*.
+
+**Required fields** *(≥ 0.19)*: `required: true` makes a field mandatory for
+publishing — the editor can save a draft with it empty, but not publish
+(the admin marks it with `*`, the browser and then the server stop the save
+and list what is missing). It works on list `item:` sub-fields too (every
+row), `required: true` on a `list` means at least one row and `min: 3` at
+least three. A required checkbox must be checked. Fields with
+`translate: false` are checked in the default language only.
+
+```yaml
+perex: { type: textarea, label: Perex, required: true }
+categories:
+  type: list
+  min: 1
+  item:
+    category: { type: select, options_from: collection:blog-categories }
+```
 
 A list whose items contain an `image` field gets drag & drop multi-upload, like the gallery block.
 

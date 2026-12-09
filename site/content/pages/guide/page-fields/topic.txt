@@ -17,7 +17,7 @@ Demo: /catalog/desk-lamp
     ```yaml
     # site/templates/product.blocks.yaml
     fields:
-      price:     { type: number, label: Price (€), step: 0.01 }
+      price:     { type: number, label: Price (€), step: 0.01, required: true }
       available: { type: boolean, label: Available }
       hero:      { type: image, label: Hero image }
       category:
@@ -76,6 +76,30 @@ Demo: /catalog/desk-lamp
 
     The same types work in block schemas, collection schemas and task
     parameters.
+
+    ## Required fields
+
+    `required: true` makes a field mandatory **for publishing** (station0
+    ≥ 0.19). An editor may save a draft with it empty; saving it as
+    *Published* (or scheduled) is refused until it is filled in. The form
+    marks such fields with a red `*`, the browser points at the empty one
+    (opening its tab), and the server lists anything else that is missing —
+    down to the block, the row and the sub-field.
+
+    ```yaml
+    price:  { type: number, label: Price (€), required: true }
+    specs:
+      type: list
+      min: 1                        # at least one row (required: true = min: 1)
+      item:
+        label: { type: text, label: Label, required: true }   # every row
+    ```
+
+    A required checkbox must be checked. In block schemas it works the same
+    way — every gallery image here needs its *Alt text*. On a translation,
+    `translate: false` fields are checked in the default language only.
+    In this demo the product price and spec labels, the article perex and
+    categories, gallery alt texts and people's names are required.
 
     Every field also takes `width:` (`1/2`, `1/3` …) to sit next to
     another, and in a manifest `tab:` or `section: meta` to move to another

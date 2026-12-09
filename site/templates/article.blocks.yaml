@@ -3,11 +3,14 @@ fields:
   perex:
     type: textarea
     label: Perex (shown in the blog list)
+    # station0 >= 0.19: a published article needs it (drafts may stay empty).
+    required: true
   # Several categories per article: a list whose item is one select filled
   # from the blog-categories collection. Each value is an item slug.
   categories:
     type: list
     label: Categories
+    min: 1             # at least one row to publish (station0 >= 0.19)
     item:
       category:
         type: select
