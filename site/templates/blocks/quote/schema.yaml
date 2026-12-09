@@ -1,6 +1,8 @@
 # Shows the `image` field type: stored as a bare filename next to the page,
 # delivered to the template as a /media/… URL.
 label: Quote
+# Shown in the admin's "Add block" list and block header (station0 >= 0.16).
+icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
 fields:
   text:
     type: textarea
@@ -8,6 +10,8 @@ fields:
   author:
     type: text
     label: Author
+    width: 1/2
   photo:
     type: image
     label: Photo
+    width: 1/2

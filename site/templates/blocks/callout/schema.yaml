@@ -1,9 +1,12 @@
 # Shows the `select` (static options), `color` and `boolean` field types.
 label: Callout
+# Shown in the admin's "Add block" list and block header (station0 >= 0.16).
+icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
 fields:
   tone:
     type: select
     label: Tone
+    width: 1/3
     options:
       info: Info
       tip: Tip
@@ -11,12 +14,15 @@ fields:
   title:
     type: text
     label: Title
+    width: 2/3
   body:
     type: textarea
     label: Text (Markdown)
   accent:
     type: color
     label: Accent colour (overrides the tone)
+    width: 1/2
   compact:
     type: boolean
     label: Compact
+    width: 1/2

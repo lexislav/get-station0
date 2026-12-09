@@ -72,9 +72,15 @@ Demo: /catalog/desk-lamp
     | `color` | `#rrggbb` | |
     | `image`, `file` | `/media/…` URL | |
     | `list` | array of rows | `item:` = the sub-fields |
+    | `info` | — (instructions in the form, never stored) | `text` (Markdown) |
 
     The same types work in block schemas, collection schemas and task
     parameters.
+
+    Every field also takes `width:` (`1/2`, `1/3` …) to sit next to
+    another, and in a manifest `tab:` or `section: meta` to move to another
+    tab or the right column — see [Editor layout](/guide/editor-layout).
+    The desk lamp's form uses all of them.
 
     ## Selects that point at content
 

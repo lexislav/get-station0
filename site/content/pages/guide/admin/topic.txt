@@ -1,0 +1,109 @@
+Title: Working in the admin
+Template: topic
+Status: published
+Sort: 15
+Summary: A tour of the admin — sidebar, page tree, the page editor and its right column, ⌘K search, "Used by", edit conflicts, your profile and dark mode.
+Demo: /admin
+---
+- type: text
+  body: |
+    The admin lives at `/admin` (`ADMIN_PATH` in `.env` changes it). It
+    edits the same files you see in `site/content/` — there is no second
+    copy of the content anywhere. Create the first account with
+    `php vendor/bin/console user:create <user> <email> admin`, or open
+    `/admin` on a fresh site and follow the setup form.
+
+    ## The sidebar
+
+    The sidebar shows the site's `name` from `site/config.php` (with an
+    *Open site* link), a search box (⌘K, below) and three parts:
+
+    - **Content** — the dashboard, *Pages* (the whole tree), *Streams*, one
+      entry per [admin menu group](/guide/admin-menu-groups), and the
+      collections that have no group, marked *no URL*;
+    - **Tools** — plugin screens (Redirects, Search log …), *Tasks*, and for
+      admins *Users* and *Site Settings*;
+    - at the bottom, **you**: your role and sign-out. Click your name for
+      the profile.
+
+    The sidebar folds to icons (remembered in your browser) and becomes a
+    drawer behind a menu button on a phone. The interface speaks English or
+    Czech: `ADMIN_LOCALE=en|cs` in `.env`.
+
+    ## The page tree
+
+    *Pages* shows the tree as folders on disk, with status, template and the
+    last change in columns. Drag the grip to reorder or move a page; the
+    *more* icon of a row holds its actions (add a subpage, delete). A
+    [stream](/guide/streams) shows only a short preview of its records and
+    a *Manage stream* link — the records panel pages, filters and, for a
+    stream with `ChildOrder: custom`, reorders them.
+
+    ## The page editor
+
+    - The **header** keeps the breadcrumb, *Preview* (opens the public page,
+      even a draft, for signed-in editors), *Cancel* and *Save* — ⌘S /
+      Ctrl+S saves too. It stays at the top while you scroll.
+    - Under the big **title** with its state pill come the tabs: *Content*
+      (page fields and the [page builder](/guide/page-builder)) and *SEO &
+      sharing*. A template can add its own tabs — see
+      [Editor layout](/guide/editor-layout).
+    - The **right column** holds *Visibility* (status, schedule, listing —
+      see [Visibility](/guide/visibility)), *Address & template* (slug and
+      template), any fields the template puts there, the page's **Files**,
+      **Used by** and *Delete page*.
+
+    ### Page files
+
+    The *Files* card lists the images and documents stored next to the
+    page's content file, with a thumbnail, size and a link. *Copy file name*
+    puts the bare name on the clipboard — exactly what an image field or a
+    Markdown image stores (`![Lake](lake.jpg)`). Upload more right there.
+    See [Media](/guide/media).
+
+    ### Used by
+
+    When other pages or items point at this one through a `select` field
+    (a [related product](/catalog/desk-lamp), an article's
+    [category](/blog/categories)), the form shows a **Used by** card with
+    links to them, and deleting the page warns how many references would
+    break. See [Queries and relations](/guide/queries).
+
+    ### Edit conflicts
+
+    The form remembers which version of the file it opened. If the file
+    changed before you save — another editor, a [task](/guide/tasks), an
+    import, a `git pull` — your save is refused instead of silently
+    overwriting theirs. The form comes back with your input and a notice:
+    **Overwrite with my version** or **Reload** to see theirs. On a
+    translation tab only the translation file counts. *(≥ 0.15.7)*
+
+    ## ⌘K — find anything
+
+    Press **⌘K** (Ctrl+K on Windows and Linux) or `/` anywhere in the admin,
+    or click the search box in the sidebar. It finds pages and collection
+    items by title and text in every language and state — drafts too —
+    with the arrow keys to move and Enter to open the editor. See
+    [Search](/guide/search).
+
+    ## Your profile and dark mode
+
+    The profile page (your name at the bottom of the sidebar) shows your
+    account and lets you change your password — the current one is
+    required. Under **Appearance** pick *System* (follow the operating
+    system, the default), *Dark* or *Light*. The choice is stored with your
+    account, so it follows you to another computer, and the page arrives
+    already in the right theme — no flash of white.
+- type: callout
+  tone: info
+  title: Who sees what
+  body: |
+    Editors see the content screens; *Users*, *Site Settings* and most
+    plugin settings are for admins. Collections and menu groups can be
+    limited to roles. The full table is in [Users and roles](/guide/users-and-roles).
+- type: related
+  heading: Related
+  pages:
+    - path: /guide/editor-layout
+    - path: /guide/users-and-roles
+    - path: /guide/search

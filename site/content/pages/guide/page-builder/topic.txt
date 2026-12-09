@@ -50,7 +50,9 @@ Demo: /work
     <cite>{{ block.author }}</cite>
     ```
 
-    A new folder shows up in the admin's **+ Add block** bar right away.
+    A new folder shows up in the admin's **Add block** list right away.
+    Give it an `icon:` (inline SVG or an emoji) and `width:` on its fields
+    to lay them side by side — see [Editor layout](/guide/editor-layout).
 
     ## The block types of this site
 

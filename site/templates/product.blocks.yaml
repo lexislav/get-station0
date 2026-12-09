@@ -1,28 +1,45 @@
 # Manifest of the `product` template — page fields above the page builder.
 # Every field type in one place; see /guide/page-fields.
+#
+# It also arranges the editor (station0 >= 0.16, see /guide/editor-layout):
+# two content tabs, the shop data in the right column, fields side by side.
+tabs:
+  content: { label: Product, blocks: true }      # the page builder sits here
+  details: { label: Details, fields: [specs, datasheet, related] }
 fields:
+  howto:
+    type: info                                    # never stored, editors only
+    label: How to fill in a product
+    text: |
+      Price, stock and category are in the **right column**. Specifications,
+      the datasheet and related products are on the **Details** tab.
   subtitle:
     type: text
     label: Subtitle
+    width: 2/3
+  accent:
+    type: color
+    label: Accent colour
+    width: 1/3
+  hero:
+    type: image
+    label: Hero image
   price:
     type: number
     label: Price (€)
     step: 0.01
     min: 0
+    section: meta                                 # right column
   available:
     type: boolean
     label: Available
-  accent:
-    type: color
-    label: Accent colour
-  hero:
-    type: image
-    label: Hero image
+    section: meta
   category:
     type: select
     label: Category
     options_from: collection:categories
     placeholder: — no category —
+    section: meta
   specs:
     type: list
     label: Specifications
@@ -30,9 +47,11 @@ fields:
       label:
         type: text
         label: Label
+        width: 1/3                                # share of the row
       value:
         type: text
         label: Value
+        width: 2/3
   datasheet:
     type: file
     label: Datasheet (PDF)

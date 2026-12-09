@@ -109,17 +109,21 @@ built with, and **`/guide`** walks through all of them in order.
 |---|---|---|
 | `/` | `home` | Hero from **page fields** (claim, picture, requirements), Markdown body, a map of the demo |
 | `/guide` | `guide` | A stream of `topic` pages, one per feature; lists them with `page_fields()` |
+| `/guide/admin` | `topic` | A tour of the admin: sidebar, page tree, page editor and its right column (page files, Used by), edit conflicts, ⌘K, profile and dark mode |
+| `/guide/editor-layout` | `topic` | Arranging the edit form: `tabs:`, `section: meta`, `width:`, `type: info`, block `icon:` |
 | `/guide/visibility/…` | `page` | Draft, scheduled, expired, archived, unlisted, nav-hidden pages, `Cascade: false` |
 | `/guide/media` | `topic` | Page-local images, `thumb` / `thumb_srcset`, Markdown images |
 | `/guide/plugins` | `topic` | Turning plugins on, `head_tags()`, plugin fields, plugin settings in the admin, `plugins:list` |
 | `/guide/seo` | `topic` | The SEO plugin: head tags, page fields and previews, sitemap, robots.txt / AI policy, IndexNow |
 | `/guide/multilingual` | `topic` | Translations, `translate: false`, translated slugs, `t()`, per-language redirects |
 | `/work` | `blocks` | The page builder — one block of every type |
-| `/catalog`, `/catalog/…` | `catalog`, `product` | **Page fields** of every type, a stream, `Group: Catalog` |
+| `/catalog`, `/catalog/…` | `catalog`, `product` | **Page fields** of every type, an arranged editor (tabs, right column, widths, an info box), a stream, `Group: Catalog` |
 | `/blog`, `/blog/…` | `blog`, `article` | A **stream**; `PublishedAt`, `Author`, a perex field, a scheduled article, **categories** (`blog-categories` collection, `/blog/categories`) |
 | `/studio` | `showcase` | Content pulled from **collections** (`people`, `shared-blocks`, `categories`) |
 | `/members` | `page` | `Access: members` — sign-in at `/login` (`login.twig`) |
 | `/contact` | `contact` | A **site action** form (`site/actions/contact.php`), `blocks: false` |
+
+**The admin** (`/admin`) edits the same files. Beyond the page tree and the edit forms it has **⌘K / Ctrl+K** quick search over every page and item (drafts and all languages included), a **Files** card in the page editor's right column (upload, copy a file's bare name), a **Used by** card on pages and items that others point at, a guard against **edit conflicts** (a save over someone else's newer change is refused, with *Overwrite* or *Reload*), and a **profile** page (your name at the bottom of the sidebar) with password change and **Appearance: System / Dark / Light**. `/guide/admin` is the tour.
 
 Also: the banner bar above the header (`banners` collection), two site tasks
 (`content-report`, the hook `log-blog-saves`), and the redirects plugin with
@@ -391,6 +395,33 @@ Details:
 
 > The editor is prepared for the template the page opens with. If you change the *Template* dropdown on a new page, save once to get that template's fields and palette.
 
+### Editor layout: tabs, right column, widths *(station0 ≥ 0.16)*
+
+The manifest also arranges the form. All keys are optional; without them the form is one *Content* tab with the fields above the builder.
+
+```yaml
+# site/templates/product.blocks.yaml
+tabs:                                   # content tabs in this order; "SEO & sharing" is always last
+  content: { label: Product, blocks: true }          # the page builder sits here
+  details: { label: Details, fields: [specs, datasheet, related] }
+fields:
+  howto:
+    type: info                          # Markdown instructions for editors, never stored
+    label: How to fill in a product
+    text: Price and stock are in the **right column**.
+  subtitle:  { type: text, label: Subtitle, width: 2/3 }
+  accent:    { type: color, label: Accent colour, width: 1/3 }
+  price:     { type: number, label: Price (€), section: meta }   # the right column
+  teaser:    { type: text, label: Teaser, tab: seo }            # on the SEO & sharing tab
+```
+
+- A field goes to `section: meta` (right column, under Visibility and Address & template), else to its own `tab:`, else to the tab whose `fields:` lists it, else to the first tab. The builder sits on the first tab with `blocks: true`. Empty tabs are hidden.
+- `width:` — `1/2`, `1/3`, `2/3`, `1/4`, `3/4` — on a 12-column grid, in page fields, block schemas, collection schemas, plugin settings and task params; on a list's sub-fields it is the share of the row. Narrow screens and the right column use full width.
+- Block schemas take `icon:` — inline `<svg>` (use `currentColor`) or an emoji — for the *Add block* list and the block header.
+- `_collection.yaml` takes the same `tabs:`, `tab:` and `section: meta`; a tab holds the item body with `body: true`.
+
+The desk lamp (`/catalog/desk-lamp`) and the `people` collection use these keys; `/guide/editor-layout` explains them.
+
 ---
 
 ## Streams (blogs, news, listings)
@@ -625,8 +656,9 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 | `image` | upload button | `/media/…` URL |
 | `file` | upload button (documents) | `/media/…` URL |
 | `list` | repeatable rows of `item:` sub-fields | array of rows |
+| `info` | Markdown instructions (`text`), no input *(≥ 0.16)* | — (never stored) |
 
-Common options: `label`, `default`.
+Common options: `label`, `default`, `width` (`1/2`, `1/3`, `2/3`, `1/4`, `3/4`) *(≥ 0.16)*.
 
 A list whose items contain an `image` field gets drag & drop multi-upload, like the gallery block.
 

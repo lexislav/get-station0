@@ -16,7 +16,9 @@ Summary: Everything you can do from the terminal — run it from the project roo
     | Command | Does |
     |---|---|
     | `cache:clear` | Clears the page cache — run it after editing files by hand |
+    | `index:rebuild` | Re-reads all content into the content index (see below) |
     | `search:rebuild` | Builds the [search](/guide/search) index in one go (deploys, large sites) |
+    | `relations:rebuild` | Rebuilds the store of [relations](/guide/queries) ("Used by", `referrers()`) |
     | `user:create <user> <email> [role]` | Creates an account: `admin`, `editor` or `member` |
     | `user:reset-password <email>` | Sets a new password |
     | `thumbs:clear`, `thumbs:warm` | Deletes / pre-generates thumbnails |
@@ -37,6 +39,27 @@ Summary: Everything you can do from the terminal — run it from the project roo
 
     The last argument is the router: without it, clean URLs such as
     `/guide/console` don't reach Station0.
+
+    ## Caches and indexes
+
+    Content stays in files, but Station0 keeps a few derived copies in
+    `writable/cache/` so that it doesn't parse every file on every request.
+    All of them can be deleted at any time and rebuild themselves:
+
+    | File | Holds | Rebuild |
+    |---|---|---|
+    | `content-index.php` | the page tree and the front matter of every page and item (no bodies) — menus, `child_pages()`, `collection()`, [queries](/guide/queries) and the admin lists read it | `index:rebuild` |
+    | `search.sqlite` | the full-text [search](/guide/search) index | `search:rebuild` |
+    | `relations.sqlite` | who points at whom through `select` fields | `relations:rebuild` |
+    | rendered pages, Twig | the page cache | `cache:clear` |
+
+    **When does the index notice a hand edit?** By default
+    (`"index" => ["check" => "mtime"]` in `site/config.php`) on the next
+    request: Station0 compares file times, so edits in your editor, a
+    `git pull` or rsync show up at once. A large site can set
+    `"check" => "version"` to skip those checks; then the index is trusted
+    until an admin save, a task or `cache:clear` — put that command in the
+    deploy script. *(≥ 0.16)*
 
     ## Settings in `.env`
 

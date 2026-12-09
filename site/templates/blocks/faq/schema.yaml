@@ -2,6 +2,8 @@
 # with this block also gets FAQPage structured data (JSON-LD) — the plugin
 # reads `items` / `question` / `answer` (option `faq` to rename them).
 label: FAQ
+# Shown in the admin's "Add block" list and block header (station0 >= 0.16).
+icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>'
 fields:
   heading:
     type: text
