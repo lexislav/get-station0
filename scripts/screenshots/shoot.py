@@ -34,7 +34,7 @@ SHOTS = [
     ('admin-profile-dark',     'admin',             '/admin/profile', {'do': 'dark'}),
     ('editor-layout-product',  'editor-layout',     '/admin/pages/catalog/desk-lamp/edit', {}),
     ('editor-layout-details',  'editor-layout',     '/admin/pages/catalog/desk-lamp/edit#tab-details', {}),
-    ('editor-layout-add-block','editor-layout',     '/admin/pages/work/edit', {'do': 'add_block', 'clip': ['#block-add-menu', '.block-add-toggle']}),
+    ('editor-layout-add-block','editor-layout',     '/admin/pages/work/edit', {'do': 'add_block', 'clip': ['.builder-head', '#block-add-menu']}),
     ('editor-layout-person',   'editor-layout',     '/admin/collections/people/ada-novak/edit', {}),
     ('streams-records',        'streams',           '/admin/pages?view=streams&stream=%2Fblog', {}),
     ('admin-menu-group',       'admin-menu-groups', '/admin/groups/catalog', {}),
@@ -218,8 +218,9 @@ def act(cdp, what, site):
                " i.dispatchEvent(new Event('input', {bubbles: true})); })()")
         time.sleep(1.2)
     elif what == 'add_block':
-        cdp.js("document.querySelector('.block-add-toggle').scrollIntoView({block: 'center'})")
-        cdp.js("document.querySelector('.block-add-toggle').click()")
+        # The builder header's own Add block button (≥ 0.19.1 opens the menu under it).
+        cdp.js("(document.querySelector('.builder-add-top') || document.querySelector('.block-add-toggle')).scrollIntoView({block: 'center'})")
+        cdp.js("(document.querySelector('.builder-add-top') || document.querySelector('.block-add-toggle')).click()")
         time.sleep(0.5)
     elif what == 'dark':
         cdp.js("document.querySelector('input[name=theme][value=dark]').click()")

@@ -56,7 +56,7 @@ options). Options: `clip` (CSS selectors; the shot is their bounding box),
 | `admin-profile-dark.webp` | admin | `/admin/profile` | Appearance → Dark (set back to System afterwards) |
 | `editor-layout-product.webp` | editor-layout | `/admin/pages/catalog/desk-lamp/edit` | — |
 | `editor-layout-details.webp` | editor-layout | same `#tab-details` | — |
-| `editor-layout-add-block.webp` | editor-layout | `/admin/pages/work/edit` | Add block list opened, clipped |
+| `editor-layout-add-block.webp` | editor-layout | `/admin/pages/work/edit` | header *Add block* opened, clipped to `.builder-head` + menu |
 | `editor-layout-person.webp` | editor-layout | `/admin/collections/people/ada-novak/edit` | — |
 | `streams-records.webp` | streams | `/admin/pages?view=streams&stream=%2Fblog` | — |
 | `admin-menu-group.webp` | admin-menu-groups | `/admin/groups/catalog` | — |

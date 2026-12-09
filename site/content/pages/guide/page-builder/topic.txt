@@ -10,8 +10,12 @@ Demo: /work
 
 - type: text
   body: |
-    A page body can be a **list of blocks**. In the admin the editor adds,
-    reorders and collapses them; on disk they are YAML:
+    A page body can be a **list of blocks**. In the admin they are the
+    *Content blocks* section of the page form: editors add, collapse and
+    reorder them — drag a block by its ⠿ handle, or focus the handle and
+    press ↑ / ↓ (the ↑ ↓ buttons in the block header work too). Rows of
+    `list` fields, such as a gallery's images, have the same handle. On disk
+    the blocks are YAML:
 
     ```yaml
     - type: text
