@@ -69,7 +69,7 @@ Demo: /blog
 
     A comma list allows several templates: `AllowedChildTemplates: article, video`.
 
-    ![The Streams screen with the Blog stream selected: Newest first and Oldest first pills and the list of records with status, template and date](streams-records.webp)
+    ![The Streams screen with the Blog stream selected: Newest first and Oldest first pills, filters for title, state, template and category, and the list of records with status, template and date](streams-records.webp)
     *The Blog stream in the admin, newest first.*
 
     ## Categories
