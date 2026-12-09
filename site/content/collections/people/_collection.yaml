@@ -11,19 +11,24 @@ fields:
   name:
     type: text
     label: First name
+    width: 1/2
     translate: false
   surname:
     type: text
     label: Surname
+    width: 1/2
     translate: false
   role:
     type: text
     label: Role
+    width: 1/2
   photo:
     type: image
     label: Photo
+    section: meta        # right column of the item form (station0 >= 0.16)
     translate: false
   email:
     type: text
     label: E-mail
+    width: 1/2
     translate: false

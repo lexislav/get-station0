@@ -1,0 +1,125 @@
+Title: Editor layout
+Template: topic
+Status: published
+Sort: 45
+Summary: Arrange the edit form for your editors — content tabs, a right-hand column, fields side by side, instructions and block icons. station0 >= 0.16
+Demo: /catalog/desk-lamp
+---
+- type: text
+  body: |
+    [Page fields](/guide/page-fields) decide *what* an editor fills in.
+    The same manifest also decides *where*: which tab a field is on,
+    whether it sits in the narrow right column, and how wide it is. None of
+    this changes the content files or the templates — only the form.
+
+    Open the [desk lamp](/catalog/desk-lamp) in the admin: its form is
+    arranged by `site/templates/product.blocks.yaml`.
+
+    ```yaml
+    # site/templates/product.blocks.yaml (shortened)
+    tabs:
+      content: { label: Product, blocks: true }       # the page builder sits here
+      details: { label: Details, fields: [specs, datasheet, related] }
+    fields:
+      howto:
+        type: info
+        label: How to fill in a product
+        text: Price, stock and category are in the **right column**.
+      subtitle:  { type: text, label: Subtitle, width: 2/3 }
+      accent:    { type: color, label: Accent colour, width: 1/3 }
+      price:     { type: number, label: Price (€), section: meta }
+      available: { type: boolean, label: Available, section: meta }
+      category:  { type: select, label: Category, section: meta, options_from: collection:categories }
+      specs:
+        type: list
+        label: Specifications
+        item:
+          label: { type: text, label: Label, width: 1/3 }
+          value: { type: text, label: Value, width: 2/3 }
+    ```
+
+    ## Tabs
+
+    Every page form has a *Content* tab and, last, *SEO & sharing* (meta
+    title and what plugins add). `tabs:` replaces the single *Content* tab
+    with your own, in the order written:
+
+    - a field goes to the tab whose `fields:` lists it, or to the tab named
+      in its own `tab:` key, else to the **first** tab;
+    - `tab: seo` puts a field on the *SEO & sharing* tab;
+    - the page builder sits on the first tab with `blocks: true`;
+    - a tab with no fields and no builder is not shown.
+
+    The open tab is kept in the address (`#tab-details`) and survives
+    saving. A required field on a hidden tab opens its tab.
+
+    ## The right column
+
+    `section: meta` moves a field to the right column, under *Visibility*
+    (status, dates, listing) and *Address & template* (slug, parent,
+    template). Good for short facts an editor checks at a glance — price,
+    stock, a category. Fields there always take the full width of the
+    column. Below 1080 px the column moves under the content.
+
+    ## Fields side by side
+
+    `width:` — `1/2`, `1/3`, `2/3`, `1/4` or `3/4` — places fields next to
+    each other on a 12-column grid; fields without it take the whole row.
+    It works in page fields, block schemas, collection schemas, plugin
+    settings and task parameters. On a `list`'s sub-fields it is the share
+    of the row (the desk lamp's specifications: label ⅓, value ⅔). On
+    narrow screens every field is full width again.
+
+    The [Callout](/guide/page-builder) and Quote blocks of this site use it
+    too: tone ⅓ + title ⅔, accent colour ½ + compact ½.
+
+    ## Instructions for editors
+
+    A field of `type: info` shows a heading (`label`) and Markdown `text` in
+    the form — a hint, a rule of the house, a link to a style guide. It has
+    no input, is never saved and never reaches the template. It works in
+    page fields, block schemas and collection schemas.
+
+    ## Block icons
+
+    A block schema may set `icon:` — inline `<svg>` markup or an emoji. It
+    appears in the *Add block* list and in the block's header in the
+    builder; without it a generic icon is shown. The SVG is drawn in
+    `currentColor`, so it follows the admin's light and dark themes:
+
+    ```yaml
+    # site/templates/blocks/gallery/schema.yaml
+    label: Gallery
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>'
+    ```
+
+    `icon: "🖼️"` works as well. Every block type of this demo has an SVG icon.
+
+    ## Collections
+
+    `_collection.yaml` takes the same `tabs:`, `tab:` and `section: meta`. A
+    tab holds the item's body with `body: true` (else the first tab); there
+    is no SEO tab, so `seo` is an ordinary tab id there. The
+    [people](/studio) collection puts the photo in the right column and
+    first name / surname side by side:
+
+    ```yaml
+    # site/content/collections/people/_collection.yaml
+    fields:
+      name:    { type: text, label: First name, width: 1/2 }
+      surname: { type: text, label: Surname, width: 1/2 }
+      photo:   { type: image, label: Photo, section: meta }
+    ```
+- type: callout
+  tone: tip
+  title: Without a layout
+  body: |
+    All of these keys are optional. A manifest without `tabs:`, `section:`
+    or `width:` gives the classic form: one *Content* tab with the fields
+    above the builder, each on its own row.
+- type: related
+  heading: Related
+  pages:
+    - path: /guide/page-fields
+    - path: /guide/page-builder
+    - path: /guide/admin

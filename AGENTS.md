@@ -22,6 +22,8 @@ migrations and (redirects plugin) the 404 log and hit counts.
   hand-edit it.
 - After editing content or templates **by hand**, run
   `php vendor/bin/console cache:clear` (saves in the admin clear it already).
+  A hand edit to a file someone has open in the admin is safe: their save
+  is refused with *Overwrite* / *Reload* instead of overwriting it *(≥ 0.15.7)*.
 - Run the dev server and the console **from the project root**:
   `php -S localhost:8080 -t public public/index.php`.
 - Field and front-matter keys are case-insensitive and lower-cased on read.
@@ -48,7 +50,8 @@ migrations and (redirects plugin) the 404 log and hit counts.
 
 The demo content explains itself — every page describes the feature it uses,
 and `/guide` (a stream of `topic` pages) covers them in order. Live demos:
-`/` (Markdown), `/guide/visibility/*` (every visibility state), `/work` (one
+`/` (Markdown), `/guide/admin` (a tour of the admin), `/guide/editor-layout` (tabs, right
+column, widths), `/guide/visibility/*` (every visibility state), `/work` (one
 block of each type), `/catalog` (page fields, `Group: Catalog`), `/blog` (a stream
 of `article` pages with categories), `/studio` (collections, `Group: Marketing`), `/members`
 (`Access: members`, `login.twig`), `/contact` (the `contact` site action),
@@ -199,6 +202,10 @@ fields:
   <cite>{{ block.author }}</cite></blockquote>
 ```
 
+Optional `icon:` in `schema.yaml` *(≥ 0.16)*: inline `<svg>` with
+`stroke="currentColor"` (follows light / dark admin) or an emoji, shown in
+the "Add block" list and the block header — every demo block has one.
+
 `text` is built in (Markdown). For rich text in your own block, use a
 `textarea` and print it with `{{ block.body|markdown }}` *(≥ 0.10.3)* — see
 `blocks/callout/`. A block whose template throws renders as
@@ -218,6 +225,26 @@ blocks: false      # no builder at all (form-style page)
 allowedBlocks: [text, gallery]   # palette, in this order
 defaultBlocks: [gallery]         # pre-inserted into NEW pages (must be allowed)
 ```
+
+Editor layout *(≥ 0.16)*, all optional — only the form changes, never the
+stored content:
+
+```yaml
+tabs:                      # replaces the single "Content" tab; "SEO & sharing" stays last
+  content: { label: Product, blocks: true }       # builder on the first tab with blocks: true
+  details: { label: Details, fields: [specs] }
+fields:
+  howto: { type: info, label: How to fill in, text: "Markdown **hint**" }  # never stored
+  subtitle: { type: text, label: Subtitle, width: 2/3 }   # 1/2 1/3 2/3 1/4 3/4
+  price: { type: number, label: Price, section: meta }    # right column
+  teaser: { type: text, label: Teaser, tab: seo }         # on the SEO & sharing tab
+```
+
+Placement: `section: meta` → own `tab:` → the tab listing it in `fields:` →
+first tab. `_collection.yaml` takes `tabs:` / `tab:` / `section: meta` too
+(`body: true` marks the tab with the item body). Demo:
+`product.blocks.yaml`, `collections/people/_collection.yaml`,
+`/guide/editor-layout`.
 
 In the template: `{{ fields.subtitle }}`, `{{ fields.hero }}` (a `/media/…`
 URL), `{% for f in fields.features %}`. For other pages:
@@ -240,6 +267,10 @@ and task `params`:
 | `image` | `/media/…` URL (stored: bare filename) | |
 | `file` | `/media/…` URL | |
 | `list` | array of rows | `item:` = sub-fields (an `image` sub-field enables multi-upload) |
+| `info` | — (never stored) | `label`, `text` (Markdown hint for editors) *(≥ 0.16)* |
+
+Every field takes `width: 1/2 | 1/3 | 2/3 | 1/4 | 3/4` *(≥ 0.16)* (side by
+side on a 12-column grid; on list sub-fields the share of the row).
 
 Select options:
 
@@ -488,6 +519,8 @@ than with a page or a site action. See
 - **"Articles in this category" / "what links here"** *(≥ 0.18)*:
   `referrers(item, {kind: 'page', template: 'article'})` or
   `pages({references: item, via: 'categories'})` — no hand-kept lists.
+  Editors see the same as a **Used by** card on the edit form (and a
+  warning before deleting a referenced page / item).
 - **Site search** *(≥ 0.17)*: a page with a `search.twig` calling
   `search(query.q, {limit, offset})` (`query` = GET parameters) and a GET
   form with `name="q"`; print `r.titleHtml` / `r.snippet` as they are
