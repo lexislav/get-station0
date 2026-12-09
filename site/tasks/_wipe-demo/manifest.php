@@ -152,7 +152,7 @@ return [
     'site/templates/guide.twig' => 'eec36e5070566e33f2acb58eceb748046adb6312',
     'site/templates/home.blocks.yaml' => '231f20987979efc6b2ddc1da91a50c0d6a02044a',
     'site/templates/home.twig' => '7edadd30d1858e962a7bd4ce4ec12896c38d2dba',
-    'site/templates/layout.twig' => '829158592d92f2865707ef9956dd649adeabdbed',
+    'site/templates/layout.twig' => 'f5074952b9601c627a31d0932233c4e25964072c',
     'site/templates/login.twig' => '70cac85ff201bd020a2e2faf4facd709709738ce',
     'site/templates/partials/category-badges.twig' => '334c771a6f14973842626f9130bdfb897b462811',
     'site/templates/product.blocks.yaml' => 'c523dfb8c7fa7309bfa323a307ff484aa3ab9827',

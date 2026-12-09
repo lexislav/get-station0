@@ -85,7 +85,7 @@
     {% block body %}{% endblock %}
 </main>
 <footer class="site-footer">
-    <p>Built with Station0 · every page here explains the feature it uses — start at the <a href="{{ url('/guide') }}">Guide</a>.
+    <p>Built with Station0 <code>{{ app.version }}</code> · every page here explains the feature it uses — start at the <a href="{{ url('/guide') }}">Guide</a>.
        Rendered by <code>site/templates/{{ (page.template ?? 'layout') }}.twig</code>.</p>
 </footer>
 </body>

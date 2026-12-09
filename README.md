@@ -217,7 +217,7 @@ Every page template receives:
 | `preview` | `true` while a signed-in editor views a page that is not public |
 | `content` | The rendered body as HTML (Markdown or blocks), printed with `|raw` |
 | `fields` | The template's [page fields](#page-fields): typed, with image URLs resolved |
-| `app` | `app.name`, `app.baseUrl`, `app.adminPath` |
+| `app` | `app.name`, `app.version` (installed Station0, e.g. `v0.19.2`), `app.baseUrl`, `app.adminPath` |
 
 **Adding a template:** create `site/templates/<name>.twig`. It then appears in the admin's *Template* dropdown. `layout.twig` is never offered as a page template.
 
