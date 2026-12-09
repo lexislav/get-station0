@@ -136,7 +136,7 @@ Variables in a page template: `page` (`title`, `metatitle`, `urlPath`, `slug`,
 (rendered body HTML — print with `|raw`), `fields` (typed page fields),
 `query` (GET parameters, *≥ 0.17*),
 `preview` (editor viewing a non-live page). Globals: `app` (`name`,
-`baseUrl`, `adminPath`), `csrf`, `visitor`, `access`.
+`version` = installed Station0, `baseUrl`, `adminPath`), `csrf`, `visitor`, `access`.
 
 A new `site/templates/<name>.twig` appears in the admin's Template dropdown.
 
