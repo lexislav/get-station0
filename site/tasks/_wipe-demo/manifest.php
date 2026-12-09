@@ -66,7 +66,7 @@ return [
     'site/content/pages/guide/redirects/topic.txt' => 'f812e1451de8afd6d893255095054b701970a1e5',
     'site/content/pages/guide/search/topic.txt' => 'd48d1200d46c75098e93328f84f5425213eac222',
     'site/content/pages/guide/seo/topic.txt' => 'e0149869eea7684ff84fbe6bf338c7c2b3e7c530',
-    'site/content/pages/guide/streams/topic.txt' => '30cb2985253e56eacd5f0df82111a6585e296e88',
+    'site/content/pages/guide/streams/topic.txt' => 'aa7382e23eb2a8824548e50e0aa5b74bd9252e03',
     'site/content/pages/guide/tasks/topic.txt' => 'a16373953b9d40660cabaf5caeebc9d4ae281145',
     'site/content/pages/guide/templates/topic.txt' => 'b8853571afe0f897ed3aa717820c877b81af84d0',
     'site/content/pages/guide/users-and-roles/topic.txt' => 'f5a1fe3bbabaa388801305b72d3b441561522723',

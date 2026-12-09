@@ -49,7 +49,9 @@ Demo: /blog
 
     The order is part of the stream's definition, like
     `AllowedChildTemplates`: editors see it in the stream's records panel
-    (*Order: Newest first*) but don't change it there. Records can be dragged
+    (*Newest first* / *Oldest first*) but don't change it there; with a date
+    or title order an editor may flip the direction of their own view, which
+    is remembered in their browser and leaves the site alone. Records can be dragged
     only when the stream says `ChildOrder: custom`, which orders them by
     `Sort:`; the first drag writes `Sort:` 10, 20, 30…. Other pages keep the
     `Sort:` order unless they set `ChildOrder:`.
