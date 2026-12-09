@@ -315,7 +315,8 @@ fields:
   title). On the homepage it orders the top level. A hand-ordered stream
   needs `ChildOrder: custom` — `/guide` and `/catalog` have it. The order is
   part of the stream's definition, set in its front matter like
-  `AllowedChildTemplates`: the admin's stream panel only shows it, and
+  `AllowedChildTemplates`: the admin's stream panel only shows it (date and
+  title orders let an editor flip the direction of their own view, *≥ 0.18.3*), and
   editors can drag records **only with `ChildOrder: custom`** (the first drag
   writes `Sort:` 10, 20…). It is a structure key (default-language file only). See
   `vendor/lexislav/station0/docs/ordering.md`.
