@@ -27,6 +27,7 @@ fields:
   price:
     type: number
     label: Price (€)
+    required: true                                # station0 >= 0.19: needed to publish
     step: 0.01
     min: 0
     section: meta                                 # right column
@@ -48,6 +49,7 @@ fields:
         type: text
         label: Label
         width: 1/3                                # share of the row
+        required: true                            # checked in every row
       value:
         type: text
         label: Value

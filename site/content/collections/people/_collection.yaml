@@ -13,11 +13,13 @@ fields:
     label: First name
     width: 1/2
     translate: false
+    required: true       # station0 >= 0.19: needed to publish the item
   surname:
     type: text
     label: Surname
     width: 1/2
     translate: false
+    required: true
   role:
     type: text
     label: Role

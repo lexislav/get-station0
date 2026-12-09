@@ -28,3 +28,5 @@ fields:
       alt:
         type: text
         label: Alt text
+        # station0 >= 0.19: every image needs one before the page is published.
+        required: true

@@ -39,7 +39,7 @@ Demo: /work
     # schema.yaml
     label: Quote
     fields:
-      text:   { type: textarea, label: Quote }
+      text:   { type: textarea, label: Quote, required: true }
       author: { type: text, label: Author }
       photo:  { type: image, label: Photo }
     ```
@@ -53,13 +53,16 @@ Demo: /work
     A new folder shows up in the admin's **Add block** list right away.
     Give it an `icon:` (inline SVG or an emoji) and `width:` on its fields
     to lay them side by side — see [Editor layout](/guide/editor-layout).
+    `required: true` (station0 ≥ 0.19) makes a field mandatory before the
+    page is published, also per list row — every image of the `gallery`
+    needs its *Alt text*. See [Page fields](/guide/page-fields).
 
     ## The block types of this site
 
     | Type | Shows the field type |
     |---|---|
     | `text` | `textarea` with Markdown — rendered by Station0 itself |
-    | `gallery` | `number`, `list` with an `image` sub-field (multi-upload) |
+    | `gallery` | `number`, `list` with an `image` sub-field (multi-upload), a `required` sub-field (`alt`) |
     | `callout` | `select` with fixed options, `color`, `boolean`; a `textarea` printed with `\|markdown` |
     | `quote` | `image` — stored as a filename, rendered as a thumbnail |
     | `features` | `list` of rows with several sub-fields |

@@ -266,11 +266,21 @@ and task `params`:
 | `color` | `#rrggbb` | |
 | `image` | `/media/…` URL (stored: bare filename) | |
 | `file` | `/media/…` URL | |
-| `list` | array of rows | `item:` = sub-fields (an `image` sub-field enables multi-upload) |
+| `list` | array of rows | `item:` = sub-fields (an `image` sub-field enables multi-upload); `min: N` rows to publish *(≥ 0.19)* |
 | `info` | — (never stored) | `label`, `text` (Markdown hint for editors) *(≥ 0.16)* |
 
 Every field takes `width: 1/2 | 1/3 | 2/3 | 1/4 | 3/4` *(≥ 0.16)* (side by
 side on a 12-column grid; on list sub-fields the share of the row).
+
+`required: true` *(≥ 0.19)* on any input field (also list `item:` sub-fields;
+on a `list` = at least one row) makes it mandatory **to publish**: a save
+with status Published (scheduled too) that leaves it empty gets 422 and a
+list of the gaps; drafts and archived entries save incomplete. A required
+`boolean` must be checked. On a translation tab `translate: false` fields
+are checked in the default language only. Content written by hand or by a
+task is not checked. Demo: `product` price + spec labels, `article` perex +
+categories, gallery `alt`, people names. See
+`vendor/lexislav/station0/docs/required-fields.md`.
 
 Select options:
 
