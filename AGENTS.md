@@ -362,7 +362,10 @@ fields:
   `AllowedChildTemplates`: the admin's stream panel only shows it (date and
   title orders let an editor flip the direction of their own view, *≥ 0.18.3*), and
   editors can drag records **only with `ChildOrder: custom`** (the first drag
-  writes `Sort:` 10, 20…). It is a structure key (default-language file only). See
+  writes `Sort:` 10, 20…). The panel is one page of records rendered by the
+  server, filtered by state, template, select fields (e.g. category) and
+  title in the URL; in a custom stream an editor drags within the page or
+  uses *Move to position…* *(≥ 0.20)*. It is a structure key (default-language file only). See
   `vendor/lexislav/station0/docs/ordering.md`.
 - **Admin menu groups** (tabs in the admin sidebar, not the site menu): `Group: Catalog` (page front matter, whole subtree) and
   `group: Catalog` (`_collection.yaml`) share one admin tab. Optional
