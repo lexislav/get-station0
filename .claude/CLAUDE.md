@@ -23,3 +23,11 @@ JSON as an asset, point `datasets/skeleton` `source.url` at the new
 sessions write nothing. `scripts/session_stats.py`,
 `scripts/export_stats.py` and the hook are the same files as in station0 —
 change them in both.
+
+## Guide screenshots
+
+The admin screenshots in `/guide` topics are made by
+`scripts/screenshots/shoot.py` (throw-away copy of the site, test account
+only). After an admin UI change in station0, re-take them — shot list and
+setup in `scripts/screenshots/README.md` — and rebuild the wipe-demo
+manifest.

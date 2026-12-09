@@ -42,6 +42,9 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     Rules apply only where no live page answers, so they cost nothing on
     normal requests. `force: true` redirects even over an existing page.
 
+    ![The Redirects screen with its Rules tab: a test box and the demo rules with from, to and status — exact, pattern, regex, 302 and 410](redirects-rules.webp)
+    *The rules of the demo.*
+
     ## The 404 log
 
     Every miss that no rule answers is counted in SQLite: the path (without
@@ -69,6 +72,9 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
 
     Daily history is kept for 90 days (`'logDays' => 90` in the plugin
     options); the log keeps the 5,000 most recent paths (`logLimit`).
+
+    ![The 404 log: a Misses per day chart over 30 days, a folder cluster for /shop/, filters, bulk actions and the paths with hits, sparklines, referrers and suggested targets](redirects-404.webp)
+    *The 404 log with a month of demo misses.*
 
     ## Admin and console
 

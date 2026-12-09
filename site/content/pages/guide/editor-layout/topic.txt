@@ -38,6 +38,9 @@ Demo: /catalog/desk-lamp
           value: { type: text, label: Value, width: 2/3 }
     ```
 
+    ![The desk lamp's Product tab: an info box with instructions, Subtitle and Accent colour side by side, the hero image, the page builder, and price, availability and category in the right column](editor-layout-product.webp)
+    *The Product tab: an info box, fields side by side, shop data in the right column.*
+
     ## Tabs
 
     Every page form has a *Content* tab and, last, *SEO & sharing* (meta
@@ -52,6 +55,9 @@ Demo: /catalog/desk-lamp
 
     The open tab is kept in the address (`#tab-details`) and survives
     saving. A required field on a hidden tab opens its tab.
+
+    ![The Details tab of the desk lamp: specifications with label and value side by side in each row, the datasheet file field and the related products list](editor-layout-details.webp)
+    *The Details tab, with the list rows split ⅓ / ⅔.*
 
     ## The right column
 
@@ -95,6 +101,9 @@ Demo: /catalog/desk-lamp
 
     `icon: "🖼️"` works as well. Every block type of this demo has an SVG icon.
 
+    ![The open Add block list with an icon for every block type: Callout, FAQ, Feature grid, Gallery, Person card, Quote, Related pages, Shared block and Text](editor-layout-add-block.webp)
+    *The Add block list with the demo's block icons.*
+
     ## Collections
 
     `_collection.yaml` takes the same `tabs:`, `tab:` and `section: meta`. A
@@ -110,6 +119,9 @@ Demo: /catalog/desk-lamp
       surname: { type: text, label: Surname, width: 1/2 }
       photo:   { type: image, label: Photo, section: meta }
     ```
+
+    ![The edit form of the person Ada Novak: First name and Surname side by side, Role and E-mail side by side, and the photo in the right column under Visibility and Item](editor-layout-person.webp)
+    *A people item: widths and section: meta in a collection.*
 - type: callout
   tone: tip
   title: Without a layout

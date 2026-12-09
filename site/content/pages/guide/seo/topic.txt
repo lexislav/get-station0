@@ -53,6 +53,9 @@ Seo_description: How the bundled seo plugin handles titles, descriptions, social
     from search (a draft, noindex, members only), the panel says so. Open
     this page in the admin to try it.
 
+    ![The Search & sharing section of the desk lamp with Auto placeholders and a description meter, and the preview with a search result and a share card](seo-preview.webp)
+    *Search & sharing with its preview.*
+
     ## sitemap.xml and robots.txt
 
     [/sitemap.xml](/sitemap.xml) lists only pages search engines may index:
