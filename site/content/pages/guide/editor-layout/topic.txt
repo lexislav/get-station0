@@ -38,7 +38,7 @@ Demo: /catalog/desk-lamp
           value: { type: text, label: Value, width: 2/3 }
     ```
 
-    ![The desk lamp's Product tab: an info box with instructions, Subtitle and Accent colour side by side, the hero image, the page builder, and price, availability and category in the right column](editor-layout-product.webp)
+    ![The desk lamp's Product tab: an info box with instructions, Subtitle and Accent colour side by side, the hero image in the Page details card, the Content blocks section with a drag handle on each block, and price, availability and category in the right column](editor-layout-product.webp)
     *The Product tab: an info box, fields side by side, shop data in the right column.*
 
     ## Tabs
@@ -101,7 +101,7 @@ Demo: /catalog/desk-lamp
 
     `icon: "🖼️"` works as well. Every block type of this demo has an SVG icon.
 
-    ![The open Add block list with an icon for every block type: Callout, FAQ, Feature grid, Gallery, Person card, Quote, Related pages, Shared block and Text](editor-layout-add-block.webp)
+    ![The Content blocks header with its block count, reordering hint and Add block button, and the open list with an icon for every block type: Callout, FAQ, Feature grid, Gallery, Person card, Quote, Related pages, Shared block and Text](editor-layout-add-block.webp)
     *The Add block list with the demo's block icons.*
 
     ## Collections

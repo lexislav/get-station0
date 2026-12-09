@@ -51,7 +51,8 @@ Demo: /admin
       even a draft, for signed-in editors), *Cancel* and *Save* — ⌘S /
       Ctrl+S saves too. It stays at the top while you scroll.
     - Under the big **title** with its state pill come the tabs: *Content*
-      (page fields and the [page builder](/guide/page-builder)) and *SEO &
+      (the template's *Page details* and the *Content blocks* of the
+      [page builder](/guide/page-builder)) and *SEO &
       sharing*. A template can add its own tabs — see
       [Editor layout](/guide/editor-layout).
     - The **right column** holds *Visibility* (status, schedule, listing —
