@@ -47,3 +47,6 @@ Summary: Give a part of the site its own tab in the admin's sidebar — pages an
     For collections the roles are enforced; for pages they only hide the
     tab — the pages stay editable in *Structure*. What each role may do is
     in [Users and roles](/guide/users-and-roles).
+
+    ![The Catalog menu group: the Catalog stream with its three products in custom order, then the Categories collection](admin-menu-group.webp)
+    *The Catalog tab: a page subtree and a collection side by side.*

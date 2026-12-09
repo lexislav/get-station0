@@ -61,6 +61,9 @@ Demo: /studio
     Items have `Status`, `PublishAt` and `ExpireAt` like pages — the top bar
     shows two banners because the third is a draft.
 
+    ![The People collection in the admin: three items with title, slug, status and sort order](collections-list.webp)
+    *The people collection in the admin.*
+
     ## Titles built from fields
 
     An item's title doesn't have to be typed: the collection can **build it

@@ -38,6 +38,9 @@ Summary: Your own scripts — imports, exports, reports — run from the admin o
     php vendor/bin/console task:run content-report --section=/guide --not_live_only
     ```
 
+    ![The Content report task page: the Section and Only pages that are not live parameters, the Run button and the output of the last run](tasks-run.webp)
+    *A finished run of content-report.*
+
     ## log-blog-saves — a hook
 
     ```php

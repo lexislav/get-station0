@@ -30,6 +30,9 @@ Demo: /admin
     drawer behind a menu button on a phone. The interface speaks English or
     Czech: `ADMIN_LOCALE=en|cs` in `.env`.
 
+    ![The Pages screen: the page tree with status, template and last change columns; streams show a short preview and a Manage stream link](admin-page-tree.webp)
+    *The page tree. Guide, Catalog and Blog are streams.*
+
     ## The page tree
 
     *Pages* shows the tree as folders on disk, with status, template and the
@@ -38,6 +41,9 @@ Demo: /admin
     [stream](/guide/streams) shows only a short preview of its records and
     a *Manage stream* link — the records panel pages, filters and, for a
     stream with `ChildOrder: custom`, reorders them.
+
+    ![The page editor for the desk lamp: header with Preview, Cancel and Save, the title with its state pill, the Product, Details and SEO & sharing tabs, and the right column with Visibility and Address & template](admin-page-editor.webp)
+    *The page editor: tabs in the main column, Visibility and Address & template on the right.*
 
     ## The page editor
 
@@ -52,6 +58,9 @@ Demo: /admin
       see [Visibility](/guide/visibility)), *Address & template* (slug and
       template), any fields the template puts there, the page's **Files**,
       **Used by** and *Delete page*.
+
+    ![The Files card listing datasheet.pdf, detail.jpg and hero.jpg with sizes and an Upload button, and the Used by card listing the Oak chair page](admin-files-used-by.webp)
+    *Files and Used by in the right column of the desk lamp.*
 
     ### Page files
 
@@ -69,6 +78,9 @@ Demo: /admin
     links to them, and deleting the page warns how many references would
     break. See [Queries and relations](/guide/queries).
 
+    ![A red notice above the title: the page was changed by someone else since you opened it, with the buttons Overwrite with my version and Reload (discard my changes)](admin-edit-conflict.webp)
+    *The notice after a save that would overwrite someone else's change.*
+
     ### Edit conflicts
 
     The form remembers which version of the file it opened. If the file
@@ -78,6 +90,9 @@ Demo: /admin
     **Overwrite with my version** or **Reload** to see theirs. On a
     translation tab only the translation file counts. *(≥ 0.15.7)*
 
+    ![The quick search dialog over the page tree: the query lamp finds Desk lamp, Page fields, Editor layout and Pages are folders, with highlighted snippets and keyboard hints](admin-quick-search.webp)
+    *⌘K with the query "lamp".*
+
     ## ⌘K — find anything
 
     Press **⌘K** (Ctrl+K on Windows and Linux) or `/` anywhere in the admin,
@@ -85,6 +100,9 @@ Demo: /admin
     items by title and text in every language and state — drafts too —
     with the arrow keys to move and Enter to open the editor. See
     [Search](/guide/search).
+
+    ![The profile page in dark mode: account card, Appearance with System, Dark and Light, and the password form](admin-profile-dark.webp)
+    *The profile page with Appearance set to Dark.*
 
     ## Your profile and dark mode
 

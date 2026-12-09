@@ -94,6 +94,9 @@ Demo: /blog
     with a link to each. Deleting something that is used warns how many
     links will break.
 
+    ![The edit form of the blog category News with a Used by card listing the two articles that pick it](queries-used-by.webp)
+    *Used by on a blog category.*
+
     ## Keeping it fresh
 
     Like search, relations follow the content by themselves: saves at once,

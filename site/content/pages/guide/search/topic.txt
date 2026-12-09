@@ -75,6 +75,9 @@ Summary: Full-text search on the site (search()) and ⌘K in the admin. station0
     admin" opens ⌘K with the query. `search(q, {log: false})` leaves a call
     out (e.g. a "related pages" box).
 
+    ![The Search log: pills for 7, 30, 90 and 365 days, all queries or those without results, and a table of queries with counts, results and a Search in admin link](search-log.webp)
+    *The search log of the demo, last 30 days.*
+
     ## Keeping it fresh
 
     Saves in the admin are searchable at once; files edited by hand on the

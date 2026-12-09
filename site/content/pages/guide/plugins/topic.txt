@@ -75,6 +75,9 @@ Summary: Optional features you switch on in site/config.php — bundled with Sta
     always wins and is shown locked in the form — so leave out of the config
     what the people running the site should decide.
 
+    ![The seo plugin's settings page with the check boxes for AI training crawlers and AI search and assistants](plugins-settings.webp)
+    *The seo plugin's settings at /admin/seo/settings.*
+
     ## Check what is on
 
     ```
