@@ -277,8 +277,11 @@ on a `list` = at least one row) makes it mandatory **to publish**: a save
 with status Published (scheduled too) that leaves it empty gets 422 and a
 list of the gaps; drafts and archived entries save incomplete. A required
 `boolean` must be checked. On a translation tab `translate: false` fields
-are checked in the default language only. Content written by hand or by a
-task is not checked. Demo: `product` price + spec labels, `article` perex +
+are checked in the default language only. Content written by hand, by a
+task or before a field became required is not checked on save — list it with
+`php vendor/bin/console fields:check [--template=a,b] [--collection=c]`
+*(≥ 0.19.1)*: published pages and items in every language with empty
+required fields, exit code 1 when something is missing. Demo: `product` price + spec labels, `article` perex +
 categories, gallery `alt`, people names. See
 `vendor/lexislav/station0/docs/required-fields.md`.
 
@@ -562,7 +565,10 @@ than with a page or a site action. See
    item: the fields / blocks you declared must appear. A YAML syntax error in
    a schema or manifest can make the fields disappear without an error —
    re-check the indentation.
-4. Errors: `writable/logs/app.log`; set `DEBUG=true` in `.env` for details.
+4. After making a field `required` or importing content:
+   `php vendor/bin/console fields:check` *(≥ 0.19.1)* lists published
+   content that misses it.
+5. Errors: `writable/logs/app.log`; set `DEBUG=true` in `.env` for details.
 
 ## Further reading
 
