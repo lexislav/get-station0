@@ -218,6 +218,9 @@ the "Add block" list and the block header — every demo block has one.
 `blocks/callout/`. A block whose template throws renders as
 `<!-- block:<type> render error -->` and is logged to `writable/logs/app.log`.
 A new block directory shows up in the admin's "+ Add block" bar immediately.
+Editors may paste from Word / Google Docs / web pages into `text` blocks and
+collection bodies: the admin stores clean Markdown (no styles or Office
+markup), uploads pasted embedded images next to the page *(≥ 0.22)*.
 
 ## Template manifest (`<template>.blocks.yaml`)
 

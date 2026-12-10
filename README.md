@@ -744,6 +744,8 @@ product:
 | `src\|thumb(w, h = 0, fit = 'contain')`, `src\|thumb_srcset([400, 800])` | Resized image URL / `srcset` (see [Thumbnails](#thumbnails)) |
 | `text\|markdown` | Markdown → HTML, like a text block: page-local images resolved, thumbnails *(station0 ≥ 0.10.3)*. Pass a page or collection item to resolve images against it: `item.extra.intro\|markdown(item)`. Alias `markdown_to_html`. |
 
+Pasting from Word, Google Docs or a web page into a `text` block or a collection item body stores clean Markdown — headings, emphasis, lists, links, tables and quotes stay, styles and Office / Docs markup go, pasted embedded images are uploaded next to the page (station0 ≥ 0.22, see `vendor/lexislav/station0/docs/editor-paste.md`).
+
 Use `|markdown` for rich text in your own block types: a `textarea` field printed with `{{ block.body|markdown }}`. A block template that throws renders as `<!-- block:<type> render error -->` and the error is logged to `writable/logs/app.log`.
 
 Page templates get `page`, `content` (print with `|raw`), `fields` (typed page fields), `query` (the request's GET parameters, *station0 ≥ 0.17*) and `preview` (an editor viewing a page that isn't live). Globals: `app` (`name`, `baseUrl`, `adminPath`), `csrf` (for POST forms), `visitor` and `access` (see [Members-only access](#members-only-access)), and `lang` / `languages` (see [Languages](#languages)).
