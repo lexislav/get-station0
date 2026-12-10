@@ -8,6 +8,8 @@
  *   STATION0_BLANK=1 composer create-project lexislav/get-station0 mysite   # blank, no question
  *   STATION0_BLANK=0 composer create-project lexislav/get-station0 mysite   # demo, no question
  *
+ * A demo site also gets fictional traffic statistics and a 404 log (the
+ * demo-stats task) unless STATION0_DEMO_STATS=0. A blank site gets none.
  * A blank site can also be made later: task:run wipe-demo (see the README).
  */
 
@@ -26,6 +28,21 @@ if ($env !== false && $env !== '') {
 
 if (!$blank) {
     echo "Keeping the demo site. Remove it later with: php vendor/bin/console task:run wipe-demo --dry_run\n";
+    $stats = getenv('STATION0_DEMO_STATS');
+    $root  = dirname(__DIR__, 3);
+    if (($stats === false || $stats === '' || filter_var($stats, FILTER_VALIDATE_BOOLEAN))
+        && function_exists('passthru')
+        && is_file($root . '/site/tasks/demo-stats.php') && is_file($root . '/vendor/bin/console')) {
+        echo "Adding demo statistics (Traffic, 404 log) …\n";
+        $cmd = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($root . '/vendor/bin/console') . ' task:run demo-stats';
+        $cwd = getcwd();
+        chdir($root);
+        passthru($cmd, $code);
+        $cwd !== false && chdir($cwd);
+        if ($code !== 0) {
+            echo "Demo statistics skipped. Add them later with: php vendor/bin/console task:run demo-stats\n";
+        }
+    }
     exit(0);
 }
 

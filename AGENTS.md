@@ -65,10 +65,16 @@ its `/guide` topic too.
 **Blank site:** `php vendor/bin/console task:run wipe-demo --dry_run`, then
 `--confirm=WIPE --remove_tool`, removes the demo (list + hashes in
 `site/tasks/_wipe-demo/manifest.php`; changed demo files are kept unless
-`--force`, added files are never touched) and resets `layout.twig`, the error
+`--force`, added files are never touched), empties the traffic statistics and
+the 404 log, and resets `layout.twig`, the error
 pages and `site.css` from `site/tasks/_wipe-demo/blank/`. Don't run it unless
 the user asks — it can't be undone. `STATION0_BLANK=1 composer create-project …`
-starts blank. **Maintaining the skeleton:** after any change to the demo files
+starts blank. **Demo statistics:** a demo install runs the `demo-stats` task
+once (`site/tasks/demo-stats.php`, code in `_demo-stats/seed.php`): two years
+of fictional traffic through the analytics plugin's own `Store` and a 404 log
+in the redirects plugin's tables. Rerun with `task:run demo-stats --replace`
+(deletes **all** statistics and the 404 log first — never on a real site);
+`STATION0_DEMO_STATS=0` skips it at install. **Maintaining the skeleton:** after any change to the demo files
 run `php site/tasks/_wipe-demo/build-manifest.php` and commit `manifest.php`
 (a demo file left out of it survives the wipe; a stale hash is reported as
 "changed" and kept); keep `blank/` in step with `layout.twig` and `site.css`.

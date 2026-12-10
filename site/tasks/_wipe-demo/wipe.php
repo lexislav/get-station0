@@ -10,11 +10,13 @@
  * A demo file you changed is kept unless `force`; files you added are never
  * touched, and a folder that still holds them stays. Files in blank/ replace
  * their demo originals (layout, error pages, CSS) or fill a gap (homepage).
+ * The traffic statistics and the 404 log (demo-stats seed) are emptied.
  */
 
 if (!function_exists('station0_wipe_demo')) {
     /**
      * @param array{projectRoot: string, siteRoot?: string, cacheDir?: string,
+     *              dbFile?: string, analyticsDb?: string,
      *              dryRun?: bool, force?: bool, removeTool?: bool} $opt
      * @param callable(string $level, string $text): void $say  level: info|ok|warn
      * @return array{removed: int, reset: int, kept: int}
@@ -190,7 +192,49 @@ PHP;
             }
         }
 
-        // 6. This tool itself.
+        // 6. Statistics about the demo pages: the traffic statistics
+        //    (analytics plugin, its own database) and the 404 log
+        //    (redirects plugin, tables in writable/db.sqlite) — the
+        //    demo-stats seed and any visits counted since. User accounts
+        //    and the rest of db.sqlite stay.
+        $runtime = [
+            $opt['analyticsDb'] ?? dirname($cache) . '/analytics.sqlite'
+                => ['hits', 'visits', 'daily', 'daily_dim', 'salt'],
+            $opt['dbFile'] ?? $root . '/writable/db.sqlite'
+                => ['station0_404', 'station0_404_daily', 'station0_404_refs', 'station0_redirect_hits'],
+        ];
+        foreach ($runtime as $file => $tables) {
+            if (!is_file($file) || filesize($file) === 0 || !class_exists(PDO::class)) {
+                continue;
+            }
+            try {
+                $pdo = new PDO('sqlite:' . $file);
+                $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+                $pdo->exec('PRAGMA busy_timeout = 5000');
+                $have = $pdo->query("SELECT name FROM sqlite_master WHERE type = 'table'")->fetchAll(PDO::FETCH_COLUMN);
+                $tables = array_values(array_intersect($tables, $have));
+                $rows = 0;
+                foreach ($tables as $t) {
+                    $rows += (int) $pdo->query('SELECT COUNT(*) FROM ' . $t)->fetchColumn();
+                }
+                if ($rows === 0) {
+                    continue;
+                }
+                $rel = ltrim(substr($file, strlen($root)), '/');
+                $say('info', "{$would}clear    {$rel} (" . implode(', ', $tables) . ": {$rows} rows)");
+                if (!$dry) {
+                    $pdo->exec('BEGIN IMMEDIATE');
+                    foreach ($tables as $t) {
+                        $pdo->exec('DELETE FROM ' . $t);
+                    }
+                    $pdo->exec('COMMIT');
+                }
+            } catch (Throwable $e) {
+                $say('warn', 'kept     ' . basename($file) . ' data (' . $e->getMessage() . ')');
+            }
+        }
+
+        // 7. This tool itself.
         if (!empty($opt['removeTool'])) {
             $rel = ltrim(substr($tool, strlen($root)), '/');
             $say('info', "{$would}remove   " . dirname($rel) . '/wipe-demo.php and ' . $rel . '/');

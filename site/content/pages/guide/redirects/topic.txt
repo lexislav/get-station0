@@ -73,6 +73,16 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     Daily history is kept for 90 days (`'logDays' => 90` in the plugin
     options); the log keeps the 5,000 most recent paths (`logLimit`).
 
+    **Demo data.** The log in this demo starts filled with made-up misses
+    from the `demo-stats` task (run by `composer create-project`, see
+    [Analytics](/guide/analytics)): an old `/shop/…` and `/news/…` that
+    share a folder, an old blog slug shared on Hacker News, a typo
+    `/blog/editing-basic` linked from two pages of this site, feed readers
+    asking for `/feed`, an ignored path and a fixed one in the trend.
+    Scanner probes such as `/wp-login.php` never reach it (`ignore404`).
+    `php vendor/bin/console task:run demo-stats --replace` seeds it again;
+    wiping the demo empties it.
+
     ![The 404 log: a Misses per day chart over 30 days, a folder cluster for /shop/, filters, bulk actions and the paths with hits, sparklines, referrers and suggested targets](redirects-404.webp)
     *The 404 log with a month of demo misses.*
 
