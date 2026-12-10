@@ -145,6 +145,15 @@ return function (
                 // while indexing is off. After switching it on: console seo:indexnow --all.
                 // "indexnow" => true,             // or ["endpoint" => "https://search.seznam.cz/indexnow"]
             ],
+            // Analytics (station0 >= 0.21): cookieless visitor statistics, no
+            // consent banner — no cookies, no IPs or user agents stored, a daily
+            // salted hash tells visitors apart. Admin Tools → Traffic, a dashboard
+            // widget, a "Traffic" panel on the page form. Data in
+            // writable/analytics.sqlite. "collect" => "server" (default, no script)
+            // | "beacon" (script only — pages served from a CDN / proxy cache)
+            // | "both" (server count + script for time on page). Add the privacy
+            // policy text from station0 docs/analytics.md. See /guide/analytics.
+            // "analytics" => [],
             // \Acme\Station0Sitemap\Plugin::class => [],
         ],
 

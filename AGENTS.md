@@ -8,7 +8,8 @@ Station0 is a flat-file CMS on Slim 4 + Twig 3. Content is plain text in
 `site/content/`, templates are Twig in `site/templates/`, the admin edits the
 same files. SQLite (`writable/db.sqlite`) holds no content — only runtime
 data: user accounts, member sign-ins and links, rate limits, plugin
-migrations and (redirects plugin) the 404 log and hit counts.
+migrations and (redirects plugin) the 404 log and hit counts. The analytics
+plugin keeps its statistics in `writable/analytics.sqlite`.
 
 ## Ground rules
 
@@ -513,6 +514,22 @@ history kept `logDays` (90). Redirect old URLs with a rule there rather
 than with a page or a site action. See
 `vendor/lexislav/station0/docs/redirects.md`.
 
+Bundled: `"analytics" => []` *(≥ 0.21)* — cookieless visitor statistics
+that need no consent banner: page views counted on the server after the
+response (no cookies, no storage API, no IP or user agent stored; a daily
+salted hash tells visitors apart within a day). Bots, prefetches,
+`Sec-GPC` / `DNT`, signed-in editors and `excludePaths` are not counted.
+`collect: server` (default, no script) | `beacon` (script only — HTML served
+from a CDN / proxy cache) | `both` (+ time on page); the script comes through
+`{{ head_tags() }}`. Admin **Tools → Traffic** (periods with comparison,
+click-to-filter, CSV), a "Traffic" dashboard widget, a "Traffic (30 days)"
+panel on the page form, optional tree badges (`badges: true`). Data in
+`writable/analytics.sqlite` (raw hits `rawDays` 30, daily rollups
+`retentionMonths` 25); console `analytics:rollup|stats|export|purge`. When
+you turn it on, add the privacy-policy text (CZ / EN) from
+`vendor/lexislav/station0/docs/analytics.md` to the site. Demo topic
+`/guide/analytics`.
+
 ## Recipes
 
 - **New page type:** `site/templates/<t>.twig` (+ optional `<t>.blocks.yaml`
@@ -583,6 +600,7 @@ than with a page or a site action. See
 - `vendor/lexislav/station0/docs/plugins.md` — plugin config and API.
 - `vendor/lexislav/station0/docs/redirects.md` — the redirect manager.
 - `vendor/lexislav/station0/docs/seo.md` — the SEO plugin.
+- `vendor/lexislav/station0/docs/analytics.md` — the analytics plugin, privacy-policy texts *(≥ 0.21)*.
 - `vendor/lexislav/station0/docs/multilingual.md` — languages, translations, slugs.
 - `vendor/lexislav/station0/README.md` — library README (select options, thumbnails, access, actions in depth).
 - `vendor/lexislav/station0/CHANGELOG.md` — what each version added.

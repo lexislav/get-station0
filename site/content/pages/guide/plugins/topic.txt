@@ -44,6 +44,8 @@ Summary: Optional features you switch on in site/config.php — bundled with Sta
     The [redirects plugin](/guide/redirects) uses almost all of these; the
     [seo plugin](/guide/seo) fills the `<head>`, adds the *Search & sharing*
     section to the page form and answers `/sitemap.xml` and `/robots.txt`.
+    A third bundled plugin, [analytics](/guide/analytics), is left off here:
+    it adds a *Traffic* screen, a dashboard widget and a page panel.
 
     ## Keep `head_tags()` in your layout
 

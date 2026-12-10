@@ -1,0 +1,95 @@
+Title: Analytics
+Template: topic
+Status: published
+Published: true
+Updated: 2026-12-10 12:00:00
+Sort: 155
+Summary: The bundled analytics plugin counts visitors without cookies and without a consent banner, on your own server — a Traffic report in the admin, a dashboard widget and a panel on every page.
+---
+
+- type: text
+  body: |
+    *(station0 ≥ 0.21)* Visitor statistics without cookies, without a
+    third-party service and without a consent banner. Page views are
+    counted on the server from the request the browser sends anyway, and
+    stored in a database of their own, `writable/analytics.sqlite`.
+
+    The plugin is **off in this demo**. Turn it on in `site/config.php`:
+
+    ```php
+    'plugins' => [
+        'analytics' => [],                          // count on the server (recommended)
+        // 'analytics' => ['collect' => 'both'],    // + a small script for time on page
+    ],
+    ```
+
+    ## How it counts
+
+    A view is a GET of a live public page answered with HTML. The write
+    happens after the response is sent, so visitors never wait for it.
+    Not counted: the admin, files, redirects, 404 / 410 pages, previews,
+    bots and headless browsers, prefetches, browsers that send *Global
+    Privacy Control* or *Do Not Track*, and editors signed into the admin.
+    `excludePaths` skips more (`/thanks`, `/internal/*`).
+
+    **What is never stored:** IP addresses, user agents, full referrer URLs,
+    query strings (only `utm_*` values are kept), cookies. To tell visitors
+    apart within one day, the plugin hashes the shortened IP address and the
+    browser's identification with a random key that changes every day and
+    is then deleted — so nobody can link two days or trace a hash back to a
+    person.
+
+    ## Collection modes
+
+    | `collect` | |
+    |---|---|
+    | `server` (default) | counted from the page request, no script at all |
+    | `beacon` | counted by a small script only — for pages a CDN or proxy cache serves |
+    | `both` | server count, the script adds time on page |
+
+    The script (under 1 kB, no cookies, no storage) comes through
+    `{{ head_tags() }}` — keep it in `layout.twig` (see
+    [Plugins](/guide/plugins)).
+
+    ## In the admin
+
+    - **Tools → Traffic** — pick a period (today, 7 / 30 / 90 days, 12
+      months or your own) and see it next to the previous one: visitors,
+      visits, page views, bounce rate, a chart, and tables of pages, entry
+      and exit pages, channels, sources, campaigns, devices, browsers,
+      systems and languages. Click any row to filter the whole report;
+      **Export CSV** downloads it.
+    - The **dashboard** gets a *Traffic* widget: visitors today and this
+      week, a sparkline and the top pages.
+    - Every page's **edit form** gets a *Traffic (30 days)* panel with its
+      views, visitors and top sources.
+    - `'badges' => true` shows the views next to each page in the tree.
+
+    Admins can change most options in **Settings → Plugins → analytics**.
+    Details are kept for 30 days (`rawDays`), daily summaries for 25 months
+    (`retentionMonths`).
+
+    ## Your privacy policy
+
+    No consent banner does not mean no information duty: say in the privacy
+    policy that you measure traffic. `docs/analytics.md` has a ready text in
+    Czech and English, with the legal reasoning behind the defaults (not
+    legal advice). The English one starts:
+
+    > **Audience measurement.** We measure visits to this website ourselves,
+    > on our own server, without cookies and without third-party services. …
+
+    With `collect: beacon` or `both`, add the sentence about the script from
+    the same section, and adjust the 30 days / 25 months if you change them.
+
+    ## Console
+
+    ```
+    php vendor/bin/console analytics:stats --period=7d
+    php vendor/bin/console analytics:export > traffic.csv
+    php vendor/bin/console analytics:rollup
+    php vendor/bin/console analytics:purge --before=2025-01-01
+    ```
+
+    `analytics:rollup` also runs by itself on the first visit of each day;
+    a cron job only helps a site with no visits for days.
