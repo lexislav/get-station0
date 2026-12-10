@@ -5,7 +5,9 @@
  * the system: the demo pages, collections, block types (except `text`), page
  * templates, the contact form, the redirect rules and menu groups go; the
  * layout, error pages and CSS are reset to plain versions; a one-line
- * homepage is created. User accounts, .env and vendor/ stay.
+ * homepage is created. The traffic statistics and the 404 log are emptied
+ * (the demo-stats seed and any visits to the demo pages). User accounts,
+ * .env and vendor/ stay.
  *
  *   php vendor/bin/console task:run wipe-demo --dry_run
  *   php vendor/bin/console task:run wipe-demo --confirm=WIPE --remove_tool
@@ -53,6 +55,9 @@ return [
             'projectRoot' => $task->path('projectRoot'),
             'siteRoot'    => dirname($task->path('content')),
             'cacheDir'    => $task->path('cache'),
+            'dbFile'      => $task->path('db'),
+            'analyticsDb' => (string) ($task->config()['plugins']['analytics']['db'] ?? '')
+                ?: dirname($task->path('cache')) . '/analytics.sqlite',
             'dryRun'      => $dry,
             'force'       => (bool) $task->param('force'),
             'removeTool'  => (bool) $task->param('remove_tool'),

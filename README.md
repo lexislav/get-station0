@@ -57,6 +57,21 @@ STATION0_BLANK=1 composer create-project lexislav/get-station0 mysite   # blank 
 STATION0_BLANK=0 composer create-project lexislav/get-station0 mysite   # demo, no question
 ```
 
+A demo install also gets **fictional statistics**, so the analytics and
+redirects plugins have something to show: two years of traffic (Tools →
+Traffic, the dashboard widget, each page's Traffic panel) and a 404 log with
+a trend, referrers and folder clusters. They come from the **`demo-stats`**
+task, written through the plugins' own storage (no IPs or user agents).
+Seed again, or start over, at any time:
+
+```bash
+php vendor/bin/console task:run demo-stats --dry_run
+php vendor/bin/console task:run demo-stats --replace   # deletes ALL statistics and the 404 log first
+```
+
+Without `--replace` existing data is left alone. `STATION0_DEMO_STATS=0` skips
+the seed at install; a blank site never gets it.
+
 Once you know the system, remove the demo with the **`wipe-demo`** task
 (admin → *Tasks* → *Wipe the demo*, or the console). Try a dry run first:
 
@@ -67,7 +82,9 @@ php vendor/bin/console task:run wipe-demo --confirm=WIPE --remove_tool
 
 It removes the demo pages, collections, block types (all but `text`), page
 templates, the contact action, the demo task `log-blog-saves`, the redirect
-rules and menu groups; resets `layout.twig`, `404.twig`, `410.twig` and
+rules and menu groups, the `demo-stats` task; empties the traffic statistics
+(`writable/analytics.sqlite`) and the 404 log (seeded or not — they describe
+the demo pages); resets `layout.twig`, `404.twig`, `410.twig` and
 `site.css` to plain versions; creates a one-line homepage
 (`site/content/pages/page.txt`); turns the demo's `/login` page off in
 `site/config.php` and clears the cache. User accounts, `.env`, `vendor/`, the
