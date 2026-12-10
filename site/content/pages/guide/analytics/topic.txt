@@ -14,7 +14,9 @@ Summary: The bundled analytics plugin counts visitors without cookies and withou
     counted on the server from the request the browser sends anyway, and
     stored in a database of their own, `writable/analytics.sqlite`.
 
-    The plugin is **off in this demo**. Turn it on in `site/config.php`:
+    The plugin is **on in this demo** — open **Tools → Traffic** after
+    browsing a few pages in a private window (signed-in editors are not
+    counted). It is switched on in `site/config.php`:
 
     ```php
     'plugins' => [
