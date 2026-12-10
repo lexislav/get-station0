@@ -44,6 +44,7 @@ SHOTS = [
     ('redirects-rules',        'redirects',         '/admin/redirects', {}),
     ('redirects-404',          'redirects',         '/admin/redirects/404', {}),
     ('analytics-traffic',      'analytics',         '/admin/analytics?period=90d', {}),
+    ('analytics-widget',       'analytics',         '/admin', {'clip': ['#widget-analytics-traffic']}),
     ('tasks-run',              'tasks',             '/admin/tasks/content-report', {'do': 'run_task'}),
     ('plugins-settings',       'plugins',           '/admin/seo/settings', {}),
 ]
