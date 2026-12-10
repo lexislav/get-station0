@@ -29,6 +29,18 @@ Demo: /work
           alt: Pink
     ```
 
+    ## Pasting from Word, Google Docs and the web
+
+    Paste straight into a `text` block (or a collection item's body):
+    station0 ≥ 0.22 turns the copied HTML into clean Markdown. Headings,
+    bold and italics, lists (also Word's and nested ones), links, tables,
+    quotes and code stay; fonts, colours, Office and Google Docs markup,
+    `&nbsp;` runs and tracking parameters in links go. Pasted screenshots
+    and other embedded images are uploaded next to the page. Images Word
+    can't hand over, and images that still live on another website, get a
+    notice under the editor — upload those yourself. **Cmd/Ctrl + Shift + V**
+    still pastes plain text.
+
     ## Block types
 
     Each type is a folder in `site/templates/blocks/`:
