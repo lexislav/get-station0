@@ -43,6 +43,7 @@ SHOTS = [
     ('queries-used-by',        'queries',           '/admin/collections/blog-categories/news/edit', {}),
     ('redirects-rules',        'redirects',         '/admin/redirects', {}),
     ('redirects-404',          'redirects',         '/admin/redirects/404', {}),
+    ('analytics-traffic',      'analytics',         '/admin/analytics?period=90d', {}),
     ('tasks-run',              'tasks',             '/admin/tasks/content-report', {'do': 'run_task'}),
     ('plugins-settings',       'plugins',           '/admin/seo/settings', {}),
 ]

@@ -67,6 +67,7 @@ options). Options: `clip` (CSS selectors; the shot is their bounding box),
 | `queries-used-by.webp` | queries | `/admin/collections/blog-categories/news/edit` | — |
 | `redirects-rules.webp` | redirects | `/admin/redirects` | — |
 | `redirects-404.webp` | redirects | `/admin/redirects/404` | `demo-stats` 404 log |
+| `analytics-traffic.webp` | analytics | `/admin/analytics?period=90d` | `demo-stats` traffic |
 | `tasks-run.webp` | tasks | `/admin/tasks/content-report` | Run clicked, waits for the output |
 | `plugins-settings.webp` | plugins | `/admin/seo/settings` | — |
 

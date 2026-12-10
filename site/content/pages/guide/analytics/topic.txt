@@ -69,6 +69,9 @@ Summary: The bundled analytics plugin counts visitors without cookies and withou
       views, visitors and top sources.
     - `'badges' => true` shows the views next to each page in the tree.
 
+    ![The Traffic report for 90 days: visitors, visits, page views, views per visit and bounce rate with the change against the previous 90 days, a daily chart with the previous period as a line, and the top pages and entry pages tables](analytics-traffic.webp)
+    *Tools → Traffic over 90 days, with the demo's seeded statistics.*
+
     Admins can change most options in **Settings → Plugins → analytics**.
     Details are kept for 30 days (`rawDays`), daily summaries for 25 months
     (`retentionMonths`).
