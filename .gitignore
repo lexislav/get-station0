@@ -4,6 +4,7 @@
 /writable/sessions/*
 /writable/logs/*
 /writable/db.sqlite
+/writable/analytics.sqlite*
 /writable/thumbs.key
 /writable/indexnow.key
 /public/thumb/
