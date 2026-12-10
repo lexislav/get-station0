@@ -83,8 +83,8 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     `php vendor/bin/console task:run demo-stats --replace` seeds it again;
     wiping the demo empties it.
 
-    ![The 404 log: a Misses per day chart over 30 days, a folder cluster for /shop/, filters, bulk actions and the paths with hits, sparklines, referrers and suggested targets](redirects-404.webp)
-    *The 404 log with a month of demo misses.*
+    ![The 404 log: a Misses per day chart over 30 days, folder clusters for /shop/ and /news/, filters, bulk actions and the paths with hits, sparklines, referrers and suggested targets](redirects-404.webp)
+    *The 404 log with the demo's seeded misses.*
 
     ## Admin and console
 

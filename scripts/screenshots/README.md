@@ -24,9 +24,10 @@ What it does, so the repo stays untouched apart from the `.webp` files:
    `site/config.php`.
 3. Creates one test account: `admin` / `admin@example.test`, a random
    password that is never printed or stored.
-4. Seeds demo data: 29 public searches (two without results) and 404s for a
-   few made-up paths (one linked from the site, three under `/shop/`), plus a
-   month of random daily 404 history so the chart has a shape.
+4. Seeds demo data: 29 public searches (two without results), then runs the
+   demo's own `demo-stats` task (`--replace`) — two years of traffic and a
+   404 log with folder clusters, referrers and daily history, the same data a
+   new demo site gets from `create-project`.
 5. Starts `php -S localhost:8097` and headless Chrome (port 9337;
    `SHOT_PORT` / `SHOT_CDP_PORT` change them), signs in, takes the shots,
    converts them with `cwebp -q 80`, deletes the temp dir.
@@ -65,7 +66,7 @@ options). Options: `clip` (CSS selectors; the shot is their bounding box),
 | `search-log.webp` | search | `/admin/search-log?days=30` | seeded searches |
 | `queries-used-by.webp` | queries | `/admin/collections/blog-categories/news/edit` | — |
 | `redirects-rules.webp` | redirects | `/admin/redirects` | — |
-| `redirects-404.webp` | redirects | `/admin/redirects/404` | seeded 404s + history |
+| `redirects-404.webp` | redirects | `/admin/redirects/404` | `demo-stats` 404 log |
 | `tasks-run.webp` | tasks | `/admin/tasks/content-report` | Run clicked, waits for the output |
 | `plugins-settings.webp` | plugins | `/admin/seo/settings` | — |
 

@@ -11,9 +11,8 @@ dir with a fresh database, one test admin (admin@example.test, random
 password never printed), demo data for the logs, English admin, light theme.
 See scripts/screenshots/README.md for the shot list.
 """
-import base64, json, os, re, secrets, shutil, socket, sqlite3, struct, subprocess
+import base64, json, os, re, secrets, shutil, socket, struct, subprocess
 import sys, tempfile, time, urllib.parse, urllib.request
-from datetime import date, timedelta
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GUIDE = os.path.join(REPO, 'site', 'content', 'pages', 'guide')
@@ -160,30 +159,16 @@ def get(path, referer=None):
 
 
 def seed(site):
-    """Demo data for the search log and the 404 log (test data only)."""
+    """Demo data for the search log, Traffic and the 404 log (test data only)."""
     for q, n in [('lamp', 9), ('chair', 6), ('blog', 4), ('collections', 3), ('wallpaper', 3), ('opening hours', 2), ('price list', 2)]:
         for _ in range(n):
             get('/search?q=' + urllib.parse.quote(q))
-    misses = [('/old-catalog/lamp', 7, BASE + '/catalog'), ('/blog/hello-world', 5, 'https://news.example.test/links'),
-              ('/team', 4, None), ('/shop/chairs', 3, None), ('/shop/lamps', 3, None), ('/shop/throws', 2, None),
-              ('/guide/admin-panel', 2, BASE + '/guide')]
-    for path, n, ref in misses:
-        for _ in range(n):
-            get(path, ref)
-    # Spread a month of history over the paths so the chart has shape.
-    db = sqlite3.connect(os.path.join(site, 'writable', 'db.sqlite'))
-    rnd = secrets.SystemRandom()
-    for path, n, _ in misses:
-        for back in range(1, 30):
-            if rnd.random() < 0.55:
-                db.execute('INSERT OR IGNORE INTO station0_404_daily (day, path, hits) VALUES (?, ?, ?)',
-                           ((date.today() - timedelta(days=back)).isoformat(), path, rnd.randint(1, n)))
-        db.execute('UPDATE station0_404 SET first_seen = ? WHERE path = ?',
-                   ((date.today() - timedelta(days=28)).isoformat() + 'T09:00:00+00:00', path))
-    db.execute("UPDATE station0_404 SET first_seen = ? WHERE path = '/guide/admin-panel'",
-               ((date.today() - timedelta(days=2)).isoformat() + 'T09:00:00+00:00',))
-    db.commit()
-    db.close()
+    # The demo's own seed, as a new site gets it from create-project: two
+    # years of traffic and a 404 log with clusters, referrers and history.
+    p = subprocess.run(['php', 'vendor/bin/console', 'task:run', 'demo-stats', '--replace'],
+                       cwd=site, capture_output=True, text=True)
+    if p.returncode:
+        sys.exit('demo-stats failed: ' + (p.stdout + p.stderr)[-2000:])
 
 
 # ── Shots ────────────────────────────────────────────────────────────────────
