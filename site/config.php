@@ -153,7 +153,7 @@ return function (
             // | "beacon" (script only — pages served from a CDN / proxy cache)
             // | "both" (server count + script for time on page). Add the privacy
             // policy text from station0 docs/analytics.md. See /guide/analytics.
-            // "analytics" => [],
+            "analytics" => [],
             // \Acme\Station0Sitemap\Plugin::class => [],
         ],
 
