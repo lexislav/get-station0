@@ -4,7 +4,7 @@ Status: published
 Published: true
 Updated: 2026-12-08 19:42:38
 Sort: 90
-Summary: Who can do what in the admin. Three fixed roles — admin, editor, member — plus a few per-feature limits. No per-page permissions.
+Summary: Who can do what in the admin. Four fixed roles — admin, chief editor, editor, member — plus a few per-feature limits. No per-page permissions.
 ---
 
 - type: text
@@ -12,32 +12,40 @@ Summary: Who can do what in the admin. Three fixed roles — admin, editor, memb
     User accounts live in the SQLite database `writable/db.sqlite`, next to
     other runtime data (member sign-ins, rate limits, the 404 log of the
     redirects plugin) — never content. Back it up with `site/`. Every
-    account has one **role**. There are three,
+    account has one **role**. There are four,
     and they are fixed — a site can't define its own.
 
     | Role | Who it's for | Admin access |
     |---|---|---|
     | `admin` | the people who run the site | everything |
+    | `chief-editor` | whoever leads the editorial team | content, the team's accounts, all redirects — not settings or admins *(station0 ≥ 0.25)* |
     | `editor` | people who write and maintain content | content, not accounts or settings |
     | `member` | visitors of [members-only pages](/guide/members) | none — signs in at `/login` on the site |
 
+    The admin roles are a ladder — **admin ⊃ chief editor ⊃ editor**: whatever
+    is open to editors (a task or a menu group with `roles: [editor]`) is
+    open to chief editors too, and admins pass everything.
+
     ## What each role can do
 
-    | In the admin | admin | editor | member |
-    |---|:-:|:-:|:-:|
-    | Pages: create, edit, move, delete — **any** page | ✓ | ✓ | — |
-    | Collections: create, edit, delete items | ✓ | ✓ ¹ | — |
-    | Upload images and files | ✓ | ✓ | — |
-    | Preview draft and scheduled pages on the site | ✓ | ✓ | — |
-    | [Admin menu group](/guide/admin-menu-groups) tabs | all | per group ¹ | — |
-    | [Tasks](/guide/tasks): run | all | those with `editor` in `roles` | — |
-    | [Redirects](/guide/redirects): exact rules | ✓ | ✓ | — |
-    | Redirects: patterns, regexes, `force` rules; clear the 404 log | ✓ | — | — |
-    | **Users**: list, create, delete | ✓ | — | — |
-    | **Settings** (site info, versions, templates, plugin settings) | ✓ | — | — |
-    | See members-only pages on the site | ✓ | ✓ | ✓ |
+    | In the admin | admin | chief editor | editor | member |
+    |---|:-:|:-:|:-:|:-:|
+    | Pages: create, edit, move, delete — **any** page | ✓ | ✓ | ✓ | — |
+    | Collections: create, edit, delete items | ✓ | ✓ ¹ | ✓ ¹ | — |
+    | Upload images and files | ✓ | ✓ | ✓ | — |
+    | Preview draft and scheduled pages on the site | ✓ | ✓ | ✓ | — |
+    | [Admin menu group](/guide/admin-menu-groups) tabs | all | per group ¹ | per group ¹ | — |
+    | [Tasks](/guide/tasks): run | all | those with `editor` or `chief-editor` in `roles` | those with `editor` in `roles` | — |
+    | [Redirects](/guide/redirects): exact rules | ✓ | ✓ | ✓ | — |
+    | Redirects: patterns, regexes, `force` rules; clear the 404 log | ✓ | ✓ | — | — |
+    | Clear the search log | ✓ | ✓ | — | — |
+    | **Users**: list, create, delete | ✓ | ✓ ² | — | — |
+    | **Settings** (site info, versions, templates, plugin settings) | ✓ | — | — | — |
+    | See members-only pages on the site | ✓ | ✓ | ✓ | ✓ |
 
     ¹ Unless the group the collection belongs to is limited to other roles.
+    ² Editors, chief editors and members only: a chief editor can't create
+    an admin, nor delete one.
 
     ## The per-feature limits
 
@@ -52,9 +60,11 @@ Summary: Who can do what in the admin. Three fixed roles — admin, editor, memb
     - **Tasks** — `'roles' => ['editor']` in the task file. Without `roles`
       only admins can run the task. Both tasks of this site allow editors.
     - **Redirects plugin** — editors manage exact rules; anything that
-      redirects broadly or overrides a live page needs an admin.
+      redirects broadly or overrides a live page needs an admin or a chief
+      editor.
     - **Who may enter the admin at all** — `admin.roles` in
-      `site/config.php`, default `['admin', 'editor']`.
+      `site/config.php`, default `['admin', 'chief-editor', 'editor']`;
+      listing `editor` lets chief editors in too.
 
     ## What is *not* there
 
@@ -79,10 +89,11 @@ Summary: Who can do what in the admin. Three fixed roles — admin, editor, memb
     - **The first admin** is created in the browser: on a fresh install
       `/admin` opens a setup form. Once any user exists, setup switches
       itself off.
-    - **More accounts:** *Users → New user* in the admin (admins only), or
-      the console:
+    - **More accounts:** *Users → New user* in the admin (admins and chief
+      editors), or the console:
 
       ```
+      php vendor/bin/console user:create eva eva@example.com chief-editor
       php vendor/bin/console user:create ada ada@example.com editor
       php vendor/bin/console user:create jane jane@example.com member
       ```

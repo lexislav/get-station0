@@ -785,17 +785,18 @@ Rendered page and block HTML is cached in `writable/cache/`. The cache is cleare
 
 ## Users & roles
 
-Three fixed roles; an account has exactly one:
+Four fixed roles; an account has exactly one:
 
 | Role | Can |
 |---|---|
 | `admin` | everything, including **Users** and **Settings** |
+| `chief-editor` | what an editor can, plus **Users** (editors, chief editors and members — never admins), every redirect rule and clearing the search log *(station0 ≥ 0.25)* |
 | `editor` | all pages, streams, collections and uploads (except collections in groups restricted by `roles`), tasks that list `editor`, exact redirect rules |
 | `member` | no admin access — signs in on the public site to see [members-only pages](#members-only-access) |
 
-The only finer controls are `roles` on [admin menu groups](#admin-menu-groups) and on [tasks](#site-tasks--hooks), and `admin.roles` in `site/config.php` (who may enter the admin, default `admin` + `editor`). There are **no per-page permissions** and no approval workflow: any editor can publish, move or delete any page.
+The only finer controls are `roles` on [admin menu groups](#admin-menu-groups) and on [tasks](#site-tasks--hooks), and `admin.roles` in `site/config.php` (who may enter the admin, default `admin` + `chief-editor` + `editor`). The admin roles are a ladder — admin ⊃ chief editor ⊃ editor: anything open to `editor` (task / group `roles`, `admin.roles`) is open to the roles above it. There are **no per-page permissions** and no approval workflow: any editor can publish, move or delete any page.
 
-Create users in the admin (*Users*, admins only) or with `php vendor/bin/console user:create <username> <email> [admin|editor|member]`. Accounts can be created and deleted, not edited. You can't delete your own account or the last admin. Password reset by e-mail needs working SMTP settings. The demo's `/guide/users-and-roles` page has the full permission table.
+Create users in the admin (*Users*, admins and chief editors) or with `php vendor/bin/console user:create <username> <email> [admin|chief-editor|editor|member]`. Accounts can be created and deleted, not edited. You can't delete your own account or the last admin. Password reset by e-mail needs working SMTP settings. The demo's `/guide/users-and-roles` page has the full permission table.
 
 ---
 
@@ -1016,7 +1017,7 @@ A short name loads a plugin bundled with Station0. Plugins can add admin tabs, r
 Run from the project root:
 
 ```bash
-php vendor/bin/console user:create <username> <email> [admin|editor|member]   # role defaults to editor
+php vendor/bin/console user:create <username> <email> [admin|chief-editor|editor|member]   # role defaults to editor
 php vendor/bin/console user:reset-password <email>
 php vendor/bin/console cache:clear
 php vendor/bin/console index:rebuild             # re-read all content into the content index (station0 ≥ 0.16)
@@ -1097,7 +1098,7 @@ Content never goes into the database. `writable/db.sqlite` (created automaticall
 
 | Data | Tables | Since |
 |---|---|---|
-| Admin, editor and member accounts, password resets, login throttling | `users*` | always |
+| Admin, chief editor, editor and member accounts, password resets, login throttling | `users*` | always |
 | Member sign-ins (pass cookies) and one-time sign-in links | `station0_passes`, `station0_login_links` | 0.9 |
 | Rate limits for sign-ins and site actions | `station0_throttle` | 0.9 |
 | Which plugin migrations have run | `station0_migrations` | 0.10 |
