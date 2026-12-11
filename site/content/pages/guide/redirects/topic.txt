@@ -2,7 +2,7 @@ Title: Redirects
 Template: topic
 Status: published
 Published: true
-Updated: 2026-12-11 14:30:00
+Updated: 2026-12-11
 Sort: 140
 Summary: The bundled redirects plugin keeps old URLs working — automatically when a page is renamed, plus your own rules and a 404 log with trends and fix-it tools.
 ---
@@ -47,8 +47,9 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     finds a rule by its source, target or note, and the kind filter narrows
     the list to automatic rules, patterns or 410s. Every redirect is counted:
     the list shows each rule's hits and its last hit, so you can tell which
-    old URLs still get traffic (`'countAll' => false` counts only rules with
-    *Count hits*).
+    old URLs still get traffic. Untick *Count hits* in a rule's form to stop
+    counting that one rule; `'countAll' => false` makes not counting the
+    default.
 
     ![The Redirects screen with its Rules tab: search, kind filter and the Add a rule button above the demo rules with from, to, status, hits and last hit — exact, pattern, regex, 302 and 410](redirects-rules.webp)
     *The rules of the demo.*
