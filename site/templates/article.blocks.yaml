@@ -5,16 +5,14 @@ fields:
     label: Perex (shown in the blog list)
     # station0 >= 0.19: a published article needs it (drafts may stay empty).
     required: true
-  # Several categories per article: a list whose item is one select filled
-  # from the blog-categories collection. Each value is an item slug.
+  # Several categories per article: a select with `multiple: true` (station0
+  # >= 0.23) — chips in the admin, stored as a list of blog-categories item
+  # slugs. At least one to publish (min: 1, station0 >= 0.19).
   categories:
-    type: list
+    type: select
     label: Categories
-    min: 1             # at least one row to publish (station0 >= 0.19)
-    item:
-      category:
-        type: select
-        label: Category
-        options_from: collection:blog-categories
+    multiple: true
+    min: 1
+    options_from: collection:blog-categories
 allowedBlocks: [text, quote, gallery, callout, related]
 defaultBlocks: [text]

@@ -5,8 +5,8 @@ Author: Ada Novak
 Sort: 5
 Perex: The blog list is a query — newest first, two per page, filtered by category — and every article knows who links to it.
 Categories:
-  - category: news
-  - category: behind-the-scenes
+  - news
+  - behind-the-scenes
 ---
 - type: text
   body: |-

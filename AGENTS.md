@@ -272,7 +272,7 @@ and task `params`:
 | `text`, `textarea` | string | `default` |
 | `number` | number | `min`, `max`, `step` (decimals allowed by default) |
 | `boolean` | `true` / `false` | |
-| `select` | stored value | `options` or `options_from` (below), `placeholder` |
+| `select` | stored value | `options` or `options_from` (below), `placeholder`; `multiple: true` *(≥ 0.23)* = pick several (chips), value = list of values, `required` / `min: N` count them |
 | `color` | `#rrggbb` | |
 | `image` | `/media/…` URL (stored: bare filename) | |
 | `file` | `/media/…` URL | |
@@ -308,7 +308,13 @@ sort_by: -price                       # "-" = descending
 option_label: "{title} ({price} €)"   # {title}, {slug}, {<field>}, {collection}
 ```
 
-Several relations ("related articles") = a `list` whose item has one `select`.
+Several relations: a `select` with `multiple: true` *(≥ 0.23)* — chips in one
+field, stored as a YAML list (`Categories:` / `  - news`), in Twig
+`{% for slug in fields.categories %}`; `where` / `references` / `referrers()`
+match any value. Demo: the blog's `categories`. A `list` whose item has one
+`select` (rows) is for picks that carry more fields or a meaningful order.
+Switching a field to `multiple: true` keeps stored content (a single value
+or one-select rows are read as values); update the templates to iterate values.
 
 ## Collections (headless content)
 

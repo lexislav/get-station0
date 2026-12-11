@@ -5,8 +5,9 @@
   Each badge links to the category's section on /blog/categories.
 #}
 {% set cats = [] %}
-{% for row in fields.categories|default([]) %}
-    {% set c = row.category ? collection_item('blog-categories', row.category) : null %}
+{# `categories` is a multiple select: a list of item slugs. #}
+{% for slug in fields.categories|default([]) %}
+    {% set c = collection_item('blog-categories', slug) %}
     {% if c %}{% set cats = cats|merge([c]) %}{% endif %}
 {% endfor %}
 {% if cats %}
