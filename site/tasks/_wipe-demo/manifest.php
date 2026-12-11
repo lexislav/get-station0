@@ -90,7 +90,7 @@ return [
     'site/content/pages/guide/search/topic.txt' => 'd9a5ef4db05d12fd4aebf1742d2d19ce39c0a485',
     'site/content/pages/guide/seo/seo-preview.webp' => '8033fb316f77ddc1c22745115fd07a67f851366b',
     'site/content/pages/guide/seo/topic.txt' => '08f29a9ce50f37ae1ee7c783b347905602a5a781',
-    'site/content/pages/guide/streams/streams-records.webp' => '252da0d49a93dcab5af2aefa674b78a29eaf0edf',
+    'site/content/pages/guide/streams/streams-records.webp' => '956eb944ffbaa9db8f7f09599ddda40aa062cdf3',
     'site/content/pages/guide/streams/topic.txt' => '5b99c6f0f7867cde6bbe50b8cef4e27dc844c069',
     'site/content/pages/guide/tasks/tasks-run.webp' => '33ae72d2325eea9b628402b10f75ad5d64c17129',
     'site/content/pages/guide/tasks/topic.txt' => 'cec60b278344bc466f26498da0a52d86cd3b0c76',
