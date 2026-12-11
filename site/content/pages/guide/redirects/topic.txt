@@ -54,6 +54,9 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     ![The Redirects screen with its Rules tab: search, kind filter and the Add a rule button above the demo rules with from, to, status, hits and last hit — exact, pattern, regex, 302 and 410](redirects-rules.webp)
     *The rules of the demo.*
 
+    ![The Edit rule form for the /docs/{path*} pattern rule: From, To, Status, Type and Note, then the checkboxes Force, Ignore letter case, Drop the query string and Count hits (checked), and Save rule](redirects-rule-form.webp)
+    *A rule's form: untick Count hits to stop counting it.*
+
     ## The 404 log
 
     Every miss that no rule answers is counted in SQLite: the path (without
