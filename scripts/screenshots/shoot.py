@@ -44,6 +44,7 @@ SHOTS = [
     ('redirects-rules',        'redirects',         '/admin/redirects', {}),
     ('redirects-rule-form',    'redirects',         '/admin/redirects?edit=93aa1952cd#rule-form', {'clip': ['#rule-form']}),   # /docs/{path*}
     ('redirects-404',          'redirects',         '/admin/redirects/404', {}),
+    ('redirects-404-path',     'redirects',         '/admin/redirects/404?q=%2Fblog%2Fediting-basic', {'clip': ['.redirects-filter', '.r404-scroll']}),
     ('analytics-traffic',      'analytics',         '/admin/analytics?period=90d', {}),
     ('analytics-widget',       'analytics',         '/admin', {'clip': ['#widget-analytics-traffic']}),
     ('tasks-run',              'tasks',             '/admin/tasks/content-report', {'do': 'run_task'}),

@@ -98,6 +98,16 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     ![The 404 log: a Misses per day chart over 30 days, folder clusters for /shop/ and /news/, filters, bulk actions and the paths with hits, sparklines, referrers and suggested targets](redirects-404.webp)
     *The 404 log with the demo's seeded misses.*
 
+    Type a path into the first filter box to see one miss on its own. Here
+    the typo `/blog/editing-basic`: two pages of this site link to it
+    (*site*: *Pages are folders* and *Blog*, each opening its edit form),
+    and the suggested target is the real `/blog/editing-basics`, so
+    *Redirect* fixes it in one click. Fixing the links at their source is
+    better still.
+
+    ![The 404 log filtered to /blog/editing-basic: one path with its hits, a 30-day sparkline, last and first seen, two referrers marked site (Pages are folders, Blog), the suggested target /blog/editing-basics and the Redirect, Create redirect and Ignore actions](redirects-404-path.webp)
+    *One path of the log: linked from this site, with a suggested target.*
+
     ## Admin and console
 
     The **Redirects** tab also lists the rules and tests a URL. From the
