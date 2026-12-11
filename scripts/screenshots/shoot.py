@@ -42,6 +42,7 @@ SHOTS = [
     ('search-log',             'search',            '/admin/search-log?days=30', {}),
     ('queries-used-by',        'queries',           '/admin/collections/blog-categories/news/edit', {}),
     ('redirects-rules',        'redirects',         '/admin/redirects', {}),
+    ('redirects-rule-form',    'redirects',         '/admin/redirects?edit=93aa1952cd#rule-form', {'clip': ['#rule-form']}),   # /docs/{path*}
     ('redirects-404',          'redirects',         '/admin/redirects/404', {}),
     ('analytics-traffic',      'analytics',         '/admin/analytics?period=90d', {}),
     ('analytics-widget',       'analytics',         '/admin', {'clip': ['#widget-analytics-traffic']}),
