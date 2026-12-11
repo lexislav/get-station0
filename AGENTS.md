@@ -390,6 +390,15 @@ fields:
   catalog: { label: Catalog, icon: "🗂️", roles: [editor] }
   ```
 
+## Admin roles
+
+`admin` ⊃ `chief-editor` *(≥ 0.25)* ⊃ `editor`, plus `member` (public site
+only). A check for a role passes for the roles above it: `roles: [editor]`
+on a task or menu group, plugin pages for `editor` and `admin.roles` also
+admit chief editors. A chief editor adds **Users** (never admins), every
+redirect rule and clearing the search log; settings stay with admins.
+`php vendor/bin/console user:create <user> <email> chief-editor`.
+
 ## Members-only access *(≥ 0.9)*
 
 Off by default. In `site/config.php`:
