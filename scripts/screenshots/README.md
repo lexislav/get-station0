@@ -68,6 +68,7 @@ options). Options: `clip` (CSS selectors; the shot is their bounding box),
 | `redirects-rules.webp` | redirects | `/admin/redirects` | — |
 | `redirects-rule-form.webp` | redirects | `/admin/redirects?edit=93aa1952cd` (the `/docs/{path*}` rule) | clip `#rule-form` |
 | `redirects-404.webp` | redirects | `/admin/redirects/404` | `demo-stats` 404 log |
+| `redirects-404-path.webp` | redirects | `/admin/redirects/404?q=/blog/editing-basic` | log filtered to one path (linked from the site), clip `.redirects-filter` + `.r404-scroll` |
 | `analytics-traffic.webp` | analytics | `/admin/analytics?period=90d` | `demo-stats` traffic |
 | `analytics-widget.webp` | analytics | `/admin` | clip `#widget-analytics-traffic` |
 | `tasks-run.webp` | tasks | `/admin/tasks/content-report` | Run clicked, waits for the output |
