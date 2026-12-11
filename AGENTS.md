@@ -525,7 +525,9 @@ move, rules in `site/content/_redirects.yaml` (exact, `{slug}` / `{path*}`
 patterns, regex, 410; `lang:` per language *(≥ 0.11)*), 404 log — with a
 daily trend chart, referrers (links from your own site point to the page to
 fix), folder clusters, bulk "Redirect selected" and CSV export *(≥ 0.17.2)*,
-history kept `logDays` (90). Redirect old URLs with a rule there rather
+history kept `logDays` (90). Rule list *(≥ 0.24)*: search, kind filter,
+50 per page, hits + last hit of every rule (`countAll`, default true).
+Redirect old URLs with a rule there rather
 than with a page or a site action. See
 `vendor/lexislav/station0/docs/redirects.md`.
 
