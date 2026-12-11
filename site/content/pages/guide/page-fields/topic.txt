@@ -118,8 +118,12 @@ Demo: /catalog/desk-lamp
     sort_by: -price                       # "-" = descending
     ```
 
-    Several relations ("related products") are a `list` whose item is one
-    `select` — see *Related products* on the [desk lamp](/catalog/desk-lamp).
+    To pick **several** options, give the select `multiple: true`
+    *(station0 >= 0.23)*: the editor gets chips in one field, the value is a
+    list (`{% for slug in fields.categories %}`) — the blog's *Categories*
+    work this way. A `list` whose item is one `select` does the same with
+    rows, when each pick needs more fields next to it or its order matters
+    — see *Related products* on the [desk lamp](/catalog/desk-lamp).
 
     Field names must not clash with reserved keys (`title`, `status`, `sort`,
     `group`, `listing`, …) — such fields are dropped. Use `snake_case`.

@@ -687,11 +687,12 @@ least three. A required checkbox must be checked. Fields with
 
 ```yaml
 perex: { type: textarea, label: Perex, required: true }
-categories:
+categories: { type: select, multiple: true, min: 1, options_from: collection:blog-categories }
+specs:
   type: list
   min: 1
   item:
-    category: { type: select, options_from: collection:blog-categories }
+    label: { type: text, required: true }
 ```
 
 A list whose items contain an `image` field gets drag & drop multi-upload, like the gallery block.
@@ -715,6 +716,34 @@ product:
   option_label: "{title} ({price} €)"
   placeholder: "— choose —"
 ```
+
+**Several options** *(station0 ≥ 0.23)*: `multiple: true` on a `select` lets
+the editor pick any number of options as chips in one field — no list rows,
+nothing to drag. The value is a list of option values (YAML list in the
+front matter), `required` / `min: N` count the picks when publishing, and
+relations (`referrers()`, `references` / `via`, **Used by**) and `where`
+match any of them. The blog's categories use it:
+
+```yaml
+categories:
+  type: select
+  label: Categories
+  multiple: true
+  min: 1
+  options_from: collection:blog-categories
+```
+
+```twig
+{% for slug in fields.categories %}
+  {% set c = collection_item('blog-categories', slug) %}
+  {% if c %}<a href="{{ url('/blog/categories#' ~ c.slug) }}">{{ c.title }}</a>{% endif %}
+{% endfor %}
+```
+
+Switching an existing field (a single `select`, or a `list` whose item is
+one `select`) to `multiple: true` keeps its content: the old values are
+read and written as the list on the next save. Change the templates to
+iterate values instead of rows.
 
 ---
 

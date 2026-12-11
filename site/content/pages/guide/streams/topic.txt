@@ -87,28 +87,27 @@ Demo: /blog
          color:       { type: color, label: Badge colour }
        ```
 
-    2. **A page field** on articles picks them — a `list` of `select`s, so an
-       article can have several:
+    2. **A page field** on articles picks them — a `select` with
+       `multiple: true` *(station0 >= 0.23)*, so an article can have several.
+       The editor picks them as chips in one field:
 
        ```yaml
        # site/templates/article.blocks.yaml
        fields:
          categories:
-           type: list
+           type: select
            label: Categories
-           item:
-             category:
-               type: select
-               label: Category
-               options_from: collection:blog-categories
+           multiple: true
+           min: 1          # at least one to publish
+           options_from: collection:blog-categories
        ```
 
-       Saved into the article's front matter as:
+       Saved into the article's front matter as a list of item slugs:
 
        ```
        Categories:
-         - category: how-to
-         - category: behind-the-scenes
+         - how-to
+         - behind-the-scenes
        ```
 
     3. **Templates** show and group them. The badges are a partial,
@@ -116,8 +115,8 @@ Demo: /blog
        admin doesn't offer it as a page template):
 
        ```twig
-       {% for row in page_fields(child).categories %}
-         {% set c = collection_item('blog-categories', row.category) %}
+       {% for slug in page_fields(child).categories %}
+         {% set c = collection_item('blog-categories', slug) %}
          <a href="/blog/categories#{{ c.slug }}">{{ c.title }}</a>
        {% endfor %}
        ```

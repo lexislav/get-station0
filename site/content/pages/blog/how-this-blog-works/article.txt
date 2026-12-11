@@ -5,8 +5,8 @@ Author: Clara Weiss
 Sort: 10
 Perex: Articles are pages with the article template — a date, an author, a perex field and a body of blocks.
 Categories:
-  - category: how-to
-  - category: behind-the-scenes
+  - how-to
+  - behind-the-scenes
 ---
 - type: text
   body: |-
