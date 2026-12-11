@@ -171,6 +171,10 @@ def seed(site):
                        cwd=site, capture_output=True, text=True)
     if p.returncode:
         sys.exit('demo-stats failed: ' + (p.stdout + p.stderr)[-2000:])
+    # Hits of the demo rules for the Rules tab — after demo-stats, whose --replace empties them.
+    for path, n in [('/history', 14), ('/docs/media', 6), ('/blog/2024/editing-basics', 3), ('/about', 2), ('/old-offer', 1)]:
+        for _ in range(n):
+            get(path)
 
 
 # ── Shots ────────────────────────────────────────────────────────────────────
