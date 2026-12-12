@@ -97,6 +97,7 @@ Sort: 10                       # order among siblings (ChildOrder: custom)
 AllowedChildTemplates: article # makes it a stream (comma list)
 ChildOrder: date-desc          # order of the children (≥ 0.18): date-desc | date-asc | title-asc | title-desc | custom
 Group: Catalog                 # admin menu tab for this page + subtree
+Roles: chief-editor            # who may open this page + subtree in the admin (≥ 0.26, comma list)
 Access: members                # public | members (see Members-only access)
 Metatitle: …                   # optional <title> override
 Subtitle: any extra key        # → page.extra.subtitle
