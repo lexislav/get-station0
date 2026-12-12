@@ -269,7 +269,8 @@ and task `params`:
 
 | Type | Value in Twig | Options |
 |---|---|---|
-| `text`, `textarea` | string | `default` |
+| `text` | string | `default` |
+| `textarea` | string | `default`; grows with its text in the admin, `rows: N` = fixed height of N lines *(≥ 0.26.1)* |
 | `number` | number | `min`, `max`, `step` (decimals allowed by default) |
 | `boolean` | `true` / `false` | |
 | `select` | stored value | `options` or `options_from` (below), `placeholder`; `multiple: true` *(≥ 0.23)* = pick several (chips), value = list of values, `required` / `min: N` count them |
@@ -389,6 +390,13 @@ fields:
   ```yaml
   catalog: { label: Catalog, icon: "🗂️", roles: [editor] }
   ```
+  `roles` limit the group's pages and collections for every admin action
+  (edit, save, move, delete, upload, preview → 403; left out of the tree,
+  search and lists) *(≥ 0.26; before, only the tab was hidden for pages)*.
+  On top of the group: `Roles: chief-editor` in a page's front matter
+  (whole subtree, nearest wins) and `roles: [chief-editor]` in
+  `_collection.yaml` — both must pass. See
+  `vendor/lexislav/station0/docs/admin-access.md`.
 
 ## Admin roles
 

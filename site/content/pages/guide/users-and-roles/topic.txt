@@ -2,9 +2,9 @@ Title: Users and roles
 Template: topic
 Status: published
 Published: true
-Updated: 2026-12-08 19:42:38
+Updated: 2026-12-12 10:40:00
 Sort: 90
-Summary: Who can do what in the admin. Four fixed roles — admin, chief editor, editor, member — plus a few per-feature limits. No per-page permissions.
+Summary: Who can do what in the admin. Four fixed roles — admin, chief editor, editor, member — plus a few per-feature limits, including sections locked to higher roles.
 ---
 
 - type: text
@@ -30,7 +30,7 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
 
     | In the admin | admin | chief editor | editor | member |
     |---|:-:|:-:|:-:|:-:|
-    | Pages: create, edit, move, delete — **any** page | ✓ | ✓ | ✓ | — |
+    | Pages: create, edit, move, delete | ✓ | ✓ ¹ | ✓ ¹ | — |
     | Collections: create, edit, delete items | ✓ | ✓ ¹ | ✓ ¹ | — |
     | Upload images and files | ✓ | ✓ | ✓ | — |
     | Preview draft and scheduled pages on the site | ✓ | ✓ | ✓ | — |
@@ -43,7 +43,7 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
     | **Settings** (site info, versions, templates, plugin settings) | ✓ | — | — | — |
     | See members-only pages on the site | ✓ | ✓ | ✓ | ✓ |
 
-    ¹ Unless the group the collection belongs to is limited to other roles.
+    ¹ Unless the menu group, or the section's or collection's own `roles`, is limited to other roles.
     ² Editors, chief editors and members only: a chief editor can't create
     an admin, nor delete one.
 
@@ -53,10 +53,14 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
 
     - **Admin menu groups** — `roles` in `site/content/_groups.yaml`. On this
       site *🗂️ Catalog* is for `[editor]` (and admins), *📣 Marketing* for
-      `[admin]` only. For **collections** in a group this is enforced: an
-      editor gets *403 Forbidden* on the `banners` and `shared-blocks`
-      collections. For **pages** it only hides the tab — an editor can still
-      edit `/studio` through *Structure*.
+      `[admin]` only. This is enforced for everything in the group *(station0
+      ≥ 0.26)*: an editor gets *403 Forbidden* on the `banners` and
+      `shared-blocks` collections and on `/studio`, which also drops out of
+      their *Structure* tree and search.
+    - **A section or collection of its own** — `Roles: chief-editor` in a
+      page's front matter (the page and its sub-pages) or
+      `roles: [chief-editor]` in `_collection.yaml`, checked on top of the
+      group's.
     - **Tasks** — `'roles' => ['editor']` in the task file. Without `roles`
       only admins can run the task. Both tasks of this site allow editors.
     - **Redirects plugin** — editors manage exact rules; anything that
@@ -70,8 +74,9 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
 
     It's fair to say what Station0 doesn't do:
 
-    - **No per-page or per-section permissions.** Any editor can edit, move
-      or delete any page. You can't give someone "only the blog".
+    - **No per-person permissions.** Roles can lock a section *up* the
+      ladder (chief editors only), but you can't give one editor "only the
+      blog": every editor can edit, move or delete any page open to editors.
     - **No approval workflow.** There is no "submit for review": an editor
       can publish. `Status: draft` is a visibility setting, not a lock.
     - **No custom roles**, and an account has exactly one role.
