@@ -513,6 +513,14 @@ print their tags there (empty without them). Plugins may add their own field
 sections to the page form, stored in front matter under their prefix
 (`Seo_description`); don't name template page fields with a plugin prefix.
 
+Admin CSP *(≥ 0.27)*: the admin runs inline scripts only with the request's
+nonce (`script-src 'self' 'nonce-…'`). A third-party plugin's admin
+template needs `<script nonce="{{ csp_nonce() }}">` and listeners instead of
+`onclick=` / `onsubmit=` (or `data-confirm` on a form); without them its
+panel or settings form silently stops working (CSP error in the browser
+console). Site templates and public pages are not affected. See
+`vendor/lexislav/station0/docs/plugins.md` → "Scripts in admin templates".
+
 Plugin settings *(≥ 0.15.9)*: a plugin may let admins change some of its
 options at `/admin/<plugin>/settings` (listed under **Settings → Plugins**).
 The values are stored in `site/content/_plugins/<plugin>.yaml` (only those
