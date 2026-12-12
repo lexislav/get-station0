@@ -1083,7 +1083,7 @@ location ~ \.php$ {
 
 **Content index** *(station0 ≥ 0.16)*: menus, `child_pages()`, `collection()` and the admin lists read a compiled index (`writable/cache/content-index.php`) instead of parsing every content file per request. By default (`"index" => ["check" => "mtime"]`) files changed by hand, by `git pull` or rsync are noticed on the next request. Large sites can set `"check" => "version"` (no per-request file checks); then add `php vendor/bin/console cache:clear` to the deploy script, or listings keep showing the old content. Details: [docs/content-index.md](https://github.com/lexislav/station0/blob/main/docs/content-index.md).
 
-**Security headers:** the admin (`/admin/…`) already sends headers that stop other sites from framing it (`X-Frame-Options`, `Content-Security-Policy: frame-ancestors`, plus `Referrer-Policy` and `X-Content-Type-Options`). Public pages get none from Station0. Add the ones you want in the web server, for example on Apache with `mod_headers`:
+**Security headers:** the admin (`/admin/…`) already sends headers that stop other sites from framing it (`X-Frame-Options`, `Content-Security-Policy: frame-ancestors`, plus `Referrer-Policy` and `X-Content-Type-Options`), and its `Content-Security-Policy` lets admin pages run only scripts from the site itself and inline scripts carrying the request's nonce *(station0 ≥ 0.27)*, so a script injected into content does not run in the admin. Public pages get none from Station0. Add the ones you want in the web server, for example on Apache with `mod_headers`:
 
 ```apache
 Header always set X-Content-Type-Options "nosniff"
