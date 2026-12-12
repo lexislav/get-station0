@@ -607,7 +607,7 @@ marketing:            # group id = slug of the group name
   roles: [admin]      # admins always have access
 ```
 
-For collections, `roles` is enforced (other users get a 403). For pages it only hides the tab; the pages can still be edited from the page tree.
+`roles` is enforced for everything in the group *(station0 ≥ 0.26)*: other users get a 403 on its collections and pages (edit, save, move, delete, upload, preview), and those pages drop out of their page tree, search and lists. A page can narrow it further with `Roles: chief-editor` in its front matter (inherited by its sub-pages), a collection with `roles: [chief-editor]` in `_collection.yaml`; both the group's and the own roles must pass. Reference: `vendor/lexislav/station0/docs/admin-access.md`.
 
 ---
 
@@ -665,7 +665,7 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 | Type | Editor | Value in Twig |
 |---|---|---|
 | `text` | one-line input | string |
-| `textarea` | multi-line input | string (use `|nl2br` to keep line breaks) |
+| `textarea` | multi-line input; grows with its text, `rows: N` keeps it N lines high *(station0 ≥ 0.26.1)* | string (use `|nl2br` to keep line breaks) |
 | `number` | number input (`min`, `max` optional) | number |
 | `boolean` | checkbox | `true` / `false` |
 | `select` | dropdown | the selected value |
@@ -791,10 +791,10 @@ Four fixed roles; an account has exactly one:
 |---|---|
 | `admin` | everything, including **Users** and **Settings** |
 | `chief-editor` | what an editor can, plus **Users** (editors, chief editors and members — never admins), every redirect rule and clearing the search log *(station0 ≥ 0.25)* |
-| `editor` | all pages, streams, collections and uploads (except collections in groups restricted by `roles`), tasks that list `editor`, exact redirect rules |
+| `editor` | all pages, streams, collections and uploads (except those in groups or sections restricted by `roles`), tasks that list `editor`, exact redirect rules |
 | `member` | no admin access — signs in on the public site to see [members-only pages](#members-only-access) |
 
-The only finer controls are `roles` on [admin menu groups](#admin-menu-groups) and on [tasks](#site-tasks--hooks), and `admin.roles` in `site/config.php` (who may enter the admin, default `admin` + `chief-editor` + `editor`). The admin roles are a ladder — admin ⊃ chief editor ⊃ editor: anything open to `editor` (task / group `roles`, `admin.roles`) is open to the roles above it. There are **no per-page permissions** and no approval workflow: any editor can publish, move or delete any page.
+The only finer controls are `roles` on [admin menu groups](#admin-menu-groups) (and `Roles:` on a page subtree or collection, *station0 ≥ 0.26*) and on [tasks](#site-tasks--hooks), and `admin.roles` in `site/config.php` (who may enter the admin, default `admin` + `chief-editor` + `editor`). The admin roles are a ladder — admin ⊃ chief editor ⊃ editor: anything open to `editor` (task / group `roles`, `admin.roles`) is open to the roles above it. Roles can lock a section *up* the ladder (e.g. chief editors only), but there are no per-person permissions and no approval workflow: an editor can publish, move or delete any page they may open.
 
 Create users in the admin (*Users*, admins and chief editors) or with `php vendor/bin/console user:create <username> <email> [admin|chief-editor|editor|member]`. Accounts can be created and deleted, not edited. You can't delete your own account or the last admin. Password reset by e-mail needs working SMTP settings. The demo's `/guide/users-and-roles` page has the full permission table.
 

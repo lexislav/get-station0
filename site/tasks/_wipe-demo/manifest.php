@@ -96,7 +96,7 @@ return [
     'site/content/pages/guide/tasks/tasks-run.webp' => '33ae72d2325eea9b628402b10f75ad5d64c17129',
     'site/content/pages/guide/tasks/topic.txt' => 'cec60b278344bc466f26498da0a52d86cd3b0c76',
     'site/content/pages/guide/templates/topic.txt' => 'b8853571afe0f897ed3aa717820c877b81af84d0',
-    'site/content/pages/guide/users-and-roles/topic.txt' => '0a1487a7703f98e10b565bf917e71f9da76a15b3',
+    'site/content/pages/guide/users-and-roles/topic.txt' => 'a4ba7ef4ca3a9018ae981c9fda15ca76e86256d4',
     'site/content/pages/guide/visibility/archived/page.txt' => 'f8e3006f6a4531a98a211fd4b06a554b4f806fbc',
     'site/content/pages/guide/visibility/draft/page.txt' => '35553d9240942cfe6acb4b672fa134c6ff75c629',
     'site/content/pages/guide/visibility/expired/page.txt' => '736a991837d217b0169c14d19f11a59b7aa2df43',
