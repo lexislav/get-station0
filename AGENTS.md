@@ -35,7 +35,7 @@ plugin keeps its statistics in `writable/analytics.sqlite`.
 | Path | What |
 |---|---|
 | `site/config.php` | Config factory `fn($station0Root, $siteRoot, $projectRoot): array` — name, timezone, paths, `access`, `thumbs`, `tasks`, `plugins`, mail |
-| `.env` | `BASE_URL`, `DEBUG`, `ADMIN_PATH`, `HTTPS`, `ADMIN_LOCALE` (`en`/`cs`), `TIMEZONE`, `MAIL_*`, `TASKS_*` |
+| `.env` | `BASE_URL`, `DEBUG`, `ADMIN_PATH`, `HTTPS`, `ADMIN_LOCALE` (`en`/`cs`), `TIMEZONE`, `MAIL_*` (`MAIL_TRANSPORT=log` = to `writable/logs/mail.log`, *≥ 0.28*), `TASKS_*` |
 | `site/content/pages/` | Page tree — one directory per page |
 | `site/content/collections/` | Headless content (no URL) |
 | `site/content/_groups.yaml` | Admin menu tabs: label, icon, roles, order |
@@ -553,7 +553,9 @@ daily trend chart, referrers (links from your own site point to the page to
 fix), folder clusters, bulk "Redirect selected" and CSV export *(≥ 0.17.2)*,
 history kept `logDays` (90). Rule list *(≥ 0.24)*: search, kind filter,
 50 per page, hits + last hit of every rule (`countAll`, default true; *≥ 0.25.2*
-per rule: *Count hits* in the form, `count: false`).
+per rule: *Count hits* in the form, `count: false`). A drag & drop move to
+another parent asks the editor whether to add the redirect *(≥ 0.28.1,
+`askOnMove`, default true)*; slug changes add it without asking.
 Redirect old URLs with a rule there rather
 than with a page or a site action. See
 `vendor/lexislav/station0/docs/redirects.md`.
