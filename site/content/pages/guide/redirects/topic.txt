@@ -20,8 +20,10 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
 
     ## Automatic
 
-    Rename a page's slug or drag it elsewhere in the admin's *Structure*
-    tree, and the plugin adds a 301 rule for the page and its subtree. Its
+    Rename a page's slug, and the plugin adds a 301 rule for the page and
+    its subtree. Drag a page under another parent in the admin's
+    *Structure* tree, and it first asks: *Move and redirect*, *Move without
+    redirect* (a page that was never public) or *Cancel the move*. Its
     files follow too. The page's edit form gets a *Redirects* panel listing
     the old URLs that lead to it.
 

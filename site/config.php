@@ -176,6 +176,8 @@ return function (
             "from" => $_ENV["MAIL_FROM"] ?? "noreply@localhost",
             "fromName" => $_ENV["MAIL_FROM_NAME"] ?? "Station0",
             "encryption" => $_ENV["MAIL_ENCRYPTION"] ?? "tls",
+            // "log" (development): mail goes to writable/logs/mail.log instead of SMTP.
+            "transport" => $_ENV["MAIL_TRANSPORT"] ?? "smtp",
         ],
         "session" => [
             "name" => "station0",

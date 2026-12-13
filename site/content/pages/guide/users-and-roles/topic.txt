@@ -108,7 +108,11 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
     - **Passwords:** *Forgot password* on the admin login page sends a reset
       link (needs `MAIL_*` in `.env`), or
       `php vendor/bin/console user:reset-password ada@example.com`. Members
-      change theirs at `/login`.
+      change theirs at `/login`. In *Users*, *send link* mails an account a
+      one-time link (reset for admin accounts, sign-in for members), and a
+      new account can get an invitation instead of a password.
+      `MAIL_TRANSPORT=log` in `.env` writes such mail to
+      `writable/logs/mail.log` while you try it.
     - **Safety nets:** you can't delete your own account, nor the last
       admin. Deleting a member ends their sign-ins on the next request.
 
