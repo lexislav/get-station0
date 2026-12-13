@@ -83,6 +83,12 @@ return function (
             "rememberDays" => 365,
         ],
 
+        // Upload limits (station0 >= 0.29): site-wide defaults; an image / file
+        // field may set its own `max_size` / `accept`. Large files go up in
+        // chunks of chunkSize (never above PHP's per-request limit) — the web
+        // server must accept one (nginx client_max_body_size). See station0 docs/media.md.
+        // "media" => ["maxImageSize" => "8MB", "maxSize" => "32MB", "chunkSize" => "8MB"],
+
         // Plugins (station0 >= 0.10, experimental) — optional features; a plugin
         // that is not listed is never loaded. Short name = bundled with station0,
         // otherwise the class of a Composer package. Some options can also be
