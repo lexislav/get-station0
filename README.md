@@ -616,7 +616,9 @@ marketing:            # group id = slug of the group name
 Uploaded files are stored **next to the page** they belong to, in the page's directory, and content refers to them by bare file name (`team.jpg`). Moving or renaming a page takes its files along, and the references keep working.
 
 - Public URL: `/media/<page-path>/<file>` (the homepage uses `/media/~/<file>`). Station0 builds these URLs for you in blocks, page fields and Markdown images.
-- Images: jpg, png, gif, webp, svg (max 8 MB). Documents (`file` fields): pdf, office formats, archives, audio/video…
+- Images: jpg, png, gif, webp, svg (default max 8 MB). Documents (`file` fields): pdf, office formats, archives, audio/video… (default max 32 MB).
+- **Limits per field** *(station0 ≥ 0.29)*: an `image` / `file` field may set `max_size: 45MB` and `accept: [mp4, webm]` (also on list `item:` sub-fields and in `_collection.yaml`); the admin shows the limit under the field and refuses a larger or wrong file before uploading. Site-wide defaults: `"media" => ["maxImageSize" => "8MB", "maxSize" => "32MB"]` in `site/config.php`.
+- **Large files** *(≥ 0.29)*: the admin uploads videos and archives of hundreds of MB in chunks (progress, Cancel), so PHP's `upload_max_filesize` / `post_max_size` don't limit them. The web server must accept one chunk (8 MB, or less when PHP's limit is lower): on nginx set `client_max_body_size 16m;`, or lower `"media" => ["chunkSize" => "900KB"]`. `/media` answers Range requests, so `<video src="{{ fields.video }}">` seeks.
 - Collection items store their files in their own directories: `/media/_collections/<collection>/<item>/<file>`.
 - A new page must be **saved once** before files can be uploaded to it.
 - Absolute URLs (`https://…`, `/…`) are left untouched, so external images work too.
@@ -670,8 +672,8 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 | `boolean` | checkbox | `true` / `false` |
 | `select` | dropdown | the selected value |
 | `color` | color picker + hex input | `#rrggbb` |
-| `image` | upload button | `/media/…` URL |
-| `file` | upload button (documents) | `/media/…` URL |
+| `image` | upload button; `max_size`, `accept` *(≥ 0.29)* | `/media/…` URL |
+| `file` | upload button (documents, video, archives); `max_size`, `accept` *(≥ 0.29)* | `/media/…` URL |
 | `list` | repeatable rows of `item:` sub-fields | array of rows |
 | `info` | Markdown instructions (`text`), no input *(≥ 0.16)* | — (never stored) |
 

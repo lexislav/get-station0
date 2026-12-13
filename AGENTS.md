@@ -276,8 +276,8 @@ and task `params`:
 | `boolean` | `true` / `false` | |
 | `select` | stored value | `options` or `options_from` (below), `placeholder`; `multiple: true` *(≥ 0.23)* = pick several (chips), value = list of values, `required` / `min: N` count them |
 | `color` | `#rrggbb` | |
-| `image` | `/media/…` URL (stored: bare filename) | |
-| `file` | `/media/…` URL | |
+| `image` | `/media/…` URL (stored: bare filename) | `max_size: 20MB`, `accept: [jpg, png]` *(≥ 0.29)* |
+| `file` | `/media/…` URL | `max_size: 45MB`, `accept: [mp4, webm]` *(≥ 0.29)*; collections take `file` too |
 | `list` | array of rows | `item:` = sub-fields (an `image` sub-field enables multi-upload); `min: N` rows to publish *(≥ 0.19)* |
 | `info` | — (never stored) | `label`, `text` (Markdown hint for editors) *(≥ 0.16)* |
 
@@ -354,7 +354,13 @@ fields:
   `/media/…` URL, so pages can move. Station0 resolves it to
   `/media/<page-path>/<file>` (homepage: `/media/~/<file>`; collections:
   `/media/_collections/<name>/<slug>/<file>`).
-- Uploads: jpg, png, gif, webp, svg (8 MB); documents via `file` fields.
+- Uploads: jpg, png, gif, webp, svg (8 MB); documents via `file` fields
+  (32 MB) — defaults from `"media" => ["maxImageSize", "maxSize"]`. A field's
+  own `max_size` / `accept` *(≥ 0.29)* applies to uploads into that field
+  (checked on the server from the schema). Large files go up in chunks, so
+  PHP's limits don't cap them; the web server must accept one chunk
+  (`media.chunkSize`, nginx `client_max_body_size`). `/media` serves Range
+  requests (video seeking). See `vendor/lexislav/station0/docs/media.md`.
   `.txt` files can't be uploaded to pages (the `.txt` is the content file).
 - SVG uploads are sanitized *(≥ 0.11)*: scripts, `on*` handlers, embeds,
   external links and external CSS are stripped; a file that isn't valid SVG
