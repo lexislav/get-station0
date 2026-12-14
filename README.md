@@ -503,6 +503,8 @@ Page {{ posts.page }} of {{ posts.pageCount }} · {{ posts.total }} posts
 
 `where` takes a value (equal, letter case ignored), a list (any of) or operators — `{price: {'>=': 10, '<': 100}}`, `{subtitle: {exists: true}}` (`=` `!=` `<` `<=` `>` `>=` `in` `not in` `contains` `exists`); numbers compare as numbers, list fields match any value. `sort` takes a field, `-field`, a list of them or a child order mode (`date-desc`, `title-asc`, `custom`…).
 
+**Filter counts** *(station0 ≥ 0.30)*. `facets: ['category']` in the same `pages({...})` counts the values of a field over the matches — `articles.facet('category', 'news')` for "News (12)" — each facet under every other filter but its own, so one query feeds the whole filter menu; `count: true` returns `.total` only. See "Filter with counts" in [docs/content-query.md](https://github.com/lexislav/station0/blob/main/docs/content-query.md).
+
 **Relations.** A `select` with `options_from` points at an item or a page; Station0 also keeps the other direction (`writable/cache/relations.sqlite`, from page fields, collection fields and block fields, also inside lists). `referrers(item)` lists the live pages and items that point at it — "articles in this category", "what links here"; `pages({references: item, via: 'categories'})` uses it as a filter. The admin shows a **Used by** card on every edit form. The demo: `/blog` (paging, `?category=how-to`), `/blog/categories`, "Linked from" under each article, and `/guide/queries`. Reference: [docs/content-query.md](https://github.com/lexislav/station0/blob/main/docs/content-query.md).
 
 ---
@@ -759,7 +761,7 @@ iterate values instead of rows.
 | `page('/path')` | A live page by path, or `null` |
 | `page_fields(page)` | Typed, resolved page fields of any page |
 | `collection('name')` | Live items of a collection (published, not scheduled / expired) |
-| `pages({parent, template, where, sort, limit, page})` | A content query over pages: an iterable result with `total`, `page`, `pageCount`, `hasNext`, `hasPrevious`; also `deep`, `offset`, `includeUnlisted`, `includeGated`, `references`, `via` *(station0 ≥ 0.18, see [Queries](#queries-paging-and-relations-station0--018))* |
+| `pages({parent, template, where, sort, limit, page})` | A content query over pages: an iterable result with `total`, `page`, `pageCount`, `hasNext`, `hasPrevious`; also `deep`, `offset`, `includeUnlisted`, `includeGated`, `references`, `via`; `count: true` and `facets: [fields]` for filter counts (`.facet(field, value)`, station0 ≥ 0.30) *(station0 ≥ 0.18, see [Queries](#queries-paging-and-relations-station0--018))* |
 | `collection('name', {where, sort, limit, page})` | The same query over a collection's live items (without options: the plain list as before) *(≥ 0.18)* |
 | `referrers(target, {kind, template, collection, via, sort, limit})` | Live pages and items whose `select` fields point at `target` (a page, an item, `/path` or `collection/slug`) — "what links here" *(≥ 0.18)* |
 | `collection_item('name', 'slug')` | One live item, or `null` |
