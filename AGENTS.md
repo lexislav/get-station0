@@ -167,7 +167,7 @@ A new `site/templates/<name>.twig` appears in the admin's Template dropdown.
 | `t('key', {name: …}, 'fallback')` | Site string from `site/lang/<lang>.yaml`; falls back to the default language, the third argument, the key *(≥ 0.11)* |
 | `url(page)` / `url('/path')` | Public URL in the current language *(≥ 0.11)* — use for **every** internal link, never `page.urlPath` |
 | `translations(page)` | Languages the page is live in (`code`, `label`, `url`, `current`) — switcher, `hreflang` *(≥ 0.11)* |
-| `pages({parent, template, where, sort, limit, page})` | Content query → iterable result (`total`, `page`, `pageCount`, `hasNext`, `hasPrevious`); also `deep`, `offset`, `includeUnlisted`, `includeGated`, `references`, `via`. Live, current language, access-aware, reads no content file *(≥ 0.18)* |
+| `pages({parent, template, where, sort, limit, page})` | Content query → iterable result (`total`, `page`, `pageCount`, `hasNext`, `hasPrevious`); also `deep`, `offset`, `includeUnlisted`, `includeGated`, `references`, `via`; `count: true`, `facets: [fields]` → `.facets` / `.facet(field, value)` *(≥ 0.30)*. Live, current language, access-aware, reads no content file *(≥ 0.18)* |
 | `collection('name', {where, sort, limit, page, references})` | The same over a collection's live items; without options the plain list *(≥ 0.18)* |
 | `referrers(target, {kind, template, collection, via, sort, limit})` | Live pages / items whose `options_from` selects point at `target` (page, item, `/path`, `coll/slug`) *(≥ 0.18)* |
 | `search(query.q, {limit, offset, kinds, collections})` | Full-text search → `{total, results}` (`title`, `titleHtml`, `url`, `snippet`, `page` / `item`); live, current language, access-aware; items only from collections with `search: true` *(≥ 0.17)* |
@@ -601,6 +601,12 @@ you turn it on, add the privacy-policy text (CZ / EN) from
   'article', sort: '-publishedat', limit: 10, page: query.page ?? 1})`, pager
   from `.page` / `.pageCount` / `.hasNext`; filters with `where`. Don't load
   `child_pages()` and filter in Twig for large sections.
+- **Filter with counts** *(≥ 0.30)*: add `facets: ['category', 'tags']` to
+  the listing's `pages({...})` and print `articles.facet('category', value)`
+  ("Reviews (382)") — one query, each facet counted under the other
+  filters only. `count: true` = `.total` without items. Never run one
+  `pages()` per filter value. Recipe: `docs/content-query.md` → "Filter
+  with counts".
 - **"Articles in this category" / "what links here"** *(≥ 0.18)*:
   `referrers(item, {kind: 'page', template: 'article'})` or
   `pages({references: item, via: 'categories'})` — no hand-kept lists.
