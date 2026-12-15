@@ -175,6 +175,7 @@ A new `site/templates/<name>.twig` appears in the admin's Template dropdown.
 | `collection('name', {where, sort, limit, page, references})` | The same over a collection's live items; without options the plain list *(≥ 0.18)* |
 | `referrers(target, {kind, template, collection, via, sort, limit})` | Live pages / items whose `options_from` selects point at `target` (page, item, `/path`, `coll/slug`) *(≥ 0.18)* |
 | `search(query.q, {limit, offset, kinds, collections})` | Full-text search → `{total, results}` (`title`, `titleHtml`, `url`, `snippet`, `page` / `item`); live, current language, access-aware; items only from collections with `search: true` *(≥ 0.17)* |
+| `text\|typo` | Plain string with the site's typography (quotes, non-breaking spaces, dashes) — titles and fields; unchanged unless `"typography"` is configured *(≥ 0.32)* |
 
 Page helpers take an optional argument `includeGated = true` to keep
 members-only pages for anonymous visitors (teaser lists).
@@ -626,6 +627,11 @@ you turn it on, add the privacy-policy text (CZ / EN) from
   `php vendor/bin/console search:rebuild` in deploy scripts of large sites.
   `"search" => ["log" => true]` *(≥ 0.17.1)* counts visitors' queries (words
   only) for the admin's **Tools → Search log**; `{log: false}` skips a call.
+- **Typography** *(≥ 0.32)*: `"typography" => true` (or `"cs"`, or per
+  language `["cs" => ["numbers" => true], "en" => false]`) gives rendered
+  Markdown the language's quotes, non-breaking spaces and dashes; print
+  titles and plain fields with `|typo`. Output only — never "fix" stored
+  content by hand or in a task. `vendor/lexislav/station0/docs/typography.md`.
 - **Links:** build them with `url(page)` — every page has one canonical URL
   (lower-case, no trailing slash) and other spellings cost a 301 *(≥ 0.15.4)*.
 - **Forms and caching:** printing `csrf.name` / `csrf.value` starts a session

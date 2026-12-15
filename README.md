@@ -777,10 +777,15 @@ iterate values instead of rows.
 |---|---|
 | `src\|thumb(w, h = 0, fit = 'contain')`, `src\|thumb_srcset([400, 800])` | Resized image URL / `srcset` (see [Thumbnails](#thumbnails)) |
 | `text\|markdown` | Markdown → HTML, like a text block: page-local images resolved, thumbnails *(station0 ≥ 0.10.3)*. Pass a page or collection item to resolve images against it: `item.extra.intro\|markdown(item)`. Alias `markdown_to_html`. |
+| `text\|typo` | The site's typography for a plain string — quotes, non-breaking spaces, dashes: `{{ page.title\|typo }}`. Unchanged unless `"typography"` is set in `site/config.php` *(station0 ≥ 0.32, see [Typography](#typography))* |
 
 Pasting from Word, Google Docs or a web page into a `text` block or a collection item body stores clean Markdown — headings, emphasis, lists, links, tables and quotes stay, styles and Office / Docs markup go, pasted embedded images are uploaded next to the page (station0 ≥ 0.22, see `vendor/lexislav/station0/docs/editor-paste.md`).
 
 For rich text in your own block types use a `markdown` field (station0 ≥ 0.33): editors get the text-block editor and `{{ block.body }}` prints HTML (see `blocks/callout/`). Older sites: a `textarea` printed with `{{ block.body|markdown }}` — still works. A block template that throws renders as `<!-- block:<type> render error -->` and the error is logged to `writable/logs/app.log`.
+
+### Typography
+
+`"typography" => true` in `site/config.php` *(station0 ≥ 0.32)* fixes the typography of rendered text in each site language: typographic quotes (`„…“` in Czech, `« … »` in French, `“…”` in English), non-breaking spaces after one-letter words (`v Praze`), between a number and its unit (`5 kg`, `100 Kč`) and in dates (`1. 1. 2026`), a spaced dash that never starts a line, and `…`. It applies to text blocks, Markdown bodies, collection items and `|markdown`; for titles and plain fields use `{{ page.title|typo }}`. Stored content keeps what the editor typed, code and URLs are never touched, and rendered pages stay cached. A one-language site names its language: `"typography" => "cs"`. Rules can be switched per language (`["cs" => ["numbers" => true], "en" => false]`); 16 languages are built in — see `vendor/lexislav/station0/docs/typography.md`. Run `php vendor/bin/console cache:clear` after turning it on.
 
 Page templates get `page`, `content` (print with `|raw`), `fields` (typed page fields), `query` (the request's GET parameters, *station0 ≥ 0.17*) and `preview` (an editor viewing a page that isn't live). Globals: `app` (`name`, `baseUrl`, `adminPath`), `csrf` (for POST forms), `visitor` and `access` (see [Members-only access](#members-only-access)), and `lang` / `languages` (see [Languages](#languages)).
 
