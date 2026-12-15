@@ -53,6 +53,14 @@ return function (
         // without results in the admin (Tools → Search log). Off by default.
         // "search" => ["log" => true, "logDays" => 365],
 
+        // Typography per language (station0 >= 0.32): typographic quotes,
+        // non-breaking spaces (one-letter words, 5 kg, 1. 1. 2026), dashes and
+        // … in rendered text; |typo does the same in templates. Only the output
+        // changes. true = every site language (one-language site: "locale");
+        // or "cs", or ["cs" => ["numbers" => true], "en" => false].
+        // See vendor/lexislav/station0/docs/typography.md.
+        // "typography" => true,
+
         // Admin editor preferences (station0 >= 0.7).
         // blockCollapse: 'remember' (default) | 'expanded' | 'collapsed' —
         // initial collapse state of block editors on the page edit screen.
