@@ -670,6 +670,7 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 |---|---|---|
 | `text` | one-line input | string |
 | `textarea` | multi-line input; grows with its text, `rows: N` keeps it N lines high *(station0 ≥ 0.26.1)* | string (use `|nl2br` to keep line breaks) |
+| `markdown` | rich-text editor, the same as a text block — bold, lists, links, images into the text *(station0 ≥ 0.33)* | HTML (`{{ fields.story }}`); the Markdown in `.markdown`; collections: `item.extra.story\|markdown(item)` |
 | `number` | number input (`min`, `max` optional) | number |
 | `boolean` | checkbox | `true` / `false` |
 | `select` | dropdown | the selected value |
@@ -779,7 +780,7 @@ iterate values instead of rows.
 
 Pasting from Word, Google Docs or a web page into a `text` block or a collection item body stores clean Markdown — headings, emphasis, lists, links, tables and quotes stay, styles and Office / Docs markup go, pasted embedded images are uploaded next to the page (station0 ≥ 0.22, see `vendor/lexislav/station0/docs/editor-paste.md`).
 
-Use `|markdown` for rich text in your own block types: a `textarea` field printed with `{{ block.body|markdown }}`. A block template that throws renders as `<!-- block:<type> render error -->` and the error is logged to `writable/logs/app.log`.
+For rich text in your own block types use a `markdown` field (station0 ≥ 0.33): editors get the text-block editor and `{{ block.body }}` prints HTML (see `blocks/callout/`). Older sites: a `textarea` printed with `{{ block.body|markdown }}` — still works. A block template that throws renders as `<!-- block:<type> render error -->` and the error is logged to `writable/logs/app.log`.
 
 Page templates get `page`, `content` (print with `|raw`), `fields` (typed page fields), `query` (the request's GET parameters, *station0 ≥ 0.17*) and `preview` (an editor viewing a page that isn't live). Globals: `app` (`name`, `baseUrl`, `adminPath`), `csrf` (for POST forms), `visitor` and `access` (see [Members-only access](#members-only-access)), and `lang` / `languages` (see [Languages](#languages)).
 

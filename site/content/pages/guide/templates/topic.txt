@@ -48,11 +48,14 @@ Summary: Twig templates in site/templates/, the variables every page gets, and t
     | `action_state('name')` | what a [site action](/guide/forms) flashed |
     | `text\|markdown` | Markdown → HTML, like a text block: page-local images and thumbnails *(≥ 0.10.3)* |
 
-    The `markdown` filter is how a block gets a rich-text field — the
-    `callout` block prints its text with `{{ block.body|markdown }}`. Images
-    resolve against the page being rendered; pass another page or a
-    collection item to resolve against that one:
-    `{{ item.extra.intro|markdown(item) }}`. Raw HTML in the text is escaped.
+    A block or page gets rich text from a `markdown` field (station0 ≥ 0.33):
+    editors get the text-block editor and the template prints HTML — the
+    `callout` block uses `{{ block.body }}`. The `markdown` filter does the
+    same for any string, e.g. a collection item's field:
+    `{{ item.extra.intro|markdown(item) }}` (images resolve against that
+    item; without an argument against the page being rendered). A rendered
+    `markdown` field passes through the filter unchanged. Raw HTML in the
+    text is escaped.
 
     If a block template throws, the block renders as
     `<!-- block:<type> render error -->` and the error goes to
