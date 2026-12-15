@@ -9,7 +9,7 @@
 
 {% block body %}
 <article>
-    <h1>{{ page.title }}</h1>
+    <h1>{{ page.title|typo }}</h1>
     <div class="content">{{ content|raw }}</div>
 
     <h2>The team <small class="muted">— collection('people')</small></h2>
