@@ -30,7 +30,7 @@ Demo: /admin
     drawer behind a menu button on a phone. The interface speaks English or
     Czech: `ADMIN_LOCALE=en|cs` in `.env`.
 
-    ![The Pages screen: the page tree with status, template and last change columns; streams show a short preview and a Manage stream link](admin-page-tree.webp)
+    ![The Pages screen: the Compact / Detailed view switch in the toolbar, New page on the right; the page tree with status, template and last change columns; streams show a short preview and a Manage stream link](admin-page-tree.webp)
     *The page tree. Guide, Catalog and Blog are streams.*
 
     ## The page tree
