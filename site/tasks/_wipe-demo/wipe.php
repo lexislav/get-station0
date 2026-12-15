@@ -15,7 +15,7 @@
 
 if (!function_exists('station0_wipe_demo')) {
     /**
-     * @param array{projectRoot: string, siteRoot?: string, cacheDir?: string,
+     * @param array{projectRoot: string, siteRoot?: string, publicDir?: string, cacheDir?: string,
      *              dbFile?: string, analyticsDb?: string,
      *              dryRun?: bool, force?: bool, removeTool?: bool} $opt
      * @param callable(string $level, string $text): void $say  level: info|ok|warn
@@ -25,6 +25,20 @@ if (!function_exists('station0_wipe_demo')) {
     {
         $root   = rtrim($opt['projectRoot'], '/');
         $site   = rtrim($opt['siteRoot'] ?? $root . '/site', '/');
+        // Web root: public/ or another one (www/, station0 >= 0.31). Without
+        // the option: env PUBLIC_DIR, else the first of public/, www/ with
+        // an index.php — the rule of Station0\Bootstrap::publicDir().
+        $web    = (string) ($opt['publicDir'] ?? '');
+        if ($web === '') {
+            $env = trim((string) ($_ENV['PUBLIC_DIR'] ?? getenv('PUBLIC_DIR') ?: ''));
+            if ($env !== '') {
+                $web = str_starts_with($env, '/') ? $env : $root . '/' . $env;
+            } else {
+                $web = is_file($root . '/public/index.php') || !is_file($root . '/www/index.php')
+                    ? $root . '/public' : $root . '/www';
+            }
+        }
+        $web    = rtrim($web, '/');
         $cache  = rtrim($opt['cacheDir'] ?? $root . '/writable/cache', '/');
         $dry    = (bool) ($opt['dryRun'] ?? false);
         $force  = (bool) ($opt['force'] ?? false);
@@ -33,10 +47,13 @@ if (!function_exists('station0_wipe_demo')) {
         $would  = $dry ? 'would ' : '';
         $stats  = ['removed' => 0, 'reset' => 0, 'kept' => 0];
 
-        // Manifest paths are relative to the skeleton: site/… and public/….
-        $abs = static fn (string $rel): string => ($rel === 'site' || str_starts_with($rel, 'site/'))
-            ? $site . substr($rel, 4)
-            : $root . '/' . $rel;
+        // Manifest paths are relative to the skeleton: site/… and public/…
+        // (public/ = the web root, whatever its folder is called).
+        $abs = static fn (string $rel): string => match (true) {
+            $rel === 'site' || str_starts_with($rel, 'site/')     => $site . substr($rel, 4),
+            $rel === 'public' || str_starts_with($rel, 'public/') => $web . substr($rel, 6),
+            default                                               => $root . '/' . $rel,
+        };
         $hash = static fn (string $file): string
             => sha1(str_replace("\r\n", "\n", (string) file_get_contents($file)));
 

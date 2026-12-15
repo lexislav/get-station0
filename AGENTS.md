@@ -27,6 +27,10 @@ plugin keeps its statistics in `writable/analytics.sqlite`.
   is refused with *Overwrite* / *Reload* instead of overwriting it *(≥ 0.15.7)*.
 - Run the dev server and the console **from the project root**:
   `php -S localhost:8080 -t public public/index.php`.
+- The web root may be `www/` instead of `public/` *(≥ 0.31)*: a renamed
+  folder is found by its `index.php` (or `PUBLIC_DIR` in `.env`,
+  `paths.public` in `site/config.php`). Read `public/` below as that folder;
+  the server then runs with `-t www www/index.php`.
 - Field and front-matter keys are case-insensitive and lower-cased on read.
   Use `snake_case` names for your own fields.
 
