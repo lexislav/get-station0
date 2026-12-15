@@ -58,6 +58,20 @@ Summary: Typographic quotes, non-breaking spaces and dashes per language, on out
     With typography off, `|typo` returns the text unchanged, so templates
     can use it everywhere.
 
+    ## A lone word on the last line
+
+    Whether the last line of a paragraph ends up with a single word depends
+    on the width of the screen, which only the browser knows — so that rule
+    lives in the site's CSS, not in the typography settings. This site's
+    `public/assets/site.css` has it on `body`:
+
+    ```css
+    body { text-wrap-style: pretty; }
+    ```
+
+    Browsers without support simply wrap as before. Remove the line to turn
+    it off, or put it on a narrower selector (`article p`) to limit it.
+
     ## Only the output changes
 
     The stored content keeps exactly what the editor typed — no invisible
