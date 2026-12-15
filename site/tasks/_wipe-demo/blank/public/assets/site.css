@@ -12,6 +12,9 @@
 body {
     margin: 0; font-family: var(--sans); color: var(--fg); background: var(--bg);
     line-height: 1.6;
+    /* No lone word on the last line of a paragraph (the browser picks the breaks;
+       ignored where unsupported). The longhand keeps `white-space: nowrap` working. */
+    text-wrap-style: pretty;
 }
 .site-header {
     padding: 1.25rem 2rem; border-bottom: 1px solid var(--border);

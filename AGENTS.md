@@ -632,6 +632,9 @@ you turn it on, add the privacy-policy text (CZ / EN) from
   Markdown the language's quotes, non-breaking spaces and dashes; print
   titles and plain fields with `|typo`. Output only — never "fix" stored
   content by hand or in a task. `vendor/lexislav/station0/docs/typography.md`.
+  A lone word on a paragraph's last line depends on the screen width, so it
+  is CSS, not a typography option: `body { text-wrap-style: pretty; }` in
+  `site.css` (the longhand, so `white-space: nowrap` keeps working).
 - **Links:** build them with `url(page)` — every page has one canonical URL
   (lower-case, no trailing slash) and other spellings cost a 301 *(≥ 0.15.4)*.
 - **Forms and caching:** printing `csrf.name` / `csrf.value` starts a session

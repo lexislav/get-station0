@@ -4,7 +4,7 @@
 // Demo files of get-station0 => sha1 (CRLF read as LF).
 
 return [
-    'public/assets/site.css' => 'ff5f6a6634b623ed55c7eb9cc8a49d13ffbfdb3a',
+    'public/assets/site.css' => '1e724b3dcd252bd0826e28ec2b0f8630ce95f602',
     'site/actions/contact.php' => '5fdf902e41380f0c83facc7299dbff34b9dd9c25',
     'site/content/_groups.yaml' => '83020c2e1aba7683060bf0036c430471edb74cd9',
     'site/content/_redirects.yaml' => 'e4ea255f9f704ff154640d4ef8122535603db658',
@@ -96,7 +96,7 @@ return [
     'site/content/pages/guide/tasks/tasks-run.webp' => '7a312985412ac43ead91d2381cf7892611f6c17b',
     'site/content/pages/guide/tasks/topic.txt' => 'cec60b278344bc466f26498da0a52d86cd3b0c76',
     'site/content/pages/guide/templates/topic.txt' => '763dc45f009d3d4c4fecba42659ae055c0cc2219',
-    'site/content/pages/guide/typography/topic.txt' => 'ff6c8253cf152eabd87dbba2b4e758fd821aa59b',
+    'site/content/pages/guide/typography/topic.txt' => 'e2a2ced0fb1dbeff2a228e656c67853388dc9535',
     'site/content/pages/guide/users-and-roles/topic.txt' => '5a374c772282c2a5cba66887b9907f8189bf1540',
     'site/content/pages/guide/visibility/archived/page.txt' => 'f8e3006f6a4531a98a211fd4b06a554b4f806fbc',
     'site/content/pages/guide/visibility/draft/page.txt' => '35553d9240942cfe6acb4b672fa134c6ff75c629',
