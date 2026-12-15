@@ -54,6 +54,7 @@ return [
         $stats = station0_wipe_demo([
             'projectRoot' => $task->path('projectRoot'),
             'siteRoot'    => dirname($task->path('content')),
+            'publicDir'   => $task->path('public'),   // set by station0 >= 0.31
             'cacheDir'    => $task->path('cache'),
             'dbFile'      => $task->path('db'),
             'analyticsDb' => (string) ($task->config()['plugins']['analytics']['db'] ?? '')

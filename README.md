@@ -1048,6 +1048,7 @@ php vendor/bin/console seo:indexnow --all [--dry-run]   # submit every indexable
 
 1. Upload the project (or `git pull` it) and run `composer install --no-dev`.
 2. Point the web server's **document root at `public/`**. Nothing outside it should be publicly reachable.
+   A host with a fixed document root name (often `www/` on shared hosting) *(station0 ≥ 0.31)*: rename the folder — `mv public www` — and Station0 finds it by its `index.php` (or set `PUBLIC_DIR=www` in `.env`, or `paths.public` in `site/config.php`). Everything this guide says about `public/` then applies to `www/`; the dev server runs with `php -S localhost:8080 -t www www/index.php`, and `wipe-demo` resets `www/assets/` instead.
 3. Make `writable/` and `site/content/` writable by the web server (the admin writes content files and uploads).
 4. In `.env`: set `DEBUG=false`, the real `BASE_URL`, and `HTTPS=true` if applicable.
 5. Visit `/admin` to create the first admin, or use `user:create`.
