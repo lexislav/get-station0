@@ -24,6 +24,11 @@ fields:
   hero:
     type: image
     label: Hero image
+  story:
+    # Rich text (station0 >= 0.33): the text-block editor, one field. In the
+    # template `{{ fields.story }}` is already HTML.
+    type: markdown
+    label: Story
   price:
     type: number
     label: Price (€)

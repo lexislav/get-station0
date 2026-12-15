@@ -35,7 +35,7 @@ Sort: 20
 - type: callout
   tone: info
   title: Info
-  body: The default tone. The text is **Markdown**, rendered with the `markdown` filter.
+  body: The default tone. The text is a **rich-text field** (`type: markdown`), edited like a text block.
 - type: callout
   tone: warning
   title: Warning, compact

@@ -219,8 +219,9 @@ Optional `icon:` in `schema.yaml` *(≥ 0.16)*: inline `<svg>` with
 the "Add block" list and the block header — every demo block has one.
 
 `text` is built in (Markdown). For rich text in your own block, use a
-`textarea` and print it with `{{ block.body|markdown }}` *(≥ 0.10.3)* — see
-`blocks/callout/`. A block whose template throws renders as
+`markdown` field *(≥ 0.33)* — edited like a text block, `{{ block.body }}`
+is already HTML — see `blocks/callout/`. Before 0.33: a `textarea` printed
+with `{{ block.body|markdown }}` (still works). A block whose template throws renders as
 `<!-- block:<type> render error -->` and is logged to `writable/logs/app.log`.
 A new block directory shows up in the admin's "+ Add block" bar immediately.
 Editors may paste from Word / Google Docs / web pages into `text` blocks and
@@ -276,6 +277,7 @@ and task `params`:
 |---|---|---|
 | `text` | string | `default` |
 | `textarea` | string | `default`; grows with its text in the admin, `rows: N` = fixed height of N lines *(≥ 0.26.1)* |
+| `markdown` | HTML (rich text) | *(≥ 0.33)* edited like a `text` block (ToastUI, images into the text); stored as Markdown; `{{ fields.x }}` prints HTML, `fields.x.markdown` = source, empty = `''`; collections: `item.extra.x\|markdown(item)`; in list rows a plain textarea |
 | `number` | number | `min`, `max`, `step` (decimals allowed by default) |
 | `boolean` | `true` / `false` | |
 | `select` | stored value | `options` or `options_from` (below), `placeholder`; `multiple: true` *(≥ 0.23)* = pick several (chips), value = list of values, `required` / `min: N` count them |

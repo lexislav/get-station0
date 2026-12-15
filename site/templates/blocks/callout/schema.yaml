@@ -16,8 +16,8 @@ fields:
     label: Title
     width: 2/3
   body:
-    type: textarea
-    label: Text (Markdown)
+    type: markdown                 # rich text, edited like a text block (station0 >= 0.33)
+    label: Text
   accent:
     type: color
     label: Accent colour (overrides the tone)

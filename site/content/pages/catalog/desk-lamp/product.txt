@@ -6,6 +6,13 @@ Price: 89.9
 Available: true
 Accent: #d97706
 Hero: hero.jpg
+Story: |
+  Designed for **long evenings at the desk**: the arm reaches over a full
+  A3 sheet, the shade stays cool to the touch.
+
+  The *Story* field is a rich-text field (`type: markdown`): edited like a
+  text block (images can go into the text too), printed in the template
+  with `{{ fields.story }}`.
 Category: lighting
 Specs:
   - label: Height

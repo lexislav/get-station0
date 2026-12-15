@@ -79,7 +79,7 @@ Demo: /work
     |---|---|
     | `text` | `textarea` with Markdown — rendered by Station0 itself |
     | `gallery` | `number`, `list` with an `image` sub-field (multi-upload), a `required` sub-field (`alt`) |
-    | `callout` | `select` with fixed options, `color`, `boolean`; a `textarea` printed with `\|markdown` |
+    | `callout` | `select` with fixed options, `color`, `boolean`; rich text (`markdown`) |
     | `quote` | `image` — stored as a filename, rendered as a thumbnail |
     | `features` | `list` of rows with several sub-fields |
     | `person` | `select` filled from a collection (`options_from: collection:people`) |

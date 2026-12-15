@@ -17,6 +17,9 @@
              srcset="{{ fields.hero|thumb_srcset([600, 1200]) }}" sizes="(min-width: 760px) 720px, 100vw" alt="">
     {% endif %}
 
+    {# type: markdown — rendered HTML, print as is (station0 >= 0.33) #}
+    {% if fields.story %}<div class="product__story">{{ fields.story }}</div>{% endif %}
+
     <p class="price">{{ fields.price|number_format(2, '.', ' ') }} €
         <span class="badge">{{ fields.available ? 'Available' : 'Unavailable' }}</span>
         {% set cat = fields.category ? collection_item('categories', fields.category) : null %}
