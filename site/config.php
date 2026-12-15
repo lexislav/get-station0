@@ -58,8 +58,9 @@ return function (
         // … in rendered text; |typo does the same in templates. Only the output
         // changes. true = every site language (one-language site: "locale");
         // or "cs", or ["cs" => ["numbers" => true], "en" => false].
-        // See vendor/lexislav/station0/docs/typography.md.
-        // "typography" => true,
+        // The demo is in English. See /guide/typography and
+        // vendor/lexislav/station0/docs/typography.md.
+        "typography" => "en",
 
         // Admin editor preferences (station0 >= 0.7).
         // blockCollapse: 'remember' (default) | 'expanded' | 'collapsed' —

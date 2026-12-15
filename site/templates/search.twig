@@ -14,7 +14,7 @@
 
 {% block body %}
 <article class="search-page">
-    <h1>{{ page.title }}</h1>
+    <h1>{{ page.title|typo }}</h1>
     <form class="search-form" action="{{ url(page) }}" method="get" role="search">
         <input type="search" name="q" value="{{ q }}" placeholder="Search the site…" aria-label="Search" autofocus>
         <button type="submit">Search</button>

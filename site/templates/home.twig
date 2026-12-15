@@ -10,7 +10,7 @@
 <section class="hero">
     <div class="hero__text">
         {% if fields.eyebrow %}<p class="hero__eyebrow">{{ fields.eyebrow }}</p>{% endif %}
-        <h1 class="hero__claim">{{ fields.claim ?: page.title }}</h1>
+        <h1 class="hero__claim">{{ (fields.claim ?: page.title)|typo }}</h1>
         {% if fields.lead %}<p class="hero__lead">{{ fields.lead }}</p>{% endif %}
         <p class="hero__actions">
             <a class="button" href="{{ url('/guide') }}">Read the guide</a>

@@ -1,0 +1,67 @@
+Title: Typography
+Template: topic
+Status: published
+Sort: 185
+Summary: Typographic quotes, non-breaking spaces and dashes per language, on output only. station0 >= 0.32
+---
+
+- type: text
+  body: |
+    Editors type plain keyboard characters; Station0 can turn them into
+    proper typography when the page is rendered. This site has it on for
+    English, so the sentences below are typed with straight quotes, double
+    hyphens and three dots — and you read them with the real characters:
+
+    - "Quotes" and 'single quotes' become curly; it's an apostrophe.
+    - A spaced hyphen - like this - becomes a dash; `--` becomes –, `---` becomes —.
+    - Three dots... become an ellipsis.
+    - A number stays with its unit: 25 %, 5 kg, 100 €.
+
+    Code is never touched: `"quotes" -- and ...` stays as typed, and so do
+    link addresses and raw HTML.
+
+    ## Turning it on
+
+    In `site/config.php`:
+
+    ```php
+    "typography" => "en",                 // this demo: one language
+    "typography" => true,                 // every site language (multilingual)
+    "typography" => ["cs" => ["numbers" => true], "en" => false],
+    ```
+
+    Then run `php vendor/bin/console cache:clear` once. Rendered pages stay
+    cached, so the rules cost nothing on a cached page.
+
+    ## Per language
+
+    Each language gets its own rules — 16 are built in. Czech, for example,
+    uses „…“ quotes and binds one-letter words to the next word with a
+    non-breaking space (`v Praze`, `k moři`), so a line never ends with *v*.
+    French gets « … » and a narrow space before `; : ! ?`; Russian «…» and an
+    em dash. On a [multilingual site](/guide/multilingual) each page is set
+    in the rules of its language. Every rule can be switched off per
+    language — see `vendor/lexislav/station0/docs/typography.md`.
+
+    ## Titles and fields: `|typo`
+
+    Text blocks, Markdown bodies, collection items, rich-text fields and
+    `|markdown` get typography automatically. Plain strings that don't go
+    through Markdown need the filter — the demo templates print headings
+    with it:
+
+    ```twig
+    <h1>{{ page.title|typo }}</h1>
+    <p>{{ fields.subtitle|typo }}</p>
+    ```
+
+    With typography off, `|typo` returns the text unchanged, so templates
+    can use it everywhere.
+
+    ## Only the output changes
+
+    The stored content keeps exactly what the editor typed — no invisible
+    non-breaking spaces in the files, nothing to clean up when the rules
+    change. Search, diffs and translations see the plain text. Never fix
+    typography in content files by hand or in a task: switch the rule
+    instead.
