@@ -40,7 +40,9 @@ Demo: /admin
     *more* icon of a row holds its actions (add a subpage, delete). A
     [stream](/guide/streams) shows only a short preview of its records and
     a *Manage stream* link — the records panel pages, filters and, for a
-    stream with `ChildOrder: custom`, reorders them.
+    stream with `ChildOrder: custom`, reorders them. The *Compact* view
+    (switch above the tree, or key `V`) leaves the preview out: a stream is
+    one row, and its `stream · N` badge opens the records *(≥ 0.34)*.
 
     ![The page editor for the desk lamp: header with Preview, Cancel and Save, the title with its state pill, the Product, Details and SEO & sharing tabs, and the right column with Visibility and Address & template](admin-page-editor.webp)
     *The page editor: tabs in the main column, Visibility and Address & template on the right.*
@@ -49,7 +51,8 @@ Demo: /admin
 
     - The **header** keeps the breadcrumb, *Preview* (opens the public page,
       even a draft, for signed-in editors), *Cancel* and *Save* — ⌘S /
-      Ctrl+S saves too. It stays at the top while you scroll.
+      Ctrl+S saves too (also a collection item, *≥ 0.34*). It stays at the top
+      while you scroll.
     - Under the big **title** with its state pill come the tabs: *Content*
       (the template's *Page details* and the *Content blocks* of the
       [page builder](/guide/page-builder)) and *SEO &
