@@ -24,6 +24,17 @@ sessions write nothing. `scripts/session_stats.py`,
 `scripts/export_stats.py` and the hook are the same files as in station0 —
 change them in both.
 
+## PR screenshots (`pr-assets` branch)
+
+Screenshots for a pull request description go on the branch `pr-assets`
+(no history in common with `main`, so never in a tag or the package), in
+a folder `pr-<number>/`, linked as
+`https://raw.githubusercontent.com/lexislav/get-station0/pr-assets/pr-<number>/<file>`.
+Add a commit on top of the branch (a worktree on `pr-assets`, or
+`git read-tree --prefix` + `commit-tree` on its tip); never rewrite or
+delete it — merged PRs load their images from it. No other `pr-assets/*`
+branches (git can't have both).
+
 ## Guide screenshots
 
 The admin screenshots in `/guide` topics are made by
