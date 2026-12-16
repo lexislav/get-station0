@@ -61,6 +61,10 @@ Summary: The bundled analytics plugin counts visitors without cookies and withou
     read and pause, so their visits stay in. Nothing is deleted — the same
     line says how many views were left out and links to include them.
 
+    The script's address `/_s0/a` is public, so *(≥ 0.39)* one network may
+    send it at most 120 requests a minute and, with `beacon`, add 5 000
+    views a day; the rest is dropped quietly. Nobody browsing gets near it.
+
     **Behind a proxy** (common on shared hosting and behind Cloudflare) every
     visitor arrives from the proxy's address, and visitors with the same
     browser merge into one. Tools → Traffic notices it and shows the line
