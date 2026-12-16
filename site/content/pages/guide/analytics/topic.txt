@@ -54,7 +54,12 @@ Summary: The bundled analytics plugin counts visitors without cookies and withou
     **Bots posing as browsers** (a real browser's identification, no
     script) pass every check on the server. With `both`, the report counts
     only views the script confirmed and shows the rest as one line —
-    "probably bots", with their share and a link to include them.
+    "probably bots", with their share and a link to include them. In
+    `server` and `beacon` mode *(≥ 0.38)* the report leaves out visits that
+    walk the site at a machine's pace instead: 20 or more pages a few
+    seconds apart at an even rhythm, or 100 or more within seconds. People
+    read and pause, so their visits stay in. Nothing is deleted — the same
+    line says how many views were left out and links to include them.
 
     **Behind a proxy** (common on shared hosting and behind Cloudflare) every
     visitor arrives from the proxy's address, and visitors with the same
