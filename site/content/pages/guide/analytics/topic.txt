@@ -59,10 +59,11 @@ Summary: The bundled analytics plugin counts visitors without cookies and withou
 
     - **Tools → Traffic** — pick a period (today, 7 / 30 / 90 days, 12
       months or your own) and see it next to the previous one: visitors,
-      visits, page views, bounce rate, a chart, and tables of pages, entry
-      and exit pages, channels, sources, campaigns, devices, browsers,
-      systems and languages. Click any row to filter the whole report;
-      **Export CSV** downloads it.
+      visits, page views, bounce rate (its change in percentage points),
+      a chart — visitors and page views, views per visit or bounce rate —
+      and tables of pages, entry and exit pages, channels, sources,
+      campaigns, devices, browsers, systems and languages. Click any row
+      to filter the whole report; **Export CSV** downloads it.
     - The **dashboard** gets a *Traffic* widget: visitors today and this
       week, a sparkline and the top pages.
     - Every page's **edit form** gets a *Traffic (30 days)* panel with its
