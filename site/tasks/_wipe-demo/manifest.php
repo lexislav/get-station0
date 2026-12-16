@@ -58,7 +58,7 @@ return [
     'site/content/pages/guide/admin/topic.txt' => '7add2e129f328aa7c185a5c57d96339ca831c878',
     'site/content/pages/guide/analytics/analytics-traffic.webp' => '0c3f017f21064725cc826daf24799e493682606c',
     'site/content/pages/guide/analytics/analytics-widget.webp' => '90151d943e91807bba19485e2d1eabbd3d561b3b',
-    'site/content/pages/guide/analytics/topic.txt' => '15a1edb6503b5e78c799ed221b63481b6e47b84b',
+    'site/content/pages/guide/analytics/topic.txt' => '83fdc6894f3c23d14037376f92d018e249353ca2',
     'site/content/pages/guide/collections/collections-list.webp' => '0a8b77d8a0d1115f132c723e4a90ca3a32c89ffc',
     'site/content/pages/guide/collections/topic.txt' => '2d7ddff855fc536b9f654cec4f9dd40cfcfbc007',
     'site/content/pages/guide/console/topic.txt' => '83163cead2379bc781f7625825f3a96dfb580d7d',
