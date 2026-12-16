@@ -924,7 +924,7 @@ payload.
 | `TIMEZONE` | `Europe/Prague` | Site timezone for `PublishAt`, `ExpireAt` and other front-matter dates |
 | `ADMIN_BLOCK_COLLAPSE` | `remember` | Initial block state in the editor: `remember`, `expanded`, `collapsed` |
 | `SITE_PATH` | `./site` | Move `site/` elsewhere (absolute path) |
-| `MAIL_*` | | SMTP for password resets, member sign-in links, links sent from *Users* and your own actions' e-mail; `MAIL_TRANSPORT=log` writes mail to `writable/logs/mail.log` instead (development, *station0 ≥ 0.28*) |
+| `MAIL_*` | | SMTP for password resets, member sign-in links, links sent from *Users* and your own actions' e-mail; `MAIL_TRANSPORT=log` writes mail to `writable/logs/mail.log` instead (development, *station0 ≥ 0.28*). Without SMTP (`MAIL_HOST=localhost`, no `MAIL_USERNAME`) mail goes through PHP `mail()`; `MAIL_FROM` must be a real address. *Site Settings → E-mail* shows the way mail is sent and sends a test e-mail, also `console mail:test <email>` (*station0 ≥ 0.36*) |
 | `TASKS_RUNNER` | `auto` | How site tasks run in the background: `auto`, `spawn`, `fastcgi`, `inline` |
 | `TASKS_PHP` | | PHP CLI binary for `spawn` (detected when empty) |
 
@@ -1029,6 +1029,7 @@ Run from the project root:
 ```bash
 php vendor/bin/console user:create <username> <email> [admin|chief-editor|editor|member]   # role defaults to editor
 php vendor/bin/console user:reset-password <email>
+php vendor/bin/console mail:test <email>   # send a test e-mail with the MAIL_* settings (station0 >= 0.36)
 php vendor/bin/console cache:clear
 php vendor/bin/console index:rebuild             # re-read all content into the content index (station0 ≥ 0.16)
 php vendor/bin/console search:rebuild            # build the full-text search index in one go (station0 ≥ 0.17)
