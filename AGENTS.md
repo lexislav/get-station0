@@ -39,7 +39,7 @@ plugin keeps its statistics in `writable/analytics.sqlite`.
 | Path | What |
 |---|---|
 | `site/config.php` | Config factory `fn($station0Root, $siteRoot, $projectRoot): array` — name, timezone, paths, `access`, `thumbs`, `tasks`, `plugins`, mail |
-| `.env` | `BASE_URL`, `DEBUG`, `ADMIN_PATH`, `HTTPS`, `ADMIN_LOCALE` (`en`/`cs`), `TIMEZONE`, `MAIL_*` (`MAIL_TRANSPORT=log` = to `writable/logs/mail.log`, *≥ 0.28*), `TASKS_*` |
+| `.env` | `BASE_URL`, `DEBUG`, `ADMIN_PATH`, `HTTPS`, `ADMIN_LOCALE` (`en`/`cs`), `TIMEZONE`, `MAIL_*` (SMTP when `MAIL_HOST` ≠ localhost or `MAIL_USERNAME` set, else PHP `mail()`; `MAIL_TRANSPORT=log` = to `writable/logs/mail.log`, *≥ 0.28*; test: admin *Settings → E-mail* or `console mail:test <email>`, *≥ 0.36*), `TASKS_*` |
 | `site/content/pages/` | Page tree — one directory per page |
 | `site/content/collections/` | Headless content (no URL) |
 | `site/content/_groups.yaml` | Admin menu tabs: label, icon, roles, order |

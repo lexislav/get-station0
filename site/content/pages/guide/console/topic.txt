@@ -25,6 +25,7 @@ Summary: Everything you can do from the terminal — run it from the project roo
     | `assets:relink [--dry-run]` | Turns old absolute `/media/…` links into bare file names |
     | `assets:sanitize-svg [--dry-run]` | Cleans SVG files stored by hand |
     | `collections:retitle <name> [--dry-run]` | Rebuilds computed collection titles |
+    | `mail:test <email>` | Sends a test e-mail with the `MAIL_*` settings and prints the outcome *(≥ 0.36)* |
     | `task:list`, `task:run <name> --param=value` | Site [tasks](/guide/tasks) |
     | `plugins:list` | Enabled plugins, their commands and migrations |
     | `redirects:list`, `redirects:test <url>`, `redirects:404` | The [redirects](/guide/redirects) plugin |
@@ -66,6 +67,12 @@ Summary: Everything you can do from the terminal — run it from the project roo
     `BASE_URL`, `DEBUG` (detailed errors), `ADMIN_PATH`, `ADMIN_LOCALE`
     (`en` / `cs`), `TIMEZONE`, `HTTPS`, `MAIL_*` for sign-in links and your
     own mail, `TASKS_RUNNER`. Errors are logged to `writable/logs/app.log`.
+
+    Mail goes through SMTP once `MAIL_HOST` (not `localhost`) or
+    `MAIL_USERNAME` is set, otherwise through PHP `mail()`; a failing SMTP
+    server is not retried with `mail()`. `MAIL_FROM` has to be a real
+    address. *Site Settings → E-mail* shows which way is used and sends a
+    test e-mail — on failure with the SMTP server's answer *(≥ 0.36)*.
 
     ## Updating Station0
 

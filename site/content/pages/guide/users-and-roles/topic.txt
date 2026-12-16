@@ -40,7 +40,7 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
     | Redirects: patterns, regexes, `force` rules; clear the 404 log | ✓ | ✓ | — | — |
     | Clear the search log | ✓ | ✓ | — | — |
     | **Users**: list, create, delete | ✓ | ✓ ² | — | — |
-    | **Settings** (site info, versions, templates, plugin settings) | ✓ | — | — | — |
+    | **Settings** (site info, versions, templates, plugin settings, test e-mail) | ✓ | — | — | — |
     | See members-only pages on the site | ✓ | ✓ | ✓ | ✓ |
 
     ¹ Unless the menu group, or the section's or collection's own `roles`, is limited to other roles.
@@ -106,7 +106,8 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
       The role defaults to `editor`. The command asks for the password
       (at least 8 characters).
     - **Passwords:** *Forgot password* on the admin login page sends a reset
-      link (needs `MAIL_*` in `.env`), or
+      link (needs `MAIL_*` in `.env` — *Site Settings → E-mail* sends a
+      test), or
       `php vendor/bin/console user:reset-password ada@example.com`. Members
       change theirs at `/login`. In *Users*, *send link* mails an account a
       one-time link (reset for admin accounts, sign-in for members), and a
