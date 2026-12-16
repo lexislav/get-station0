@@ -589,7 +589,9 @@ you turn it on, add the privacy-policy text (CZ / EN) from
 `vendor/lexislav/station0/docs/analytics.md` to the site. Demo topic
 `/guide/analytics`. *(≥ 0.37)* With `both` the reports count only views the
 script confirmed (bots posing as browsers don't run it; the rest is one
-"probably bots" line, `?views=all` includes them). Behind a proxy set the
+"probably bots" line, `?views=all` includes them); `server` / `beacon`
+*(≥ 0.38)* leave out visits at a machine's pace (20+ pages at an even,
+few-second rhythm) the same way. Behind a proxy set the
 core `"proxy"` key (recipe below); the Traffic page warns when it's missing.
 The analytics `ipHeader` option is deprecated.
 
