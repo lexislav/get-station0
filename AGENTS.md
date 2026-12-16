@@ -591,7 +591,8 @@ you turn it on, add the privacy-policy text (CZ / EN) from
 script confirmed (bots posing as browsers don't run it; the rest is one
 "probably bots" line, `?views=all` includes them); `server` / `beacon`
 *(≥ 0.38)* leave out visits at a machine's pace (20+ pages at an even,
-few-second rhythm) the same way. Behind a proxy set the
+few-second rhythm) the same way. The beacon `/_s0/a` takes at most 120
+requests a minute and 5 000 beacon views a day per network *(≥ 0.39)*. Behind a proxy set the
 core `"proxy"` key (recipe below); the Traffic page warns when it's missing.
 The analytics `ipHeader` option is deprecated.
 
