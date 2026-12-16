@@ -587,7 +587,11 @@ panel on the page form, optional tree badges (`badges: true`). Data in
 `retentionMonths` 25); console `analytics:rollup|stats|export|purge`. When
 you turn it on, add the privacy-policy text (CZ / EN) from
 `vendor/lexislav/station0/docs/analytics.md` to the site. Demo topic
-`/guide/analytics`.
+`/guide/analytics`. *(≥ 0.37)* With `both` the reports count only views the
+script confirmed (bots posing as browsers don't run it; the rest is one
+"probably bots" line, `?views=all` includes them). Behind a proxy set the
+core `"proxy"` key (recipe below); the Traffic page warns when it's missing.
+The analytics `ipHeader` option is deprecated.
 
 ## Recipes
 
@@ -635,6 +639,16 @@ you turn it on, add the privacy-policy text (CZ / EN) from
   A lone word on a paragraph's last line depends on the screen width, so it
   is CSS, not a typography option: `body { text-wrap-style: pretty; }` in
   `site.css` (the longhand, so `white-space: nowrap` keeps working).
+- **Behind a proxy** *(≥ 0.37)* (shared hosting such as Forpsi / Wedos,
+  Cloudflare, a load balancer): `"proxy" => ["trusted" => "auto"]` in
+  `site/config.php` (private / loopback proxies; or a list of CIDRs, e.g.
+  Cloudflare's ranges with `"ipHeader" => "CF-Connecting-IP"`; `"*"` only
+  when the site is reachable through the proxy alone). The client address
+  is then read from `X-Forwarded-For` right to left — never trust the
+  header's first value yourself; in site actions use `$ctx->ip()`, in PHP
+  `\Station0\Support\ClientIp::fromRequest($request)`. https comes from
+  `X-Forwarded-Proto`. See `vendor/lexislav/station0/docs/routing.md` →
+  "Behind a proxy".
 - **Links:** build them with `url(page)` — every page has one canonical URL
   (lower-case, no trailing slash) and other spellings cost a 301 *(≥ 0.15.4)*.
 - **Forms and caching:** printing `csrf.name` / `csrf.value` starts a session
