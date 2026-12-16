@@ -40,6 +40,16 @@ return function (
         // templates show the time or outside data (then: no-cache).
         // "httpCache" => true,
 
+        // Behind a proxy (station0 >= 0.37): shared hosting (Forpsi, Wedos),
+        // Cloudflare or a load balancer — PHP then sees the proxy's address.
+        // Trust it, and the visitor's address is read from X-Forwarded-For
+        // (right to left, so a browser can't fake it): rate limits and
+        // analytics tell visitors apart again, https comes from
+        // X-Forwarded-Proto. "auto" = private / loopback ranges; or a list of
+        // CIDRs; "*" only when the site is reachable through the proxy alone.
+        // Tools → Traffic warns when it is missing. See station0 docs/routing.md.
+        // "proxy" => ["trusted" => "auto"],
+
         // Content index (station0 >= 0.16): listings read
         // writable/cache/content-index.php instead of parsing every content
         // file. 'mtime' (default) notices files edited by hand on the next

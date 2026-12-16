@@ -49,7 +49,17 @@ Summary: The bundled analytics plugin counts visitors without cookies and withou
     |---|---|
     | `server` (default) | counted from the page request, no script at all |
     | `beacon` | counted by a small script only — for pages a CDN or proxy cache serves |
-    | `both` | server count, the script adds time on page |
+    | `both` | server count, the script adds time on page and confirms the view |
+
+    **Bots posing as browsers** (a real browser's identification, no
+    script) pass every check on the server. With `both`, the report counts
+    only views the script confirmed and shows the rest as one line —
+    "probably bots", with their share and a link to include them.
+
+    **Behind a proxy** (common on shared hosting and behind Cloudflare) every
+    visitor arrives from the proxy's address, and visitors with the same
+    browser merge into one. Tools → Traffic notices it and shows the line
+    to add to `site/config.php` — usually `"proxy" => ["trusted" => "auto"]`.
 
     The script (under 1 kB, no cookies, no storage) comes through
     `{{ head_tags() }}` — keep it in `layout.twig` (see
