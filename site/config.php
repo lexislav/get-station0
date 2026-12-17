@@ -50,6 +50,14 @@ return function (
         // Tools → Traffic warns when it is missing. See station0 docs/routing.md.
         // "proxy" => ["trusted" => "auto"],
 
+        // SQLite on shared / network storage (station0 >= 0.40): the relation
+        // and search indexes, the search log and analytics use WAL, which
+        // needs shared memory a web root shared between nodes (NFS) doesn't
+        // give. If app.log shows "disk I/O error" / "database is locked" /
+        // "file is not a database" during crawler bursts, switch to "delete".
+        // busyMs = how long to wait for a lock.
+        // "sqlite" => ["journal" => "delete", "busyMs" => 2000],
+
         // Content index (station0 >= 0.16): listings read
         // writable/cache/content-index.php instead of parsing every content
         // file. 'mtime' (default) notices files edited by hand on the next

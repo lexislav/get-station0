@@ -652,6 +652,15 @@ The analytics `ipHeader` option is deprecated.
   `\Station0\Support\ClientIp::fromRequest($request)`. https comes from
   `X-Forwarded-Proto`. See `vendor/lexislav/station0/docs/routing.md` →
   "Behind a proxy".
+- **Shared hosting / network storage** *(≥ 0.40)*: when `app.log` shows
+  `disk I/O error`, `database is locked` or `file is not a database` for
+  `relations.sqlite` / `search.sqlite` / `analytics.sqlite` (usually in
+  bursts of parallel crawler requests), the web root is likely on network
+  storage, where SQLite's WAL mode does not work: set
+  `"sqlite" => ["journal" => "delete"]` (optionally `"busyMs" => 2000`).
+  Visitors never get a 500 from it — a busy store answers empty for that
+  request — but relations and search miss results meanwhile. See
+  `vendor/lexislav/station0/README.md` → "Shared hosting / network storage".
 - **Links:** build them with `url(page)` — every page has one canonical URL
   (lower-case, no trailing slash) and other spellings cost a 301 *(≥ 0.15.4)*.
 - **Forms and caching:** printing `csrf.name` / `csrf.value` starts a session
