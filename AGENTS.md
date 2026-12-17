@@ -670,6 +670,9 @@ The analytics `ipHeader` option is deprecated.
   Visitors never get a 500 from it — a busy store answers empty for that
   request — but relations and search miss results meanwhile. See
   `vendor/lexislav/station0/README.md` → "Shared hosting / network storage".
+  `php vendor/bin/console sqlite:check` *(≥ 0.41.2)* tests WAL on the
+  site's storage, names its file system and counts those errors in
+  `app.log` — run it on the server and use the setting it prints.
 - **Links:** build them with `url(page)` — every page has one canonical URL
   (lower-case, no trailing slash) and other spellings cost a 301 *(≥ 0.15.4)*.
 - **Forms and caching:** printing `csrf.name` / `csrf.value` starts a session
