@@ -808,6 +808,8 @@ The only finer controls are `roles` on [admin menu groups](#admin-menu-groups) (
 
 Create users in the admin (*Users*, admins and chief editors) or with `php vendor/bin/console user:create <username> <email> [admin|chief-editor|editor|member]`. Accounts can be created and deleted, not edited. You can't delete your own account or the last admin. Password reset by e-mail needs working SMTP settings. Since station0 0.28 *Users* can mail an account a one-time link (*send link*: a password-reset link for admin accounts, a sign-in link for members), and the *New user* form can send an invitation instead of setting a password (the person chooses their own within 72 hours). The demo's `/guide/users-and-roles` page has the full permission table.
 
+**Two-factor sign-in** *(station0 ≥ 0.41)*: on *Your profile* every admin account can turn on a code from an authenticator app (scan the QR code, save the six one-time recovery codes); the sign-in then asks for the code after the password. `ADMIN_REQUIRE_2FA=true` (or a list of roles, e.g. `admin,chief-editor`) in `.env` makes it mandatory — set it in production only, so local copies and staging keep it optional (`site/config.php` reads it into `"admin" => ["require2fa" => …]`). Someone who lost their phone and codes: *reset 2FA* on the *Users* screen or `php vendor/bin/console user:2fa-reset <username|email>`. Accounts with 2FA can't use the public member sign-in. Reference: `vendor/lexislav/station0/docs/admin-access.md`.
+
 ---
 
 ## Members-only access
@@ -1033,6 +1035,7 @@ Run from the project root:
 ```bash
 php vendor/bin/console user:create <username> <email> [admin|chief-editor|editor|member]   # role defaults to editor
 php vendor/bin/console user:reset-password <email>
+php vendor/bin/console user:2fa-reset <username|email>   # turn off someone's two-factor sign-in (station0 >= 0.41)
 php vendor/bin/console mail:test <email>   # send a test e-mail with the MAIL_* settings (station0 >= 0.36)
 php vendor/bin/console cache:clear
 php vendor/bin/console index:rebuild             # re-read all content into the content index (station0 ≥ 0.16)
