@@ -427,7 +427,12 @@ authenticator-app code (TOTP) on its profile, with one-time recovery codes.
 `.env` makes it mandatory (`"admin" => ["require2fa" => …]` in `site/config.php`) (those accounts reach only their profile until it's on). A locked-out
 user: *reset 2FA* on the *Users* screen, or
 `php vendor/bin/console user:2fa-reset <user>`. Accounts with 2FA can't sign in
-at the public `loginPath` (`login.error` = `two_factor`). See
+at the public `loginPath` (`login.error` = `two_factor`). *(≥ 0.42)* The
+secrets are stored encrypted: key `TWO_FACTOR_KEY` in `.env`, else
+`writable/2fa.key` (generated) — move it with the site, keep it out of
+database backups; without it only recovery codes sign in. The profile also
+makes new recovery codes, the owner is e-mailed when 2FA changes, and a
+password change signs out other devices. See
 `vendor/lexislav/station0/docs/admin-access.md`.
 
 ## Members-only access *(≥ 0.9)*
