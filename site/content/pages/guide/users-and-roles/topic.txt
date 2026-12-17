@@ -114,6 +114,12 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
       new account can get an invitation instead of a password.
       `MAIL_TRANSPORT=log` in `.env` writes such mail to
       `writable/logs/mail.log` while you try it.
+    - **Two-factor sign-in:** *Your profile* → *Two-factor sign-in* adds a
+      code from an authenticator app (QR code + six one-time recovery
+      codes). `"require2fa" => ["admin"]` under `"admin"` in
+      `site/config.php` makes it mandatory for those roles. Lost phone and
+      codes: *reset 2FA* in *Users*, or
+      `php vendor/bin/console user:2fa-reset ada`.
     - **Safety nets:** you can't delete your own account, nor the last
       admin. Deleting a member ends their sign-ins on the next request.
 

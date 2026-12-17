@@ -83,8 +83,12 @@ return function (
         // Admin editor preferences (station0 >= 0.7).
         // blockCollapse: 'remember' (default) | 'expanded' | 'collapsed' —
         // initial collapse state of block editors on the page edit screen.
+        // require2fa (station0 >= 0.41): true = every admin account must set
+        // up two-factor sign-in, or a list of roles (['admin']). Without it,
+        // 2FA is each person's choice on their profile.
         "admin" => [
             "blockCollapse" => $_ENV["ADMIN_BLOCK_COLLAPSE"] ?? "remember",
+            // "require2fa" => ["admin"],
         ],
 
         // Site tasks (station0 >= 0.8) — scripts in site/tasks/*.php.

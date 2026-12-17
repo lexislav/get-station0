@@ -421,6 +421,15 @@ admit chief editors. A chief editor adds **Users** (never admins), every
 redirect rule and clearing the search log; settings stay with admins.
 `php vendor/bin/console user:create <user> <email> chief-editor`.
 
+Two-factor sign-in *(≥ 0.41)*: each admin account can add an
+authenticator-app code (TOTP) on its profile, with one-time recovery codes.
+`"admin" => ["require2fa" => true | ["admin"]]` in `site/config.php` makes it
+mandatory (those accounts reach only their profile until it's on). A locked-out
+user: *reset 2FA* on the *Users* screen, or
+`php vendor/bin/console user:2fa-reset <user>`. Accounts with 2FA can't sign in
+at the public `loginPath` (`login.error` = `two_factor`). See
+`vendor/lexislav/station0/docs/admin-access.md`.
+
 ## Members-only access *(≥ 0.9)*
 
 Off by default. In `site/config.php`:
