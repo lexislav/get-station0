@@ -7,6 +7,7 @@
 /writable/analytics.sqlite*
 /writable/thumbs.key
 /writable/indexnow.key
+/writable/2fa.key
 /public/thumb/
 /public/uploads/*
 !/writable/cache/.gitkeep
