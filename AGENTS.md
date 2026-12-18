@@ -229,6 +229,13 @@ Editors may paste from Word / Google Docs / web pages into `text` blocks and
 collection bodies: the admin stores clean Markdown (no styles or Office
 markup), uploads pasted embedded images next to the page *(≥ 0.22)* — into a
 text block only with `textBlock: { images: true }` *(≥ 0.43.1)*.
+*(≥ 0.45)* An article pasted into an empty text block can be split into
+text and image blocks (**Split into blocks** in the paste notice): the
+block type that takes the photos says `paste: images` in its
+`schema.yaml` (demo: `gallery`; long form `paste: {images: <list>, src,
+alt, caption}`). Remote images of a paste can be imported from the notice
+(SSRF-guarded server download; `'admin' => ['pasteImport' => false]` turns
+it off).
 
 ## Template manifest (`<template>.blocks.yaml`)
 

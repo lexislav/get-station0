@@ -2,7 +2,7 @@ Title: Page builder
 Template: topic
 Status: published
 Published: true
-Updated: 2026-12-08 19:42:38
+Updated: 2026-12-18 18:00:00
 Sort: 30
 Summary: Compose a page from typed blocks. A block type is a folder with a schema (the admin form) and a Twig template (the HTML).
 Demo: /work
@@ -39,6 +39,42 @@ Demo: /work
     with a notice (see below), and **Cmd/Ctrl + Shift + V** still pastes
     plain text.
 
+    ## Pasting an article with photos
+
+    Paste a whole article — text with photos in between, say from Google
+    Docs — into an **empty** text block, and the notice under it offers
+    **Split into blocks** (station0 ≥ 0.45): the text goes into text
+    blocks and each run of photos into a **gallery** block, stored next to
+    the page with their alt text and captions. Nothing happens until you
+    click it; a paste into a block that already has text stays as it is.
+
+    The gallery is the target because its `schema.yaml` says so:
+
+    ```yaml
+    # site/templates/blocks/gallery/schema.yaml
+    label: Gallery
+    paste: images
+    fields:
+      images:
+        type: list
+        item:
+          src: { type: image }
+          caption: { type: text }
+          alt: { type: text }
+    ```
+
+    `paste: images` finds the image fields by their type; a block with a
+    single `image` field gets one block per photo. Without any `paste:`
+    block the photos stay in the text, and on a template without `text`
+    blocks the button never shows.
+
+    Photos that still live on another website — Google Docs links expire
+    after a while — are downloaded too, and when they stay in the text
+    (a text block with images, a collection item's body) the notice offers
+    **Import N images**. The server fetches only public web addresses,
+    only images, up to the upload size limit. Turn it off with
+    `'admin' => ['pasteImport' => false]` in `site/config.php`.
+
     ## Images in text blocks
 
     A text block has **no image button** (station0 ≥ 0.43.1), and an image
@@ -58,8 +94,9 @@ Demo: /work
     ```
 
     Then pasted screenshots and other embedded images are uploaded next to
-    the page; images Word can't hand over, and images that still live on
-    another website, get a notice — upload those yourself.
+    the page; images Word can't hand over get a notice — upload those
+    yourself — and images that still live on another website can be
+    imported from the notice.
 
     ## Block types
 
@@ -98,7 +135,7 @@ Demo: /work
     | Type | Shows the field type |
     |---|---|
     | `text` | `textarea` with Markdown — rendered by Station0 itself |
-    | `gallery` | `number`, `list` with an `image` sub-field (multi-upload), a `required` sub-field (`alt`) |
+    | `gallery` | `number`, `list` with an `image` sub-field (multi-upload), a `required` sub-field (`alt`); the `paste:` target |
     | `callout` | `select` with fixed options, `color`, `boolean`; rich text (`markdown`) |
     | `quote` | `image` — stored as a filename, rendered as a thumbnail |
     | `features` | `list` of rows with several sub-fields |
