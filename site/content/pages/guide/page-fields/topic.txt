@@ -91,14 +91,15 @@ Demo: /catalog/desk-lamp
 
     `format:` (station0 ≥ 0.43) says how much formatting the field offers.
     A perex needs no headings or pictures, so it has `inline`: the toolbar
-    has only bold, italic, strikethrough and link, and a heading pasted
+    has only bold, italic, strikethrough, inline code (station0 ≥ 0.43.1)
+    and link, and a heading pasted
     from Word arrives as a paragraph.
 
     | `format` | Toolbar | Images |
     |---|---|---|
     | `full` (default) | everything a text block has | only with `images: true` |
-    | `basic` | bold, italic, strikethrough, quote, lists, link | no |
-    | `inline` | bold, italic, strikethrough, link | no |
+    | `basic` | bold, italic, strikethrough, inline code, quote, lists, link | no |
+    | `inline` | bold, italic, strikethrough, inline code, link | no |
 
     A `markdown` field has **no image button** unless it says `images: true`
     (station0 ≥ 0.43). A picture is better in an `image` field — like the

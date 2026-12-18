@@ -694,8 +694,8 @@ wrap it in a `<div>`, not a `<p>`, and don't add `|raw`, `|nl2br` or
 meta description, a one-line card teaser — or is printed into an attribute.
 
 **Less formatting** *(station0 ≥ 0.43)*: `format:` decides what the editor
-offers. `inline` = bold, italic, strikethrough and link (the demo's perex);
-`basic` adds quotes and lists; `full` (default) is the text block's toolbar
+offers. `inline` = bold, italic, strikethrough, inline code *(≥ 0.43.1)* and
+link (the demo's perex); `basic` adds quotes and lists; `full` (default) is the text block's toolbar
 without the image button — put pictures in an `image` field or a gallery
 block, or set `images: true` to get it back. A paste keeps only what the
 field allows (a heading from Word becomes a paragraph in `inline`, images
