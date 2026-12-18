@@ -298,7 +298,7 @@ and task `params`:
 | `boolean` | `true` / `false` | |
 | `select` | stored value | `options` or `options_from` (below), `placeholder`; `multiple: true` *(≥ 0.23)* = pick several (chips), value = list of values, `required` / `min: N` count them |
 | `color` | `#rrggbb` | |
-| `image` | `/media/…` URL (stored: bare filename) | `max_size: 20MB`, `accept: [jpg, png]` *(≥ 0.29)* |
+| `image` | `/media/…` URL (stored: bare filename) | `max_size: 20MB`, `accept: [jpg, png]` *(≥ 0.29)*; admin: drop zone, preview with size / pixel dimensions, enlarge (lightbox, ← / → in galleries) *(≥ 0.46)* |
 | `file` | `/media/…` URL | `max_size: 45MB`, `accept: [mp4, webm]` *(≥ 0.29)*; collections take `file` too |
 | `list` | array of rows | `item:` = sub-fields (an `image` sub-field enables multi-upload); `min: N` rows to publish *(≥ 0.19)* |
 | `info` | — (never stored) | `label`, `text` (Markdown hint for editors) *(≥ 0.16)* |
