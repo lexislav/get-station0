@@ -324,6 +324,8 @@ allowedBlocks:        # limit the "+ Add block" bar (in this order)
   - gallery
 defaultBlocks:        # blocks pre-inserted into a NEW page
   - gallery
+textBlock:            # image button in text blocks (station0 ≥ 0.43.1, default off)
+  images: true
 ```
 
 Without a manifest, a template gets the full block palette and a new page starts with one empty `text` block.
@@ -409,6 +411,22 @@ Details:
 
 - `allowedBlocks` limits the palette, in the order you list. Unknown names are ignored.
 - `defaultBlocks` pre-inserts blocks, with their schema defaults, into a **new** page. Each must be part of `allowedBlocks` if you set it.
+
+### Images in text blocks
+
+Since station0 0.43.1 the `text` block's editor has **no image button**: an image file dropped or pasted into it is ignored, and a paste from Word leaves images out with a notice. Pictures go in a **gallery block** or an `image` field (like the desk lamp's *Hero image*), which have alt text, captions and sizes. Images a text block already holds keep rendering.
+
+To offer images in text blocks again — button, upload, drop and paste — set it per template in the manifest, or for the whole site in `site/config.php` (a template's setting wins):
+
+```yaml
+# site/templates/article.blocks.yaml
+textBlock:
+  images: true
+```
+
+```php
+"textBlock" => ["images" => true],
+```
 
 > The editor is prepared for the template the page opens with. If you change the *Template* dropdown on a new page, save once to get that template's fields and palette.
 
@@ -694,8 +712,8 @@ wrap it in a `<div>`, not a `<p>`, and don't add `|raw`, `|nl2br` or
 meta description, a one-line card teaser — or is printed into an attribute.
 
 **Less formatting** *(station0 ≥ 0.43)*: `format:` decides what the editor
-offers. `inline` = bold, italic, strikethrough and link (the demo's perex);
-`basic` adds quotes and lists; `full` (default) is the text block's toolbar
+offers. `inline` = bold, italic, strikethrough, inline code *(≥ 0.43.1)* and
+link (the demo's perex); `basic` adds quotes and lists; `full` (default) is the text block's toolbar
 without the image button — put pictures in an `image` field or a gallery
 block, or set `images: true` to get it back. A paste keeps only what the
 field allows (a heading from Word becomes a paragraph in `inline`, images
@@ -805,7 +823,7 @@ iterate values instead of rows.
 | `text\|markdown` | Markdown → HTML, like a text block: page-local images resolved, thumbnails *(station0 ≥ 0.10.3)*. Pass a page or collection item to resolve images against it: `item.extra.intro\|markdown(item)`. Alias `markdown_to_html`. |
 | `text\|typo` | The site's typography for a plain string — quotes, non-breaking spaces, dashes: `{{ page.title\|typo }}`. Unchanged unless `"typography"` is set in `site/config.php` *(station0 ≥ 0.32, see [Typography](#typography))* |
 
-Pasting from Word, Google Docs or a web page into a `text` block or a collection item body stores clean Markdown — headings, emphasis, lists, links, tables and quotes stay, styles and Office / Docs markup go, pasted embedded images are uploaded next to the page (station0 ≥ 0.22, see `vendor/lexislav/station0/docs/editor-paste.md`).
+Pasting from Word, Google Docs or a web page into a `text` block or a collection item body stores clean Markdown — headings, emphasis, lists, links, tables and quotes stay, styles and Office / Docs markup go, pasted embedded images are uploaded next to the page (station0 ≥ 0.22) — in a text block only with `textBlock: {images: true}` (≥ 0.43.1, [Images in text blocks](#images-in-text-blocks)), else they are left out with a notice (see `vendor/lexislav/station0/docs/editor-paste.md`).
 
 For rich text in your own block types use a `markdown` field (station0 ≥ 0.33): editors get the text-block editor and `{{ block.body }}` prints HTML (see `blocks/callout/`). Older sites: a `textarea` printed with `{{ block.body|markdown }}` — still works. A block template that throws renders as `<!-- block:<type> render error -->` and the error is logged to `writable/logs/app.log`.
 
