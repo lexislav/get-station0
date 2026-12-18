@@ -49,6 +49,7 @@ SHOTS = [
     ('analytics-widget',       'analytics',         '/admin', {'clip': ['#widget-analytics-traffic']}),
     ('tasks-run',              'tasks',             '/admin/tasks/content-report', {'do': 'run_task'}),
     ('plugins-settings',       'plugins',           '/admin/seo/settings', {}),
+    ('media-image-defaults',   'media',             '/admin/pages/guide/media/edit', {'do': 'lightbox', 'wait': 1.0}),
 ]
 
 
@@ -231,6 +232,10 @@ def act(cdp, what, site):
         time.sleep(0.3)
         cdp.js("document.querySelector('#save-btn').disabled = false; document.querySelector('#save-btn').click()")
         cdp.settle()
+    elif what == 'lightbox':
+        # Enlarge on the first gallery row: the image + its _media.yaml defaults panel (≥ 0.49).
+        cdp.js("(() => { const z = document.querySelector('.img-thumb-zoom'); z.scrollIntoView({block: 'center'}); z.click(); })()")
+        time.sleep(0.8)
     elif what == 'run_task':
         cdp.js("document.querySelector('form[action$=\"/run\"] button[type=submit]').click()")
         cdp.settle()

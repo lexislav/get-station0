@@ -70,6 +70,9 @@ Summary: Files live next to the page that uses them. Images are resized on deman
       copyright: Station0 demo
     ```
 
+    ![The enlarged dunes.jpg in the admin with the Defaults for this file panel beside it: alt text, title, caption and copyright fields, Save defaults and Fill empty fields buttons](media-image-defaults.webp)
+    *Enlarge on a gallery image: the file's defaults from `_media.yaml`.*
+
     In the admin, click **Enlarge** on an image: the panel next to it edits
     the file's defaults (per language on a multilingual site; copyright is
     shared). Uploading or picking the file, **Save defaults** and **Fill
