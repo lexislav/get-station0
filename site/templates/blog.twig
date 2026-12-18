@@ -37,7 +37,8 @@
                     <span class="muted"> — {{ child.publishedAt|date('j M Y') }}{% if child.author %} · {{ child.author }}{% endif %}</span>
                 {% endif %}
                 {% include 'partials/category-badges.twig' with {fields: f} %}
-                {% if f.perex %}<p>{{ f.perex }}</p>{% endif %}
+                {# The perex is a `markdown` field: HTML with its own <p>. #}
+                {% if f.perex %}<div class="article-list__perex">{{ f.perex }}</div>{% endif %}
             </li>
         {% else %}
             <li class="muted">{{ category ? 'No articles in ' ~ category.title ~ ' yet.' : 'No articles yet.' }}</li>

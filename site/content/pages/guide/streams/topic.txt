@@ -27,7 +27,7 @@ Demo: /blog
     {% for child in child_pages(page.urlPath) %}
       <a href="{{ child.urlPath }}">{{ child.title }}</a>
       {{ child.publishedAt|date('j M Y') }}
-      {{ page_fields(child).perex }}
+      {{ page_fields(child).perex }}   {# a markdown field: HTML #}
     {% endfor %}
     ```
 

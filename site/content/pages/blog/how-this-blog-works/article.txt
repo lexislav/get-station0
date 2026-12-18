@@ -3,7 +3,7 @@ Status: published
 PublishedAt: 2026-10-20 09:00
 Author: Clara Weiss
 Sort: 10
-Perex: Articles are pages with the article template — a date, an author, a perex field and a body of blocks.
+Perex: Articles are pages with the `article` template — a date, an author, a *rich-text* perex and a body of blocks.
 Categories:
   - how-to
   - behind-the-scenes
@@ -25,7 +25,9 @@ Categories:
     - `PublishedAt` is the date shown to readers.
     - `Author` is shown next to it.
     - `Perex` is a page field declared in `article.blocks.yaml`; the blog
-      list shows it under the title.
+      list shows it under the title. It is a rich-text field
+      (`type: markdown`): the editor of a text block, so a perex may have
+      *emphasis* or a link — see [Page fields](/guide/page-fields).
     - `Categories` is a list of selects filled from the `blog-categories`
       collection — the coloured badges. Click one to see the
       [articles of that category](/blog/categories).

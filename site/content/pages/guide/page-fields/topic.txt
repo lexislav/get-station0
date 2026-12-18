@@ -81,8 +81,30 @@ Demo: /catalog/desk-lamp
     A `markdown` field is a *rich-text* field: the editor of a text block —
     bold, lists, links, images dropped into the text — for one text that is
     not a block, like the *Story* of the [Desk lamp](/catalog/desk-lamp).
-    It is stored as Markdown in the front matter, and `{{ fields.story }}`
-    prints it as HTML. In a collection, print it with
+    Any page field can be one. The [blog](/blog)'s perex is:
+
+    ```yaml
+    # site/templates/article.blocks.yaml
+    fields:
+      perex: { type: markdown, label: Perex (shown in the blog list), required: true }
+    ```
+
+    It is stored as Markdown in the front matter — plain text is Markdown
+    too, so turning a `textarea` into a `markdown` field keeps what is
+    there. In the template the value is already **HTML**, paragraphs
+    included, so print it in a `<div>`, without `|raw` or `|nl2br`:
+
+    ```twig
+    {% if fields.perex %}<div class="lead">{{ fields.perex }}</div>{% endif %}
+    {{ page_fields(child).perex }}      {# a child in a listing #}
+    {{ fields.perex.markdown }}         {# the Markdown source #}
+    {{ fields.perex.text }}             {# plain text, no tags #}
+    ```
+
+    An empty field is `''`, so `{% if %}` works. Keep a `textarea` for text
+    that must stay plain — a meta description, a teaser on a card that is
+    itself a link, anything printed into an HTML attribute. In a
+    collection, print a `markdown` field with
     `{{ item.extra.story|markdown(item) }}`.
 
     ## Required fields

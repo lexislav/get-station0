@@ -278,7 +278,7 @@ and task `params`:
 |---|---|---|
 | `text` | string | `default` |
 | `textarea` | string | `default`; grows with its text in the admin, `rows: N` = fixed height of N lines *(≥ 0.26.1)* |
-| `markdown` | HTML (rich text) | *(≥ 0.33)* edited like a `text` block (ToastUI, images into the text); stored as Markdown; `{{ fields.x }}` prints HTML, `fields.x.markdown` = source, empty = `''`; collections: `item.extra.x\|markdown(item)`; in list rows a plain textarea |
+| `markdown` | HTML (rich text) | *(≥ 0.33)* edited like a `text` block (ToastUI, images into the text); stored as Markdown; `{{ fields.x }}` prints HTML (own `<p>` — wrap in a `<div>`), `fields.x.markdown` = source, `fields.x.text` = plain text, empty = `''`; any page field (perex, intro) — demo `article` perex, `product` story; collections: `item.extra.x\|markdown(item)`; in list rows a plain textarea |
 | `number` | number | `min`, `max`, `step` (decimals allowed by default) |
 | `boolean` | `true` / `false` | |
 | `select` | stored value | `options` or `options_from` (below), `placeholder`; `multiple: true` *(≥ 0.23)* = pick several (chips), value = list of values, `required` / `min: N` count them |
@@ -617,6 +617,10 @@ The analytics `ipHeader` option is deprecated.
   `site/content/pages/<slug>/<t>.txt`.
 - **Blog / news:** a parent page with `AllowedChildTemplates: article`, a
   `blog.twig` listing `child_pages(page.urlPath)`, an `article.twig`.
+- **Perex / intro with formatting** *(≥ 0.33)*: `type: markdown` page field
+  (demo: `article.blocks.yaml` perex) — print `{{ fields.perex }}` in a
+  `<div>` (it brings its own `<p>`); `.text` where plain text is needed.
+  Keep a `textarea` for text that must stay plain (meta description, attributes).
 - **Reusable snippets / banners:** a collection + `collection()` in
   `layout.twig` or a block.
 - **Pick a related item in a block:** a `select` with

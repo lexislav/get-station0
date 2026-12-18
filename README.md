@@ -670,7 +670,7 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 |---|---|---|
 | `text` | one-line input | string |
 | `textarea` | multi-line input; grows with its text, `rows: N` keeps it N lines high *(station0 ≥ 0.26.1)* | string (use `|nl2br` to keep line breaks) |
-| `markdown` | rich-text editor, the same as a text block — bold, lists, links, images into the text *(station0 ≥ 0.33)* | HTML (`{{ fields.story }}`); the Markdown in `.markdown`; collections: `item.extra.story\|markdown(item)` |
+| `markdown` | rich-text editor, the same as a text block — bold, lists, links, images into the text *(station0 ≥ 0.33)* | HTML (`{{ fields.story }}`); the Markdown in `.markdown`, plain text in `.text`; collections: `item.extra.story\|markdown(item)` |
 | `number` | number input (`min`, `max` optional) | number |
 | `boolean` | checkbox | `true` / `false` |
 | `select` | dropdown | the selected value |
@@ -682,6 +682,17 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 
 Common options: `label`, `default`, `width` (`1/2`, `1/3`, `2/3`, `1/4`, `3/4`) *(≥ 0.16)*, `required` *(≥ 0.19)*.
 
+**Rich text in a page field** — a perex, an intro, a product story: make it
+`type: markdown` (the demo's article `perex` and product `story` are). The
+editor gets the text-block editor (bold, links, lists, images); the value is
+stored as Markdown in the front matter, so switching an existing `textarea`
+keeps its content. In Twig `{{ fields.perex }}` is HTML with its own `<p>` —
+wrap it in a `<div>`, not a `<p>`, and don't add `|raw`, `|nl2br` or
+`|markdown`. `{{ fields.perex.markdown }}` is the source,
+`{{ fields.perex.text }}` plain text (for an attribute or a short teaser:
+`{{ fields.perex.text|slice(0, 160) }}…`). Prefer a `textarea` when the text must stay plain — a
+meta description, a one-line card teaser — or is printed into an attribute.
+
 **Required fields** *(≥ 0.19)*: `required: true` makes a field mandatory for
 publishing — the editor can save a draft with it empty, but not publish
 (the admin marks it with `*`, the browser and then the server stop the save
@@ -691,7 +702,7 @@ least three. A required checkbox must be checked. Fields with
 `translate: false` are checked in the default language only.
 
 ```yaml
-perex: { type: textarea, label: Perex, required: true }
+perex: { type: markdown, label: Perex, required: true }
 categories: { type: select, multiple: true, min: 1, options_from: collection:blog-categories }
 specs:
   type: list
