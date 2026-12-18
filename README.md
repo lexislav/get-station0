@@ -571,6 +571,19 @@ Without a schema, items are free-form (title + body).
 
 Collection field values are available as `item.extra.<field>`.
 
+### Columns in the admin list
+
+*(station0 ≥ 0.47)* The admin list of a collection's items shows title, status and sort order. `list:` picks other columns — the collection's own fields and the built-ins `title`, `slug`, `status`, `sort`, `publishAt`, `expireAt`, `updated` — and an optional default order:
+
+```yaml
+# banners/_collection.yaml
+list:
+  columns: [title, position, publishAt, expireAt, status, color]
+  sort: -publishAt                   # "-" = descending; omitted = Sort, then title
+```
+
+Cells follow the field type (select labels, dates, ✓, colour swatches, thumbnails, short plain text). Every header sorts by a click, empty values last; it only changes the view, never the items' `Sort:`. Long form for one column: `{field: position, label: Placement, sortable: false, align: right}`. Without `list:` the list stays as it was.
+
 ### Computed titles
 
 *(station0 ≥ 0.10)* Instead of typing every item's title, a collection can build it from its fields. Any text around the placeholders is kept:

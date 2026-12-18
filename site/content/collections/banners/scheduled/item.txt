@@ -7,4 +7,5 @@ Subtitle: Live from PublishAt until ExpireAt, like a page.
 Cta_text: Visibility rules
 Cta_url: /guide/visibility
 Color: #16a34a
+Position: home
 ---

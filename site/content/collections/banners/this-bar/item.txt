@@ -5,4 +5,5 @@ Subtitle: Each banner is an item of the banners collection.
 Cta_text: How collections work
 Cta_url: /guide/collections
 Color: #2563eb
+Position: all
 ---
