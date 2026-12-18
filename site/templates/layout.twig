@@ -18,7 +18,9 @@
 </head>
 <body>
 {# ── Banners — the live items of the "banners" collection (/guide/collections) #}
-{% set banners = collection('banners') %}
+{# `position: home` = home page only (the field and the admin list: _collection.yaml) #}
+{% set onHome = (page.urlPath ?? '') == '/' %}
+{% set banners = collection('banners')|filter(b => onHome or b.extra.position != 'home') %}
 {% if banners %}
 <div class="site-banners">
     {% for banner in banners %}

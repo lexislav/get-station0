@@ -5,4 +5,5 @@ Subtitle: You don't see this one on the site: it is a draft. Publish it in the a
 Cta_text: Admin
 Cta_url: /admin
 Color: #dc2626
+Position: all
 ---
