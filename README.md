@@ -693,7 +693,7 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 | `boolean` | checkbox | `true` / `false` |
 | `select` | dropdown | the selected value |
 | `color` | color picker + hex input | `#rrggbb` |
-| `image` | upload button; `max_size`, `accept` *(≥ 0.29)* | `/media/…` URL |
+| `image` | drop zone + preview with size and dimensions, Replace / Enlarge / Remove *(≥ 0.46)*; `max_size`, `accept` *(≥ 0.29)* | `/media/…` URL |
 | `file` | upload button (documents, video, archives); `max_size`, `accept` *(≥ 0.29)* | `/media/…` URL |
 | `list` | repeatable rows of `item:` sub-fields | array of rows |
 | `info` | Markdown instructions (`text`), no input *(≥ 0.16)* | — (never stored) |
