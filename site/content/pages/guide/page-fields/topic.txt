@@ -95,7 +95,7 @@ Demo: /catalog/desk-lamp
     and link, and a heading pasted
     from Word arrives as a paragraph.
 
-    `tools:` (station0 ≥ 0.47) keeps only some of the format's buttons. The
+    `tools:` (station0 ≥ 0.48) keeps only some of the format's buttons. The
     demo perex has `tools: [bold, italic, link]`, so its toolbar has three
     buttons; strikethrough and inline code, typed by hand or pasted, are
     shown as plain text. The list narrows the format and never widens it —

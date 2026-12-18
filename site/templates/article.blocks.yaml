@@ -12,7 +12,7 @@ fields:
     # the Markdown holds anyway is rendered as text. `basic` adds lists and
     # quotes, `full` (the default) is a text block's toolbar.
     format: inline
-    # station0 >= 0.47: of those, only these buttons — no strikethrough or
+    # station0 >= 0.48: of those, only these buttons — no strikethrough or
     # inline code in this magazine's perex; `~~x~~` / `x` render as text.
     tools: [bold, italic, link]
     # station0 >= 0.19: a published article needs it (drafts may stay empty).

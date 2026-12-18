@@ -326,7 +326,7 @@ defaultBlocks:        # blocks pre-inserted into a NEW page
   - gallery
 textBlock:            # image button in text blocks (station0 ≥ 0.43.1, default off)
   images: true
-  # tools: [heading, bold, italic, link, quote, ul, ol]   # its buttons (≥ 0.47)
+  # tools: [heading, bold, italic, link, quote, ul, ol]   # its buttons (≥ 0.48)
 ```
 
 Without a manifest, a template gets the full block palette and a new page starts with one empty `text` block.
@@ -429,7 +429,7 @@ textBlock:
 "textBlock" => ["images" => true],
 ```
 
-The same key chooses the text block's **buttons** *(station0 ≥ 0.47)*, like
+The same key chooses the text block's **buttons** *(station0 ≥ 0.48)*, like
 a markdown field's `format:` and `tools:`: a magazine that needs neither
 tables, task lists nor code blocks writes
 
@@ -716,7 +716,7 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 |---|---|---|
 | `text` | one-line input | string |
 | `textarea` | multi-line input; grows with its text, `rows: N` keeps it N lines high *(station0 ≥ 0.26.1)* | string (use `|nl2br` to keep line breaks) |
-| `markdown` | rich-text editor, the same as a text block — headings, bold, lists, links, tables *(station0 ≥ 0.33)*; headings come from the *Paragraph* menu (Heading 2–4) *(≥ 0.45.1)*; `format: inline \| basic \| full` limits the toolbar, images only with `images: true` *(≥ 0.43)*; `tools: [bold, italic, link]` keeps only those buttons *(≥ 0.47)*; also in list rows *(≥ 0.44.2)* — a preview until the row is clicked | HTML (`{{ fields.story }}`); the Markdown in `.markdown`, plain text in `.text`; collections: `item.extra.story\|markdown(item)` (with a format: `\|markdown(item, 'inline')`) |
+| `markdown` | rich-text editor, the same as a text block — headings, bold, lists, links, tables *(station0 ≥ 0.33)*; headings come from the *Paragraph* menu (Heading 2–4) *(≥ 0.45.1)*; `format: inline \| basic \| full` limits the toolbar, images only with `images: true` *(≥ 0.43)*; `tools: [bold, italic, link]` keeps only those buttons *(≥ 0.48)*; also in list rows *(≥ 0.44.2)* — a preview until the row is clicked | HTML (`{{ fields.story }}`); the Markdown in `.markdown`, plain text in `.text`; collections: `item.extra.story\|markdown(item)` (with a format: `\|markdown(item, 'inline')`) |
 | `number` | number input (`min`, `max` optional) | number |
 | `boolean` | checkbox | `true` / `false` |
 | `select` | dropdown | the selected value |
@@ -754,7 +754,7 @@ out, no text is lost and the stored Markdown is not changed.
 perex: { type: markdown, label: Perex, format: inline }
 ```
 
-`tools:` *(station0 ≥ 0.47)* keeps only some of the format's buttons —
+`tools:` *(station0 ≥ 0.48)* keeps only some of the format's buttons —
 `format: inline, tools: [bold, italic, link]` is a perex without
 strikethrough and inline code (the demo article's). Names: `heading`,
 `bold`, `italic`, `strike`, `code`, `quote`, `ul`, `ol`, `task`, `indent`,
