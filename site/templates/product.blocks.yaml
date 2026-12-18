@@ -26,7 +26,8 @@ fields:
     label: Hero image
   story:
     # Rich text (station0 >= 0.33): the text-block editor, one field. In the
-    # template `{{ fields.story }}` is already HTML.
+    # template `{{ fields.story }}` is already HTML. No image button (station0
+    # >= 0.43 default; `images: true` brings it back) — pictures go in `hero`.
     type: markdown
     label: Story
   price:

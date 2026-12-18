@@ -79,15 +79,37 @@ Demo: /catalog/desk-lamp
     parameters (`markdown` not in task parameters).
 
     A `markdown` field is a *rich-text* field: the editor of a text block —
-    bold, lists, links, images dropped into the text — for one text that is
+    headings, bold, lists, links, tables — for one text that is
     not a block, like the *Story* of the [Desk lamp](/catalog/desk-lamp).
     Any page field can be one. The [blog](/blog)'s perex is:
 
     ```yaml
     # site/templates/article.blocks.yaml
     fields:
-      perex: { type: markdown, label: Perex (shown in the blog list), required: true }
+      perex: { type: markdown, label: Perex (shown in the blog list), required: true, format: inline }
     ```
+
+    `format:` (station0 ≥ 0.43) says how much formatting the field offers.
+    A perex needs no headings or pictures, so it has `inline`: the toolbar
+    has only bold, italic, strikethrough and link, and a heading pasted
+    from Word arrives as a paragraph.
+
+    | `format` | Toolbar | Images |
+    |---|---|---|
+    | `full` (default) | everything a text block has | only with `images: true` |
+    | `basic` | bold, italic, strikethrough, quote, lists, link | no |
+    | `inline` | bold, italic, strikethrough, link | no |
+
+    A `markdown` field has **no image button** unless it says `images: true`
+    (station0 ≥ 0.43). A picture is better in an `image` field — like the
+    lamp's *Hero image* — or in a gallery block, with alt text and a size of
+    its own. Images that a field already holds are still shown.
+
+    The page shows the same: whatever the Markdown holds — written by hand,
+    typed in the editor's Markdown tab or saved before the option was set —
+    a heading or a list item is printed as a paragraph, and images are left
+    out (in `basic` and `inline`). No text is lost and the stored Markdown
+    stays as it was.
 
     It is stored as Markdown in the front matter — plain text is Markdown
     too, so turning a `textarea` into a `markdown` field keeps what is
@@ -105,7 +127,8 @@ Demo: /catalog/desk-lamp
     that must stay plain — a meta description, a teaser on a card that is
     itself a link, anything printed into an HTML attribute. In a
     collection, print a `markdown` field with
-    `{{ item.extra.story|markdown(item) }}`.
+    `{{ item.extra.story|markdown(item) }}` — and with its format, if it has
+    one: `{{ item.extra.story|markdown(item, 'inline') }}`.
 
     ## Required fields
 

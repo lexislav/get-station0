@@ -278,7 +278,7 @@ and task `params`:
 |---|---|---|
 | `text` | string | `default` |
 | `textarea` | string | `default`; grows with its text in the admin, `rows: N` = fixed height of N lines *(≥ 0.26.1)* |
-| `markdown` | HTML (rich text) | *(≥ 0.33)* edited like a `text` block (ToastUI, images into the text); stored as Markdown; `{{ fields.x }}` prints HTML (own `<p>` — wrap in a `<div>`), `fields.x.markdown` = source, `fields.x.text` = plain text, empty = `''`; any page field (perex, intro) — demo `article` perex, `product` story; collections: `item.extra.x\|markdown(item)`; in list rows a plain textarea |
+| `markdown` | HTML (rich text) | *(≥ 0.33)* edited like a `text` block (ToastUI); stored as Markdown; `{{ fields.x }}` prints HTML (own `<p>` — wrap in a `<div>`), `fields.x.markdown` = source, `fields.x.text` = plain text, empty = `''`; any page field (perex, intro) — demo `article` perex, `product` story; `format: inline \| basic \| full` *(≥ 0.43)*: toolbar + rendered HTML (`inline` = bold, italic, strike, link; `basic` + lists, quote; disallowed Markdown renders as text, source unchanged); no image button unless `images: true` (full only) *(≥ 0.43)* — pictures go in an `image` field / gallery block; stored images still render; collections: `item.extra.x\|markdown(item)` (`\|markdown(item, 'inline')`); in list rows a plain textarea |
 | `number` | number | `min`, `max`, `step` (decimals allowed by default) |
 | `boolean` | `true` / `false` | |
 | `select` | stored value | `options` or `options_from` (below), `placeholder`; `multiple: true` *(≥ 0.23)* = pick several (chips), value = list of values, `required` / `min: N` count them |
@@ -620,7 +620,9 @@ The analytics `ipHeader` option is deprecated.
 - **Perex / intro with formatting** *(≥ 0.33)*: `type: markdown` page field
   (demo: `article.blocks.yaml` perex) — print `{{ fields.perex }}` in a
   `<div>` (it brings its own `<p>`); `.text` where plain text is needed.
-  Keep a `textarea` for text that must stay plain (meta description, attributes).
+  `format: inline` *(≥ 0.43)* for bold / italic / link only (no headings,
+  lists, images — the demo perex). Keep a `textarea` for text that must
+  stay plain (meta description, attributes).
 - **Reusable snippets / banners:** a collection + `collection()` in
   `layout.twig` or a block.
 - **Pick a related item in a block:** a `select` with

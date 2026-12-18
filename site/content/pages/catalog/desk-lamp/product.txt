@@ -11,8 +11,8 @@ Story: |
   A3 sheet, the shade stays cool to the touch.
 
   The *Story* field is a rich-text field (`type: markdown`): edited like a
-  text block (images can go into the text too), printed in the template
-  with `{{ fields.story }}`.
+  text block, printed in the template with `{{ fields.story }}`. Pictures
+  go in the *Hero image* field, not into the text.
 Category: lighting
 Specs:
   - label: Height
