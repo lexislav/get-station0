@@ -670,7 +670,7 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 |---|---|---|
 | `text` | one-line input | string |
 | `textarea` | multi-line input; grows with its text, `rows: N` keeps it N lines high *(station0 ≥ 0.26.1)* | string (use `|nl2br` to keep line breaks) |
-| `markdown` | rich-text editor, the same as a text block — bold, lists, links, images into the text *(station0 ≥ 0.33)*; `format: inline \| basic \| full` limits the toolbar *(≥ 0.43)* | HTML (`{{ fields.story }}`); the Markdown in `.markdown`, plain text in `.text`; collections: `item.extra.story\|markdown(item)` (with a format: `\|markdown(item, 'inline')`) |
+| `markdown` | rich-text editor, the same as a text block — headings, bold, lists, links, tables *(station0 ≥ 0.33)*; `format: inline \| basic \| full` limits the toolbar, images only with `images: true` *(≥ 0.43)* | HTML (`{{ fields.story }}`); the Markdown in `.markdown`, plain text in `.text`; collections: `item.extra.story\|markdown(item)` (with a format: `\|markdown(item, 'inline')`) |
 | `number` | number input (`min`, `max` optional) | number |
 | `boolean` | checkbox | `true` / `false` |
 | `select` | dropdown | the selected value |
@@ -684,7 +684,7 @@ Common options: `label`, `default`, `width` (`1/2`, `1/3`, `2/3`, `1/4`, `3/4`) 
 
 **Rich text in a page field** — a perex, an intro, a product story: make it
 `type: markdown` (the demo's article `perex` and product `story` are). The
-editor gets the text-block editor (bold, links, lists, images); the value is
+editor gets the text-block editor (bold, links, lists; no images by default); the value is
 stored as Markdown in the front matter, so switching an existing `textarea`
 keeps its content. In Twig `{{ fields.perex }}` is HTML with its own `<p>` —
 wrap it in a `<div>`, not a `<p>`, and don't add `|raw`, `|nl2br` or
@@ -695,9 +695,11 @@ meta description, a one-line card teaser — or is printed into an attribute.
 
 **Less formatting** *(station0 ≥ 0.43)*: `format:` decides what the editor
 offers. `inline` = bold, italic, strikethrough and link (the demo's perex);
-`basic` adds quotes and lists; `full` (default) is the text block's toolbar.
-Below `full` there are no images, and a paste keeps only what the field
-allows (a heading from Word becomes a paragraph). The page renders the same
+`basic` adds quotes and lists; `full` (default) is the text block's toolbar
+without the image button — put pictures in an `image` field or a gallery
+block, or set `images: true` to get it back. A paste keeps only what the
+field allows (a heading from Word becomes a paragraph in `inline`, images
+are left out). Images a field already holds are still shown. The page renders the same
 way whatever the Markdown holds — hand edits, the editor's Markdown tab,
 older content: headings and list items become paragraphs, images are left
 out, no text is lost and the stored Markdown is not changed.
