@@ -94,6 +94,14 @@ Demo: /admin
     **Overwrite with my version** or **Reload** to see theirs. On a
     translation tab only the translation file counts. *(≥ 0.15.7)*
 
+    The same goes for the rest of your editing *(≥ 0.44.1)*: **Delete** on
+    the edit form deletes nothing if the page changed after you opened it
+    (the form reopens with the current version); a drag & drop in the page
+    tree that would move or re-sort a page someone changed meanwhile is
+    undone and the list reloads with a notice; and if someone moves or
+    renames the page while you edit it, *Save* brings the form back at its
+    new address with your changes kept, instead of *Not found*.
+
     ![The quick search dialog over the page tree: the query lamp finds Desk lamp, Page fields, Editor layout and Pages are folders, with highlighted snippets and keyboard hints](admin-quick-search.webp)
     *⌘K with the query "lamp".*
 

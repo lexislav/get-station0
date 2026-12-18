@@ -55,7 +55,7 @@ return [
     'site/content/pages/guide/admin/admin-page-tree.webp' => '4839d3a08502b7472dd5fb8ab792ce07c2602cf5',
     'site/content/pages/guide/admin/admin-profile-dark.webp' => 'f7490155c006e97d6f6a7a4bd6781fca57485b30',
     'site/content/pages/guide/admin/admin-quick-search.webp' => 'aae6207b6998f13bb0db796bd2020ac50a11a82c',
-    'site/content/pages/guide/admin/topic.txt' => '7add2e129f328aa7c185a5c57d96339ca831c878',
+    'site/content/pages/guide/admin/topic.txt' => '9c26b8a50c53ed11cd04ac07f98de4f7dee862a1',
     'site/content/pages/guide/analytics/analytics-traffic.webp' => '589e4a07b7e1336d6178a0d8c1a84a669e7524b4',
     'site/content/pages/guide/analytics/analytics-widget.webp' => '90151d943e91807bba19485e2d1eabbd3d561b3b',
     'site/content/pages/guide/analytics/topic.txt' => 'f014814323988842406b96b7549813403375edac',
