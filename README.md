@@ -599,6 +599,8 @@ list:
 
 Cells follow the field type (select labels, dates, ✓, colour swatches, thumbnails, short plain text). Every header sorts by a click, empty values last; it only changes the view, never the items' `Sort:`. Long form for one column: `{field: position, label: Placement, sortable: false, align: right}`. Without `list:` the list stays as it was.
 
+*(station0 ≥ 0.50)* Streams: the same `list:` in the manifest of the stream's child template (`site/templates/article.blocks.yaml`) sets the columns of the stream's records panel — page fields plus `template`, `publishedAt` and `author`. In a stream ordered by date or title each header sorts the whole stream; a `custom` stream shows the columns and keeps dragging. The demo blog shows categories, date, author and state.
+
 ### Computed titles
 
 *(station0 ≥ 0.10)* Instead of typing every item's title, a collection can build it from its fields. Any text around the placeholders is kept:

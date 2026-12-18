@@ -69,8 +69,32 @@ Demo: /blog
 
     A comma list allows several templates: `AllowedChildTemplates: article, video`.
 
-    ![The Streams screen with the Blog stream selected: Newest first and Oldest first pills, filters for title, state, template and category, and the list of records with status, template and date](streams-records.webp)
+    ![The Streams screen with the Blog stream selected: Newest first and Oldest first pills, filters for title, state, template and category, and the list of records with their categories, date, author and state](streams-records.webp)
     *The Blog stream in the admin, newest first.*
+
+    ## Columns in the records panel *(station0 ≥ 0.50)*
+
+    A record row shows its state, template and date. The **child
+    template's** manifest can pick other columns with `list:` — the same key
+    as a collection's admin list:
+
+    ```yaml
+    # site/templates/article.blocks.yaml
+    list:
+      columns: [title, categories, publishedAt, author, status]
+    ```
+
+    - Columns are the template's page fields (a select shows its labels, a
+      multiple select all of them) and the built-ins `title`, `slug`,
+      `status`, `sort`, `publishAt`, `expireAt`, `publishedAt`, `updated`,
+      `template`, `author`.
+    - In a stream ordered by date or title, a click on a header sorts the
+      **whole stream** (filters and pages keep it; *Stream order* goes
+      back). It only changes the view.
+    - A `custom` stream (this Guide, the Catalog) shows the columns but no
+      sorting — its order is the one editors drag.
+
+    The [Blog](/blog) uses it: categories and author next to each article.
 
     ## Categories
 
