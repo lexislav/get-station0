@@ -304,7 +304,7 @@ and task `params`:
 | `boolean` | `true` / `false` | |
 | `select` | stored value | `options` or `options_from` (below), `placeholder`; `multiple: true` *(≥ 0.23)* = pick several (chips), value = list of values, `required` / `min: N` count them |
 | `color` | `#rrggbb` | |
-| `image` | `/media/…` URL (stored: bare filename) | `max_size: 20MB`, `accept: [jpg, png]` *(≥ 0.29)*; admin: drop zone, preview with size / pixel dimensions, enlarge (lightbox, ← / → in galleries) *(≥ 0.46)* |
+| `image` | `/media/…` URL (stored: bare filename) | `max_size: 20MB`, `accept: [jpg, png]` *(≥ 0.29)*; admin: drop zone, preview with size / pixel dimensions, enlarge (lightbox, ← / → in galleries) *(≥ 0.46)*; per-file defaults in `_media.yaml`, Twig `image_meta()` *(≥ 0.49)* |
 | `file` | `/media/…` URL | `max_size: 45MB`, `accept: [mp4, webm]` *(≥ 0.29)*; collections take `file` too |
 | `list` | array of rows | `item:` = sub-fields (an `image` sub-field enables multi-upload); `min: N` rows to publish *(≥ 0.19)* |
 | `info` | — (never stored) | `label`, `text` (Markdown hint for editors) *(≥ 0.16)* |
@@ -395,6 +395,16 @@ fields:
   (`media.chunkSize`, nginx `client_max_body_size`). `/media` serves Range
   requests (video seeking). See `vendor/lexislav/station0/docs/media.md`.
   `.txt` files can't be uploaded to pages (the `.txt` is the content file).
+- **Image defaults** *(≥ 0.49)*: a file's `alt`, `title`, `caption`,
+  `copyright` can live once in `_media.yaml` in its folder (keyed by file
+  name; a plain value = every language, a map = per language code,
+  `copyright` shared). The admin edits it in the image's **Enlarge** view
+  and fills a usage's *empty* fields from it (gallery sub-fields named
+  `alt` / `title` / `caption` / `copyright`; `hero_alt` … next to an image
+  field `hero`). Templates opt in to the fallback:
+  `{% set m = image.src|image_meta(image) %}` → `m.alt`, `m.caption`,
+  `m.title`, `m.copyright` (the row's own non-empty values win). Demo:
+  `guide/media/_media.yaml` + `blocks/gallery/template.twig`.
 - SVG uploads are sanitized *(≥ 0.11)*: scripts, `on*` handlers, embeds,
   external links and external CSS are stripped; a file that isn't valid SVG
   or declares DOCTYPE entities is rejected. SVGs placed by hand (or stored

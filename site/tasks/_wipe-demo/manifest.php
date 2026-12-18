@@ -4,7 +4,7 @@
 // Demo files of get-station0 => sha1 (CRLF read as LF).
 
 return [
-    'public/assets/site.css' => '6c3c95c920ded7f07e344013b6e69d8121015b98',
+    'public/assets/site.css' => 'c271a72f2134a9aeeba4480ec19dcfe3dc071d8c',
     'site/actions/contact.php' => '5fdf902e41380f0c83facc7299dbff34b9dd9c25',
     'site/content/_groups.yaml' => '83020c2e1aba7683060bf0036c430471edb74cd9',
     'site/content/_redirects.yaml' => 'e4ea255f9f704ff154640d4ef8122535603db658',
@@ -69,10 +69,11 @@ return [
     'site/content/pages/guide/editor-layout/topic.txt' => 'd9d747f338d27b7936bcfbd63e038416ed830a43',
     'site/content/pages/guide/forms/topic.txt' => 'ed38c780d5fc015e362017e9a197f22145e275c1',
     'site/content/pages/guide/guide.txt' => '7bc6b5e6dad42e46a3f22dedc2f4ff32b2d80ccf',
+    'site/content/pages/guide/media/_media.yaml' => 'bb56382cdb4a9c419ea8e388b4986491043fc8d9',
     'site/content/pages/guide/media/dunes.jpg' => '6320ba9a569874322e33192e049d8e69830fe024',
     'site/content/pages/guide/media/forest.jpg' => '74d91ca1c4bbf7652e2bc8848451442368c752f6',
     'site/content/pages/guide/media/lake.jpg' => '82d7a686256554885ac490492f4dd3b24465453e',
-    'site/content/pages/guide/media/topic.txt' => 'e29c1ddbe6d991f6af3a2f070b237964777dada2',
+    'site/content/pages/guide/media/topic.txt' => '95099d72f5d0c4bd4b07badbfd5781bb7e525f5f',
     'site/content/pages/guide/members/topic.txt' => 'ad5c8be8178db7fd491a68fcac647bcafe6fb757',
     'site/content/pages/guide/multilingual/topic.txt' => '39194b6229f880c124733d08b7286a2acb420b1a',
     'site/content/pages/guide/page-builder/topic.txt' => 'fb4b5cb1c96d78f20a40d3c2987811e2a482c8d3',
@@ -138,9 +139,9 @@ return [
     'site/templates/blocks/features/markdown.twig' => 'ee2a0df3c3c5254ac9e9aab541fd1b35731446f4',
     'site/templates/blocks/features/schema.yaml' => 'f66f90a6637325f4f26db9f58fc4700f1d68a166',
     'site/templates/blocks/features/template.twig' => '287272eac48f927fa2c5b5178267c297eced4c5a',
-    'site/templates/blocks/gallery/markdown.twig' => 'd6556883838d2d529c2933704d003b6b29391a31',
+    'site/templates/blocks/gallery/markdown.twig' => '36ce06ed521e4766a6193d4453b5de568bd578eb',
     'site/templates/blocks/gallery/schema.yaml' => 'b75e5fe0e0cddae173838227b92a6d09db110b32',
-    'site/templates/blocks/gallery/template.twig' => '11a06b73114d7869b99e864780de695c9c095be8',
+    'site/templates/blocks/gallery/template.twig' => 'fae14c72554fb5c7ff450d147de254b9921c74bb',
     'site/templates/blocks/person/schema.yaml' => 'e433482c7f78d1c86b46855faf9bddff510db5be',
     'site/templates/blocks/person/template.twig' => '0015e7adcdc491c5cb1d80fd68bfd50c00f11f19',
     'site/templates/blocks/quote/markdown.twig' => '118b3bc21919ccb5f207662fbcd2f3819a45a0f1',

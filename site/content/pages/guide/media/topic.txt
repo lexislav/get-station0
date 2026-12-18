@@ -57,6 +57,39 @@ Summary: Files live next to the page that uses them. Images are resized on deman
 
 - type: text
   body: |
+    ## Alt text, captions and copyright once per file
+
+    *(station0 ≥ 0.49)* The gallery rows above keep their own `alt` and
+    `caption`. A file can also carry **defaults**, written once in a
+    `_media.yaml` next to it:
+
+    ```yaml
+    forest.jpg:
+      alt: Green gradient
+      title: Forest
+      copyright: Station0 demo
+    ```
+
+    In the admin, click **Enlarge** on an image: the panel next to it edits
+    the file's defaults (per language on a multilingual site; copyright is
+    shared). Uploading or picking the file, **Save defaults** and **Fill
+    empty fields** copy them into the row's *empty* fields — never over
+    what an editor typed. The rows above have no title or copyright of
+    their own, so the gallery template takes them from the file (hover an
+    image, read the © line):
+
+    ```twig
+    {% set meta = image.src|image_meta(image) %}  {# the row's own values win #}
+    <img src="{{ image.src|thumb(800) }}" alt="{{ meta.alt }}">
+    <figcaption>{{ meta.caption }} © {{ meta.copyright }}</figcaption>
+    ```
+
+    A single image field `hero` gets the same from fields named `hero_alt`,
+    `hero_title`, `hero_caption`, `hero_copyright` next to it, and
+    `fields.hero|image_meta({alt: fields.hero_alt})` in the template.
+
+- type: text
+  body: |
     ## Images in Markdown
 
     A Markdown image with a bare name is resolved and thumbnailed too
