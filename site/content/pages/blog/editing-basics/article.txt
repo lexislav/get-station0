@@ -40,5 +40,10 @@ through unchanged:
 
 ![The homepage image](/media/~/home.png)
 
+The admin's text editor has no image button by default — a picture
+usually belongs in a gallery block. An image already in the Markdown, like
+this one, is still shown; [Page builder](/guide/page-builder) says how to
+turn the button on.
+
 Old URLs like `/blog/2024/editing-basics` still lead here — a
 [redirect rule](/guide/redirects) takes care of it.

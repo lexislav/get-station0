@@ -227,7 +227,8 @@ with `{{ block.body|markdown }}` (still works). A block whose template throws re
 A new block directory shows up in the admin's "+ Add block" bar immediately.
 Editors may paste from Word / Google Docs / web pages into `text` blocks and
 collection bodies: the admin stores clean Markdown (no styles or Office
-markup), uploads pasted embedded images next to the page *(≥ 0.22)*.
+markup), uploads pasted embedded images next to the page *(≥ 0.22)* — into a
+text block only with `textBlock: { images: true }` *(≥ 0.43.1)*.
 
 ## Template manifest (`<template>.blocks.yaml`)
 
@@ -241,7 +242,14 @@ fields:            # page fields, edited above the builder, stored in front matt
 blocks: false      # no builder at all (form-style page)
 allowedBlocks: [text, gallery]   # palette, in this order
 defaultBlocks: [gallery]         # pre-inserted into NEW pages (must be allowed)
+textBlock: { images: true }      # image button in text blocks (≥ 0.43.1; default off)
 ```
+
+Text blocks have **no image button** by default *(≥ 0.43.1)*: dropped or
+pasted image files are ignored, stored images still render. Put pictures in
+a gallery block or an `image` field; `textBlock: { images: true }` turns the
+button back on per template, `"textBlock" => ["images" => true]` in
+`site/config.php` for the whole site (the template wins).
 
 Editor layout *(≥ 0.16)*, all optional — only the form changes, never the
 stored content:
