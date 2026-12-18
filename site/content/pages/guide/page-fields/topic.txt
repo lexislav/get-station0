@@ -86,7 +86,7 @@ Demo: /catalog/desk-lamp
     ```yaml
     # site/templates/article.blocks.yaml
     fields:
-      perex: { type: markdown, label: Perex (shown in the blog list), required: true, format: inline }
+      perex: { type: markdown, label: Perex (shown in the blog list), required: true, format: inline, tools: [bold, italic, link] }
     ```
 
     `format:` (station0 ≥ 0.43) says how much formatting the field offers.
@@ -94,6 +94,14 @@ Demo: /catalog/desk-lamp
     has only bold, italic, strikethrough, inline code (station0 ≥ 0.43.1)
     and link, and a heading pasted
     from Word arrives as a paragraph.
+
+    `tools:` (station0 ≥ 0.47) keeps only some of the format's buttons. The
+    demo perex has `tools: [bold, italic, link]`, so its toolbar has three
+    buttons; strikethrough and inline code, typed by hand or pasted, are
+    shown as plain text. The list narrows the format and never widens it —
+    `heading` in an `inline` field adds nothing. The `text` block takes the
+    same choice in the template's manifest:
+    `textBlock: { tools: [heading, bold, italic, link, quote, ul, ol] }`.
 
     | `format` | Toolbar | Images |
     |---|---|---|
