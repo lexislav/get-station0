@@ -250,6 +250,7 @@ blocks: false      # no builder at all (form-style page)
 allowedBlocks: [text, gallery]   # palette, in this order
 defaultBlocks: [gallery]         # pre-inserted into NEW pages (must be allowed)
 textBlock: { images: true }      # image button in text blocks (≥ 0.43.1; default off)
+# textBlock: { format: basic, tools: [heading, bold, italic, link, quote, ul, ol] }  # its buttons (≥ 0.48)
 ```
 
 Text blocks have **no image button** by default *(≥ 0.43.1)*: dropped or
@@ -257,6 +258,11 @@ pasted image files are ignored, stored images still render. Put pictures in
 a gallery block or an `image` field; `textBlock: { images: true }` turns the
 button back on per template, `"textBlock" => ["images" => true]` in
 `site/config.php` for the whole site (the template wins).
+`textBlock: { format, tools }` *(≥ 0.48)* chooses the text block's buttons
+the same way as a markdown field's `format:` / `tools:` (config default
+`"textBlock" => ["tools" => [...]]`, the manifest wins key by key); the
+rendered page and clean paste follow (a dropped `table` renders as
+paragraphs, `~~x~~` as text).
 
 Editor layout *(≥ 0.16)*, all optional — only the form changes, never the
 stored content:
@@ -293,7 +299,7 @@ and task `params`:
 |---|---|---|
 | `text` | string | `default` |
 | `textarea` | string | `default`; grows with its text in the admin, `rows: N` = fixed height of N lines *(≥ 0.26.1)* |
-| `markdown` | HTML (rich text) | *(≥ 0.33)* edited like a `text` block (ToastUI; one editor, headings from a text style menu Paragraph / Heading 2–4 *(≥ 0.45.1)*); stored as Markdown; `{{ fields.x }}` prints HTML (own `<p>` — wrap in a `<div>`), `fields.x.markdown` = source, `fields.x.text` = plain text, empty = `''`; any page field (perex, intro) — demo `article` perex, `product` story; `format: inline \| basic \| full` *(≥ 0.43)*: toolbar + rendered HTML (`inline` = bold, italic, strike, inline code *(≥ 0.43.1)*, link; `basic` + lists, quote; disallowed Markdown renders as text, source unchanged); no image button unless `images: true` (full only) *(≥ 0.43)* — pictures go in an `image` field / gallery block; stored images still render; collections: `item.extra.x\|markdown(item)` (`\|markdown(item, 'inline')`); in list rows the same editor *(≥ 0.44.2; before a plain textarea)*, built when the row is clicked |
+| `markdown` | HTML (rich text) | *(≥ 0.33)* edited like a `text` block (ToastUI; one editor, headings from a text style menu Paragraph / Heading 2–4 *(≥ 0.45.1)*); stored as Markdown; `{{ fields.x }}` prints HTML (own `<p>` — wrap in a `<div>`), `fields.x.markdown` = source, `fields.x.text` = plain text, empty = `''`; any page field (perex, intro) — demo `article` perex, `product` story; `format: inline \| basic \| full` *(≥ 0.43)*: toolbar + rendered HTML (`inline` = bold, italic, strike, inline code *(≥ 0.43.1)*, link; `basic` + lists, quote; disallowed Markdown renders as text, source unchanged); `tools: [bold, italic, link]` *(≥ 0.48)* keeps only those buttons of the format (never widens it; names `heading` `bold` `italic` `strike` `code` `quote` `ul` `ol` `task` `indent` `outdent` `table` `link` `codeblock` `hr` `image`), render and paste follow; no image button unless `images: true` (full only) *(≥ 0.43)* — pictures go in an `image` field / gallery block; stored images still render; collections: `item.extra.x\|markdown(item)` (`\|markdown(item, 'inline')`); in list rows the same editor *(≥ 0.44.2; before a plain textarea)*, built when the row is clicked |
 | `number` | number | `min`, `max`, `step` (decimals allowed by default) |
 | `boolean` | `true` / `false` | |
 | `select` | stored value | `options` or `options_from` (below), `placeholder`; `multiple: true` *(≥ 0.23)* = pick several (chips), value = list of values, `required` / `min: N` count them |
@@ -645,7 +651,8 @@ The analytics `ipHeader` option is deprecated.
   (demo: `article.blocks.yaml` perex) — print `{{ fields.perex }}` in a
   `<div>` (it brings its own `<p>`); `.text` where plain text is needed.
   `format: inline` *(≥ 0.43)* for bold / italic / `code` / link only (no headings,
-  lists, images — the demo perex). Keep a `textarea` for text that must
+  lists, images), `tools: [bold, italic, link]` *(≥ 0.48)* for fewer
+  buttons still (the demo perex). Keep a `textarea` for text that must
   stay plain (meta description, attributes).
 - **Reusable snippets / banners:** a collection + `collection()` in
   `layout.twig` or a block.
