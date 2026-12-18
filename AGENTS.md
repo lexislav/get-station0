@@ -374,7 +374,11 @@ fields:
   own fields + built-ins `title`, `slug`, `status`, `sort`, `publishAt`,
   `expireAt`, `updated`; every header sorts (a view only, never writes
   `Sort:`); long form `{field: x, label: …, sortable: false}`. Demo:
-  `banners`, `/guide/collections`.
+  `banners`, `/guide/collections`. The same `list:` (no `sort`) in a
+  stream's child-template manifest sets the stream's records columns
+  *(≥ 0.50)*, + page built-ins `template`, `publishedAt`, `author`; headers
+  sort date / title streams, custom streams keep dragging. Demo:
+  `article.blocks.yaml`, `/guide/streams`.
 - **Computed title** *(≥ 0.10)*: `title: {from: "{brand} – {model}", input: readonly | editable | hidden}`.
   Placeholders = fields, `{slug}`, `{collection}`; separators next to empty
   fields are dropped. The result is stored in `Title:` on save. After adding

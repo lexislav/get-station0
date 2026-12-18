@@ -26,5 +26,11 @@ fields:
     multiple: true
     min: 1
     options_from: collection:blog-categories
+# Columns of the blog's records panel in the admin (station0 >= 0.50): this
+# template is the stream's child template, so its `list:` replaces the
+# template + updated cells. Headers sort the whole stream (the blog is
+# newest first, so they can); the list never writes anything.
+list:
+  columns: [title, categories, publishedAt, author, status]
 allowedBlocks: [text, quote, gallery, callout, related]
 defaultBlocks: [text]
