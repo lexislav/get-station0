@@ -44,7 +44,7 @@ Demo: /admin
     (switch above the tree, or key `V`) leaves the preview out: a stream is
     one row, and its `stream · N` badge opens the records *(≥ 0.34)*.
 
-    ![The page editor for the desk lamp: header with Preview, Cancel and Save, the title with its state pill, the Product, Details and SEO & sharing tabs, and the right column with Visibility and Address & template](admin-page-editor.webp)
+    ![The page editor for the desk lamp: header with Preview, Cancel and Save, the title with its state pill, the Product, Details and SEO & sharing tabs, the Story field's editor with its Paragraph menu and formatting toolbar, and the right column with Visibility and Address & template](admin-page-editor.webp)
     *The page editor: tabs in the main column, Visibility and Address & template on the right.*
 
     ## The page editor

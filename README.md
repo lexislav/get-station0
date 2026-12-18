@@ -688,7 +688,7 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 |---|---|---|
 | `text` | one-line input | string |
 | `textarea` | multi-line input; grows with its text, `rows: N` keeps it N lines high *(station0 ≥ 0.26.1)* | string (use `|nl2br` to keep line breaks) |
-| `markdown` | rich-text editor, the same as a text block — headings, bold, lists, links, tables *(station0 ≥ 0.33)*; `format: inline \| basic \| full` limits the toolbar, images only with `images: true` *(≥ 0.43)*; also in list rows *(≥ 0.44.2)* — a preview until the row is clicked | HTML (`{{ fields.story }}`); the Markdown in `.markdown`, plain text in `.text`; collections: `item.extra.story\|markdown(item)` (with a format: `\|markdown(item, 'inline')`) |
+| `markdown` | rich-text editor, the same as a text block — headings, bold, lists, links, tables *(station0 ≥ 0.33)*; headings come from the *Paragraph* menu (Heading 2–4) *(≥ 0.45.1)*; `format: inline \| basic \| full` limits the toolbar, images only with `images: true` *(≥ 0.43)*; also in list rows *(≥ 0.44.2)* — a preview until the row is clicked | HTML (`{{ fields.story }}`); the Markdown in `.markdown`, plain text in `.text`; collections: `item.extra.story\|markdown(item)` (with a format: `\|markdown(item, 'inline')`) |
 | `number` | number input (`min`, `max` optional) | number |
 | `boolean` | checkbox | `true` / `false` |
 | `select` | dropdown | the selected value |
