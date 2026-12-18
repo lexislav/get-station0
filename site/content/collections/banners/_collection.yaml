@@ -13,3 +13,11 @@ fields:
   color:
     type: color
     label: Accent colour
+  position:
+    type: select
+    label: Position
+    options: { all: Every page, home: Home page only }
+    default: all
+# Columns of the admin list (station0 ≥ 0.46); headers sort by a click.
+list:
+  columns: [title, position, publishAt, expireAt, status, color]

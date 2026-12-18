@@ -53,16 +53,40 @@ Demo: /studio
 
     | Collection | Used by | Shows |
     |---|---|---|
-    | `banners` | the bar at the top, `layout.twig` | `color` fields; a draft and a scheduled item |
+    | `banners` | the bar at the top, `layout.twig` | `color` and `position` fields; a draft and a scheduled item; admin list columns |
     | `people` | [Studio](/studio), the `person` block | computed title, `image` field |
     | `categories` | product *Category* select | a collection in the same admin tab as pages |
     | `shared-blocks` | [Studio](/studio), the `shared` block | items whose body is blocks |
 
-    Items have `Status`, `PublishAt` and `ExpireAt` like pages — the top bar
-    shows two banners because the third is a draft.
+    Items have `Status`, `PublishAt` and `ExpireAt` like pages — the home
+    page's top bar shows two banners because the third is a draft; other
+    pages show one, because the scheduled banner's *Position* is
+    *Home page only*.
 
     ![The People collection in the admin: three items with title, slug, status and sort order](collections-list.webp)
     *The people collection in the admin.*
+
+    ## Columns in the admin list
+
+    The admin list of a collection shows title, status and sort order. A
+    `list:` key picks other columns *(station0 ≥ 0.46)* — the collection's
+    own fields and the built-ins `title`, `slug`, `status`, `sort`,
+    `publishAt`, `expireAt`, `updated`:
+
+    ```yaml
+    # banners/_collection.yaml
+    list:
+      columns: [title, position, publishAt, expireAt, status, color]
+      sort: -publishAt        # optional default order, "-" = newest first
+    ```
+
+    Open [Banners](/admin/collections/banners) in the admin: the *Position*
+    column shows the option label (*Home page only*), the dates are
+    formatted, the colour is a swatch. Click a header to sort by it, click
+    again for the other direction; empty values stay at the bottom. Sorting
+    only changes the view — it never touches the items' `Sort:` order. A
+    column can be renamed or kept fixed with the long form
+    `{field: position, label: Placement, sortable: false}`.
 
     ## Titles built from fields
 

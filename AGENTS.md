@@ -364,6 +364,11 @@ fields:
   are returned.
 - Multilingual sites *(≥ 0.12)*: translations in `<slug>/item.en.txt`; mark
   language-independent fields `translate: false` (see Languages).
+- **Admin list columns** *(≥ 0.46)*: `list: {columns: [title, position, publishAt, expireAt, status], sort: -publishAt}` —
+  own fields + built-ins `title`, `slug`, `status`, `sort`, `publishAt`,
+  `expireAt`, `updated`; every header sorts (a view only, never writes
+  `Sort:`); long form `{field: x, label: …, sortable: false}`. Demo:
+  `banners`, `/guide/collections`.
 - **Computed title** *(≥ 0.10)*: `title: {from: "{brand} – {model}", input: readonly | editable | hidden}`.
   Placeholders = fields, `{slug}`, `{collection}`; separators next to empty
   fields are dropped. The result is stored in `Title:` on save. After adding
