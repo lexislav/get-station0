@@ -1,7 +1,11 @@
 # Manifest of the `article` template (blog posts).
 fields:
+  # Rich text (station0 >= 0.33): edited with the same editor as a text
+  # block, so the perex may carry *emphasis* or a link. Stored as Markdown
+  # (plain text is valid Markdown); in Twig `fields.perex` is HTML, its
+  # source `fields.perex.markdown`, its plain text `fields.perex.text`.
   perex:
-    type: textarea
+    type: markdown
     label: Perex (shown in the blog list)
     # station0 >= 0.19: a published article needs it (drafts may stay empty).
     required: true

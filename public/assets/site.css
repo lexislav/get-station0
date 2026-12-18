@@ -83,6 +83,8 @@ a { color: var(--accent); }
 /* ── General ─────────────────────────────────────────────────────────── */
 .muted { color: var(--muted); }
 .lead { font-size: 1.15rem; color: var(--muted); margin-top: -.5rem; }
+/* A rich-text lead (a `markdown` field, e.g. the article perex) is a <div> with its own <p>s. */
+.lead > :first-child { margin-top: 0; }
 .crumb { margin: 0 0 .5rem; font-size: .9rem; }
 .crumb a { color: var(--muted); text-decoration: none; }
 .narrow { max-width: 420px; }

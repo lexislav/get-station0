@@ -10,7 +10,8 @@
         <p class="article-meta">{{ page.publishedAt|date('j M Y') }}{% if page.author %} · {{ page.author }}{% endif %}
             {% include 'partials/category-badges.twig' %}</p>
     {% endif %}
-    {% if fields.perex %}<p class="lead">{{ fields.perex }}</p>{% endif %}
+    {# A `markdown` field: already HTML (its own <p>), printed as is. #}
+    {% if fields.perex %}<div class="lead">{{ fields.perex }}</div>{% endif %}
     <div class="content">{{ content|raw }}</div>
 
     {# "What links here": pages that pick this one in a select field (here
