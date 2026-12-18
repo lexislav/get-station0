@@ -573,7 +573,7 @@ Collection field values are available as `item.extra.<field>`.
 
 ### Columns in the admin list
 
-*(station0 ≥ 0.46)* The admin list of a collection's items shows title, status and sort order. `list:` picks other columns — the collection's own fields and the built-ins `title`, `slug`, `status`, `sort`, `publishAt`, `expireAt`, `updated` — and an optional default order:
+*(station0 ≥ 0.47)* The admin list of a collection's items shows title, status and sort order. `list:` picks other columns — the collection's own fields and the built-ins `title`, `slug`, `status`, `sort`, `publishAt`, `expireAt`, `updated` — and an optional default order:
 
 ```yaml
 # banners/_collection.yaml
