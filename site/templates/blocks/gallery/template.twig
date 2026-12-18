@@ -3,20 +3,26 @@
   it opens the original. The cells are 200px tall with `object-fit: cover`;
   `sizes` tells the browser how wide one cell is inside the 720px container
   (1rem gaps), so it picks the smallest thumbnail that still looks sharp.
+
+  Image defaults (station0 >= 0.49): `image.src|image_meta(image)` = the
+  row's own alt / caption, or — where the row leaves one empty — the file's
+  defaults from `_media.yaml` next to it (edited in the admin's Enlarge
+  view), plus its title and copyright.
 #}
 {% set cols = block.columns|default(3) %}
 {% set slot = ((672 - (cols - 1) * 16) / cols)|round %}
 <div class="gallery gallery--cols-{{ cols }}">
     {% for image in block.images | default([]) %}
+        {% set meta = image.src|image_meta(image) %}
         <figure class="gallery__item">
-            <a href="{{ image.src }}">
+            <a href="{{ image.src }}"{% if meta.title %} title="{{ meta.title }}"{% endif %}>
                 <img src="{{ image.src | thumb(800) }}"
                      srcset="{{ image.src | thumb_srcset([400, 800, 1200, 1600]) }}"
                      sizes="(min-width: 720px) {{ slot }}px, calc((100vw - 3rem) / {{ cols }})"
-                     alt="{{ image.alt | default('') }}" loading="lazy" decoding="async">
+                     alt="{{ meta.alt }}" loading="lazy" decoding="async">
             </a>
-            {% if image.caption | default('') %}
-                <figcaption>{{ image.caption }}</figcaption>
+            {% if meta.caption or meta.copyright %}
+                <figcaption>{{ meta.caption }}{% if meta.copyright %} <small class="gallery__credit">© {{ meta.copyright }}</small>{% endif %}</figcaption>
             {% endif %}
         </figure>
     {% endfor %}

@@ -1,0 +1,16 @@
+# Image defaults per file (station0 >= 0.49): alt text, title, caption and
+# copyright of each file in this folder, written once. Edited in the admin
+# (Enlarge on an image → "Defaults for this file"). The gallery rows have
+# their own alt and caption, which win; title and copyright come from here.
+dunes.jpg:
+  alt: Orange gradient
+  title: Dunes
+  copyright: Station0 demo
+lake.jpg:
+  alt: Blue gradient
+  title: Lake
+  copyright: Station0 demo
+forest.jpg:
+  alt: Green gradient
+  title: Forest
+  copyright: Station0 demo

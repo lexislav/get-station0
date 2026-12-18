@@ -670,6 +670,7 @@ Uploaded files are stored **next to the page** they belong to, in the page's dir
 - Collection items store their files in their own directories: `/media/_collections/<collection>/<item>/<file>`.
 - A new page must be **saved once** before files can be uploaded to it.
 - Absolute URLs (`https://…`, `/…`) are left untouched, so external images work too.
+- **Alt text, captions and copyright once per file** *(station0 ≥ 0.49)*: open an image with **Enlarge** in the admin and fill in "Defaults for this file". They are stored in `_media.yaml` next to the file (per language; copyright shared) and fill the *empty* `alt` / `title` / `caption` / `copyright` fields wherever the file is used (for an image field `hero`: `hero_alt`, …). Templates fall back to them with `{% set m = image.src|image_meta(image) %}` — the gallery block does. See `vendor/lexislav/station0/docs/media.md`.
 
 **SVG files are cleaned on upload** *(station0 ≥ 0.11)*. An SVG can carry scripts, so before an uploaded SVG is stored Station0 strips scripts, `on*` event handlers, embedded HTML (`<foreignObject>`, `<iframe>`, …), links that aren't a `#fragment` or a raster `data:image/…`, external `url()` / `@import` in CSS, and animations that rewrite links. A file that isn't a valid SVG (say, HTML renamed to `.svg`) or that declares entities in a DOCTYPE is refused with an error in the admin. Clean files are stored byte for byte. A direct link to `/media/…/logo.svg` now shows the image instead of downloading it, still under a sandbox CSP.
 
@@ -721,7 +722,7 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 | `boolean` | checkbox | `true` / `false` |
 | `select` | dropdown | the selected value |
 | `color` | color picker + hex input | `#rrggbb` |
-| `image` | drop zone + preview with size and dimensions, Replace / Enlarge / Remove *(≥ 0.46)*; `max_size`, `accept` *(≥ 0.29)* | `/media/…` URL |
+| `image` | drop zone + preview with size and dimensions, Replace / Enlarge / Remove *(≥ 0.46)*, per-file defaults *(≥ 0.49)*; `max_size`, `accept` *(≥ 0.29)* | `/media/…` URL |
 | `file` | upload button (documents, video, archives); `max_size`, `accept` *(≥ 0.29)* | `/media/…` URL |
 | `list` | repeatable rows of `item:` sub-fields | array of rows |
 | `info` | Markdown instructions (`text`), no input *(≥ 0.16)* | — (never stored) |
