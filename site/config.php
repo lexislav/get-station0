@@ -87,8 +87,12 @@ return function (
         // up two-factor sign-in, or a list of roles (['admin']); false = each
         // person's choice on their profile. Set per environment in .env:
         // ADMIN_REQUIRE_2FA=true | admin,chief-editor (production), unset elsewhere.
+        // trustDays (station0 >= 0.44): days a browser ticked "Trust this
+        // device" at the 2FA code asks for the password only (default 30,
+        // 0 = no such option).
         "admin" => [
             "blockCollapse" => $_ENV["ADMIN_BLOCK_COLLAPSE"] ?? "remember",
+            // "trustDays" => 30,
             "require2fa" => match ($r = strtolower(trim($_ENV["ADMIN_REQUIRE_2FA"] ?? ""))) {
                 "", "false", "0", "no" => false,
                 "true", "1", "yes", "all" => true,

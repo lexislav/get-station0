@@ -440,7 +440,11 @@ secrets are stored encrypted: key `TWO_FACTOR_KEY` in `.env`, else
 `writable/2fa.key` (generated) — move it with the site, keep it out of
 database backups; without it only recovery codes sign in. The profile also
 makes new recovery codes, the owner is e-mailed when 2FA changes, and a
-password change signs out other devices. See
+password change signs out other devices. *(≥ 0.44)* The code step offers
+*Trust this device for 30 days*: that browser then asks the account for the
+password only (`"admin" => ["trustDays" => 30]`, 0 = off). A password
+change, 2FA off / reset or new recovery codes end it; the profile lists
+trusted browsers with *Forget*. See
 `vendor/lexislav/station0/docs/admin-access.md`.
 
 ## Members-only access *(≥ 0.9)*
