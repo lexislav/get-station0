@@ -115,7 +115,7 @@ return [
     'site/content/pages/members/page.txt' => '2e218769119dfb36aecc1d4581cbcd4bedf8877f',
     'site/content/pages/search/search.txt' => '627b512074dc28ba2eca9a11cc6be0674bec7745',
     'site/content/pages/studio/showcase.txt' => '355bbeb2a8f7583878721f00075e0b8770583124',
-    'site/content/pages/work/blocks.txt' => '1e1c7d49a92b9d9a37be255a46b0c6d1e877b15b',
+    'site/content/pages/work/blocks.txt' => '6477a0220ce5bc32bc5b12cf37bd1616a8d90d06',
     'site/content/pages/work/four.jpg' => '83fc4fb2cf8d49235d63fed9bc22d0820fdb908e',
     'site/content/pages/work/one.jpg' => '8c2cb8ecc3077d70c0b8dda51440fd9b9e1938ae',
     'site/content/pages/work/three.jpg' => '929f2a2a7227ec92e69bb4b84c952e5dabee3057',
