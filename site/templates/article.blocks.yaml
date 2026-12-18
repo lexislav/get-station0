@@ -7,6 +7,11 @@ fields:
   perex:
     type: markdown
     label: Perex (shown in the blog list)
+    # station0 >= 0.43: only inline formatting — bold, italic, strikethrough,
+    # link. No headings, lists or images in the toolbar or in a paste; what
+    # the Markdown holds anyway is rendered as text. `basic` adds lists and
+    # quotes, `full` (the default) is a text block's toolbar.
+    format: inline
     # station0 >= 0.19: a published article needs it (drafts may stay empty).
     required: true
   # Several categories per article: a select with `multiple: true` (station0

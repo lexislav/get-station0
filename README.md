@@ -670,7 +670,7 @@ Used in block `schema.yaml`, page `fields:` and collection `_collection.yaml`:
 |---|---|---|
 | `text` | one-line input | string |
 | `textarea` | multi-line input; grows with its text, `rows: N` keeps it N lines high *(station0 ≥ 0.26.1)* | string (use `|nl2br` to keep line breaks) |
-| `markdown` | rich-text editor, the same as a text block — bold, lists, links, images into the text *(station0 ≥ 0.33)* | HTML (`{{ fields.story }}`); the Markdown in `.markdown`, plain text in `.text`; collections: `item.extra.story\|markdown(item)` |
+| `markdown` | rich-text editor, the same as a text block — bold, lists, links, images into the text *(station0 ≥ 0.33)*; `format: inline \| basic \| full` limits the toolbar *(≥ 0.43)* | HTML (`{{ fields.story }}`); the Markdown in `.markdown`, plain text in `.text`; collections: `item.extra.story\|markdown(item)` (with a format: `\|markdown(item, 'inline')`) |
 | `number` | number input (`min`, `max` optional) | number |
 | `boolean` | checkbox | `true` / `false` |
 | `select` | dropdown | the selected value |
@@ -692,6 +692,19 @@ wrap it in a `<div>`, not a `<p>`, and don't add `|raw`, `|nl2br` or
 `{{ fields.perex.text }}` plain text (for an attribute or a short teaser:
 `{{ fields.perex.text|slice(0, 160) }}…`). Prefer a `textarea` when the text must stay plain — a
 meta description, a one-line card teaser — or is printed into an attribute.
+
+**Less formatting** *(station0 ≥ 0.43)*: `format:` decides what the editor
+offers. `inline` = bold, italic, strikethrough and link (the demo's perex);
+`basic` adds quotes and lists; `full` (default) is the text block's toolbar.
+Below `full` there are no images, and a paste keeps only what the field
+allows (a heading from Word becomes a paragraph). The page renders the same
+way whatever the Markdown holds — hand edits, the editor's Markdown tab,
+older content: headings and list items become paragraphs, images are left
+out, no text is lost and the stored Markdown is not changed.
+
+```yaml
+perex: { type: markdown, label: Perex, format: inline }
+```
 
 **Required fields** *(≥ 0.19)*: `required: true` makes a field mandatory for
 publishing — the editor can save a draft with it empty, but not publish
