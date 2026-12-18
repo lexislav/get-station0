@@ -97,7 +97,7 @@ Demo: /catalog/desk-lamp
 
     | `format` | Toolbar | Images |
     |---|---|---|
-    | `full` (default) | everything a text block has | only with `images: true` |
+    | `full` (default) | everything a text block has: the *Paragraph* menu for Heading 2–4 (station0 ≥ 0.45.1), quote, lists, table, code, link | only with `images: true` |
     | `basic` | bold, italic, strikethrough, inline code, quote, lists, link | no |
     | `inline` | bold, italic, strikethrough, inline code, link | no |
 
