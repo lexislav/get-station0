@@ -73,6 +73,7 @@ options). Options: `clip` (CSS selectors; the shot is their bounding box),
 | `analytics-widget.webp` | analytics | `/admin` | clip `#widget-analytics-traffic` |
 | `tasks-run.webp` | tasks | `/admin/tasks/content-report` | Run clicked, waits for the output |
 | `plugins-settings.webp` | plugins | `/admin/seo/settings` | — |
+| `media-image-defaults.webp` | media | `/admin/pages/guide/media/edit` | *Enlarge* on the first gallery row: lightbox + `_media.yaml` defaults panel |
 
 A new shot: add a row to `SHOTS`, run the script for it, put
 `![meaningful alt](name.webp)` and an italic caption into the topic's text
