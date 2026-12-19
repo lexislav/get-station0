@@ -37,7 +37,9 @@ Demo: /admin
 
     *Pages* shows the tree as folders on disk, with status, template and the
     last change in columns. Drag the grip to reorder or move a page; the
-    *more* icon of a row holds its actions (add a subpage, delete). A
+    *more* icon of a row holds its actions (add a subpage, delete —
+    deleting a page takes its sub-pages with it, the confirm says how
+    many, *≥ 0.56*). A
     [stream](/guide/streams) shows only a short preview of its records and
     a *Manage stream* link — the records panel pages, filters and, for a
     stream with `ChildOrder: custom`, reorders them. The *Compact* view

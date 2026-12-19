@@ -25,6 +25,7 @@ Summary: Everything you can do from the terminal — run it from the project roo
     | `assets:relink [--dry-run]` | Turns old absolute `/media/…` links into bare file names |
     | `assets:sanitize-svg [--dry-run]` | Cleans SVG files stored by hand |
     | `collections:retitle <name> [--dry-run]` | Rebuilds computed collection titles |
+    | `pages:orphans [--delete]` | Lists (removes) sub-pages left behind on disk by page deletes before 0.56 *(≥ 0.56)* |
     | `mail:test <email>` | Sends a test e-mail with the `MAIL_*` settings and prints the outcome *(≥ 0.36)* |
     | `task:list`, `task:run <name> --param=value` | Site [tasks](/guide/tasks) |
     | `plugins:list` | Enabled plugins, their commands and migrations |

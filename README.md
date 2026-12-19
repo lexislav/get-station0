@@ -881,6 +881,8 @@ Page templates get `page`, `content` (print with `|raw`), `fields` (typed page f
 
 Rendered page and block HTML is cached in `writable/cache/`. The cache is cleared automatically whenever content is saved in the admin, and when a scheduled `PublishAt` / `ExpireAt` passes. After editing files by hand, run `php vendor/bin/console cache:clear`.
 
+Deleting a page in the admin deletes its sub-pages too *(station0 ≥ 0.56)*; the confirm says how many. Earlier versions left them on disk, unreachable — `php vendor/bin/console pages:orphans` lists such leftovers and `--delete` removes them.
+
 ---
 
 ## Users & roles
