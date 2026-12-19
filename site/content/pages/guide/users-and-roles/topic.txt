@@ -34,9 +34,10 @@ Summary: Who can do what in the admin. Five fixed roles — admin, chief editor,
     |---|:-:|:-:|:-:|:-:|:-:|
     | Pages, collection items: create | ✓ | ✓ ¹ | ✓ ¹ | drafts ¹ | — |
     | Edit, delete | ✓ | ✓ ¹ | ✓ ¹ | own, not live ³ | — |
-    | Publish, schedule; return to the author | ✓ | ✓ ¹ | ✓ ¹ | — | — |
+    | Propose a change to own live content ⁴ | — | — | — | ✓ | — |
+    | Publish, schedule; return to the author (also proposed changes) | ✓ | ✓ ¹ | ✓ ¹ | — | — |
     | Move and reorder pages | ✓ | ✓ ¹ | ✓ ¹ | — | — |
-    | Upload images and files | ✓ | ✓ | ✓ | into own drafts | — |
+    | Upload images and files | ✓ | ✓ | ✓ | into own drafts and proposals | — |
     | Preview draft and scheduled pages on the site | ✓ | ✓ | ✓ | own | — |
     | [Admin menu group](/guide/admin-menu-groups) tabs | all | per group ¹ | per group ¹ | per group ¹ | — |
     | [Tasks](/guide/tasks): run | all | those with `editor` or `chief-editor` in `roles` | those with `editor` in `roles` | those with `contributor` | — |
@@ -53,6 +54,8 @@ Summary: Who can do what in the admin. Five fixed roles — admin, chief editor,
     ³ Entries the contributor created (`CreatedBy:`), while they are a draft
     or in review in every language. Live content opens read-only; other
     people's drafts are hidden.
+    ⁴ *(station0 ≥ 0.57)* Saved next to the live file; the site keeps the
+    live version until an editor publishes the change.
 
     ## Contributors and review *(station0 ≥ 0.52)*
 
@@ -70,7 +73,21 @@ Summary: Who can do what in the admin. Five fixed roles — admin, chief editor,
        **Return to author** with a note; the entry goes back to draft, the
        contributor sees the note on the form and gets it by e-mail.
 
-    Changes to content that is already live stay with editors. A task can
+    ### Changing live content *(station0 ≥ 0.57)*
+
+    Once a contributor's own entry is live, their **Save** no longer
+    touches it: the change becomes a *proposal*, kept next to the live file
+    (`article.pending.txt`, `item.pending.en.txt` …) and invisible to the
+    site, search, listings and `/media`. The contributor reopens and
+    extends it, then **Submit for review**. The editor's form shows a
+    card with the changes field by field and word by word, and
+    **Publish changes**, **Return to author** (with a note) or **Discard proposal**.
+    If the live page changed after the proposal began, Publish warns and
+    asks for **Publish anyway**. Structure, status and dates stay with the
+    live version; files uploaded for the proposal go straight into the
+    folder. Proposals appear in *Waiting for review* tagged *change*.
+
+    A task can
     react to `page.submitted`, `page.approved` and `page.returned` (and
     `collection.item.…`). A site that sets its own `admin.roles` list must
     add `contributor` to it.
@@ -107,8 +124,8 @@ Summary: Who can do what in the admin. Five fixed roles — admin, chief editor,
       ladder (chief editors only), but you can't give one editor "only the
       blog": every editor can edit, move or delete any page open to editors.
     - **No approval between editors.** Review is for contributors: an
-      editor publishes directly, and a contributor can't propose a change to
-      a page that is already live.
+      editor publishes directly; proposed changes to live content *(≥ 0.57)*
+      are for contributors too.
     - **No custom roles**, and an account has exactly one role.
     - **No editing of an account** in the admin: you can create and delete
       users, not change their e-mail or role. To change a role, delete the
