@@ -652,6 +652,12 @@ history kept `logDays` (90). Rule list *(≥ 0.24)*: search, kind filter,
 per rule: *Count hits* in the form, `count: false`). A drag & drop move to
 another parent asks the editor whether to add the redirect *(≥ 0.28.1,
 `askOnMove`, default true)*; slug changes add it without asking.
+Deleting a live page asks what its address does *(≥ 0.53, `askOnDelete`,
+default true)*: redirect to the parent page (one 301 rule for the page and
+everything below it), answer 410 Gone, or keep a 404; rules that led to the
+page follow the choice. `"onDelete" => "gone"` changes the highlighted
+choice (or, with `askOnDelete: false`, the one applied). Drafts are never
+asked about.
 Redirect old URLs with a rule there rather
 than with a page or a site action. See
 `vendor/lexislav/station0/docs/redirects.md`.

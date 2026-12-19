@@ -88,7 +88,7 @@ return [
     'site/content/pages/guide/redirects/redirects-404.webp' => '60c6ac89135508a62914c9c8ac4c80c6c5f13109',
     'site/content/pages/guide/redirects/redirects-rule-form.webp' => 'a7d191e894d01578d00b128b792e0ac7f88d00c8',
     'site/content/pages/guide/redirects/redirects-rules.webp' => '745390f5bb15d607d16a375a3282c0b5d1a432fd',
-    'site/content/pages/guide/redirects/topic.txt' => '69a45112ac10a209e32aa73587a0e3642ebb22eb',
+    'site/content/pages/guide/redirects/topic.txt' => '22fee09ae77ddb3aec1172648a50f74803cfeae8',
     'site/content/pages/guide/search/search-log.webp' => '8037351b13b9ab1d30750e230499107e4a123521',
     'site/content/pages/guide/search/topic.txt' => 'd9a5ef4db05d12fd4aebf1742d2d19ce39c0a485',
     'site/content/pages/guide/seo/seo-preview.webp' => 'b70d960444188583894b5c906b6aedea01f5a4a4',
