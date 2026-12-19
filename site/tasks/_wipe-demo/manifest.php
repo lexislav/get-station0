@@ -99,7 +99,7 @@ return [
     'site/content/pages/guide/tasks/tasks-run.webp' => 'dff13bd481c82ab327ef8a8c668b16ca24c9b985',
     'site/content/pages/guide/tasks/topic.txt' => 'cec60b278344bc466f26498da0a52d86cd3b0c76',
     'site/content/pages/guide/templates/topic.txt' => '763dc45f009d3d4c4fecba42659ae055c0cc2219',
-    'site/content/pages/guide/typography/topic.txt' => 'e2a2ced0fb1dbeff2a228e656c67853388dc9535',
+    'site/content/pages/guide/typography/topic.txt' => 'ac5dd002bf92264441325afe7ec824192efd5261',
     'site/content/pages/guide/users-and-roles/topic.txt' => 'f5aafd2ab50850d0b4aa1f53bdbe4029e707c814',
     'site/content/pages/guide/visibility/archived/page.txt' => 'f8e3006f6a4531a98a211fd4b06a554b4f806fbc',
     'site/content/pages/guide/visibility/draft/page.txt' => '35553d9240942cfe6acb4b672fa134c6ff75c629',

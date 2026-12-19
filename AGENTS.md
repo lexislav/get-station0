@@ -740,6 +740,11 @@ The analytics `ipHeader` option is deprecated.
   A lone word on a paragraph's last line depends on the screen width, so it
   is CSS, not a typography option: `body { text-wrap-style: pretty; }` in
   `site.css` (the longhand, so `white-space: nowrap` keeps working).
+  Text that must stay as typed (figures, part numbers) *(≥ 0.55)*:
+  `typography: false` on a `markdown` field (block schema, manifest, list
+  sub-field), `textBlock: { typography: false }` in a template manifest for
+  its text blocks, `{{ x|markdown(typography: false) }}` for one call
+  (collection fields: `|markdown(item, typography: false)`).
 - **Behind a proxy** *(≥ 0.37)* (shared hosting such as Forpsi / Wedos,
   Cloudflare, a load balancer): `"proxy" => ["trusted" => "auto"]` in
   `site/config.php` (private / loopback proxies; or a list of CIDRs, e.g.

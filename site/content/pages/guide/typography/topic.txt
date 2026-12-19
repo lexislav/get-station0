@@ -72,6 +72,25 @@ Summary: Typographic quotes, non-breaking spaces and dashes per language, on out
     Browsers without support simply wrap as before. Remove the line to turn
     it off, or put it on a narrower selector (`article p`) to limit it.
 
+    ## Keeping text as typed
+
+    Some text must not change: a table of figures, part numbers, code-like
+    labels outside backticks. Switch typography off just there *(station0
+    >= 0.55)* — the rest of the page is still typeset:
+
+    ```yaml
+    # site/templates/blocks/specs/schema.yaml — one field
+    fields:
+      figures: { type: markdown, label: Figures, typography: false }
+
+    # site/templates/pricelist.blocks.yaml — the text blocks of a template
+    textBlock: { typography: false }
+    ```
+
+    ```twig
+    {{ block.code|markdown(typography: false) }}
+    ```
+
     ## Only the output changes
 
     The stored content keeps exactly what the editor typed — no invisible
