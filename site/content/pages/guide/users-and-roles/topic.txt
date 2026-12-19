@@ -2,9 +2,9 @@ Title: Users and roles
 Template: topic
 Status: published
 Published: true
-Updated: 2026-12-12 10:40:00
+Updated: 2026-12-19 12:30:00
 Sort: 90
-Summary: Who can do what in the admin. Four fixed roles — admin, chief editor, editor, member — plus a few per-feature limits, including sections locked to higher roles.
+Summary: Who can do what in the admin. Five fixed roles — admin, chief editor, editor, contributor, member — a review step for contributors, plus a few per-feature limits, including sections locked to higher roles.
 ---
 
 - type: text
@@ -12,7 +12,7 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
     User accounts live in the SQLite database `writable/db.sqlite`, next to
     other runtime data (member sign-ins, rate limits, the 404 log of the
     redirects plugin) — never content. Back it up with `site/`. Every
-    account has one **role**. There are four,
+    account has one **role**. There are five,
     and they are fixed — a site can't define its own.
 
     | Role | Who it's for | Admin access |
@@ -20,32 +20,60 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
     | `admin` | the people who run the site | everything |
     | `chief-editor` | whoever leads the editorial team | content, the team's accounts, all redirects — not settings or admins *(station0 ≥ 0.25)* |
     | `editor` | people who write and maintain content | content, not accounts or settings |
+    | `contributor` | outside or junior authors | their own drafts, sent for review — never publishes *(station0 ≥ 0.52)* |
     | `member` | visitors of [members-only pages](/guide/members) | none — signs in at `/login` on the site |
 
-    The admin roles are a ladder — **admin ⊃ chief editor ⊃ editor**: whatever
+    The admin roles are a ladder — **admin ⊃ chief editor ⊃ editor ⊃
+    contributor**: whatever
     is open to editors (a task or a menu group with `roles: [editor]`) is
     open to chief editors too, and admins pass everything.
 
     ## What each role can do
 
-    | In the admin | admin | chief editor | editor | member |
-    |---|:-:|:-:|:-:|:-:|
-    | Pages: create, edit, move, delete | ✓ | ✓ ¹ | ✓ ¹ | — |
-    | Collections: create, edit, delete items | ✓ | ✓ ¹ | ✓ ¹ | — |
-    | Upload images and files | ✓ | ✓ | ✓ | — |
-    | Preview draft and scheduled pages on the site | ✓ | ✓ | ✓ | — |
-    | [Admin menu group](/guide/admin-menu-groups) tabs | all | per group ¹ | per group ¹ | — |
-    | [Tasks](/guide/tasks): run | all | those with `editor` or `chief-editor` in `roles` | those with `editor` in `roles` | — |
-    | [Redirects](/guide/redirects): exact rules | ✓ | ✓ | ✓ | — |
-    | Redirects: patterns, regexes, `force` rules; clear the 404 log | ✓ | ✓ | — | — |
-    | Clear the search log | ✓ | ✓ | — | — |
-    | **Users**: list, create, delete | ✓ | ✓ ² | — | — |
-    | **Settings** (site info, versions, templates, plugin settings, test e-mail) | ✓ | — | — | — |
-    | See members-only pages on the site | ✓ | ✓ | ✓ | ✓ |
+    | In the admin | admin | chief editor | editor | contributor | member |
+    |---|:-:|:-:|:-:|:-:|:-:|
+    | Pages, collection items: create | ✓ | ✓ ¹ | ✓ ¹ | drafts ¹ | — |
+    | Edit, delete | ✓ | ✓ ¹ | ✓ ¹ | own, not live ³ | — |
+    | Publish, schedule; return to the author | ✓ | ✓ ¹ | ✓ ¹ | — | — |
+    | Move and reorder pages | ✓ | ✓ ¹ | ✓ ¹ | — | — |
+    | Upload images and files | ✓ | ✓ | ✓ | into own drafts | — |
+    | Preview draft and scheduled pages on the site | ✓ | ✓ | ✓ | own | — |
+    | [Admin menu group](/guide/admin-menu-groups) tabs | all | per group ¹ | per group ¹ | per group ¹ | — |
+    | [Tasks](/guide/tasks): run | all | those with `editor` or `chief-editor` in `roles` | those with `editor` in `roles` | those with `contributor` | — |
+    | [Redirects](/guide/redirects): exact rules | ✓ | ✓ | ✓ | — | — |
+    | Redirects: patterns, regexes, `force` rules; clear the 404 log | ✓ | ✓ | — | — | — |
+    | Clear the search log | ✓ | ✓ | — | — | — |
+    | **Users**: list, create, delete | ✓ | ✓ ² | — | — | — |
+    | **Settings** (site info, versions, templates, plugin settings, test e-mail) | ✓ | — | — | — | — |
+    | See members-only pages on the site | ✓ | ✓ | ✓ | ✓ | ✓ |
 
     ¹ Unless the menu group, or the section's or collection's own `roles`, is limited to other roles.
-    ² Editors, chief editors and members only: a chief editor can't create
-    an admin, nor delete one.
+    ² Editors, chief editors, contributors and members only: a chief editor
+    can't create an admin, nor delete one.
+    ³ Entries the contributor created (`CreatedBy:`), while they are a draft
+    or in review in every language. Live content opens read-only; other
+    people's drafts are hidden.
+
+    ## Contributors and review *(station0 ≥ 0.52)*
+
+    A contributor writes, an editor publishes:
+
+    1. The contributor creates a page (say an article in [the blog](/blog))
+       and saves it with **Save draft** — there is no status or schedule
+       to pick.
+    2. **Submit for review** checks the required fields and sets
+       `Status: pending` (*In review*): still not on the site, like a draft.
+       Editors get an e-mail, and the entry appears under *Waiting for
+       review* on their dashboard (count next to *Dashboard* in the
+       sidebar).
+    3. An editor opens it, may change anything, and clicks **Publish** — or
+       **Return to author** with a note; the entry goes back to draft, the
+       contributor sees the note on the form and gets it by e-mail.
+
+    Changes to content that is already live stay with editors. A task can
+    react to `page.submitted`, `page.approved` and `page.returned` (and
+    `collection.item.…`). A site that sets its own `admin.roles` list must
+    add `contributor` to it.
 
     ## The per-feature limits
 
@@ -67,8 +95,9 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
       redirects broadly or overrides a live page needs an admin or a chief
       editor.
     - **Who may enter the admin at all** — `admin.roles` in
-      `site/config.php`, default `['admin', 'chief-editor', 'editor']`;
-      listing `editor` lets chief editors in too.
+      `site/config.php`, default `['admin', 'chief-editor', 'editor',
+      'contributor']`; listing `editor` lets chief editors in too, but not
+      contributors.
 
     ## What is *not* there
 
@@ -77,8 +106,9 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
     - **No per-person permissions.** Roles can lock a section *up* the
       ladder (chief editors only), but you can't give one editor "only the
       blog": every editor can edit, move or delete any page open to editors.
-    - **No approval workflow.** There is no "submit for review": an editor
-      can publish. `Status: draft` is a visibility setting, not a lock.
+    - **No approval between editors.** Review is for contributors: an
+      editor publishes directly, and a contributor can't propose a change to
+      a page that is already live.
     - **No custom roles**, and an account has exactly one role.
     - **No editing of an account** in the admin: you can create and delete
       users, not change their e-mail or role. To change a role, delete the
@@ -100,6 +130,7 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
       ```
       php vendor/bin/console user:create eva eva@example.com chief-editor
       php vendor/bin/console user:create ada ada@example.com editor
+      php vendor/bin/console user:create tom tom@example.com contributor
       php vendor/bin/console user:create jane jane@example.com member
       ```
 
@@ -127,4 +158,5 @@ Summary: Who can do what in the admin. Four fixed roles — admin, chief editor,
 
     Create an editor, sign in to [the admin](/admin) in a private window and
     compare: no *Users* and *Settings* tabs, no *📣 Marketing* tab, but all
-    pages in *Structure*. Members are in the [Members](/guide/members) topic.
+    pages in *Structure*. A contributor sees *My drafts* on the dashboard
+    and *Submit for review* instead of a status. Members are in the [Members](/guide/members) topic.

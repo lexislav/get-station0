@@ -880,18 +880,21 @@ Rendered page and block HTML is cached in `writable/cache/`. The cache is cleare
 
 ## Users & roles
 
-Four fixed roles; an account has exactly one:
+Five fixed roles; an account has exactly one:
 
 | Role | Can |
 |---|---|
 | `admin` | everything, including **Users** and **Settings** |
 | `chief-editor` | what an editor can, plus **Users** (editors, chief editors and members — never admins), every redirect rule and clearing the search log *(station0 ≥ 0.25)* |
 | `editor` | all pages, streams, collections and uploads (except those in groups or sections restricted by `roles`), tasks that list `editor`, exact redirect rules |
+| `contributor` | writes new pages and collection items as drafts and **submits them for review**; edits only its own entries that are not live; never publishes, reorders or sees other people's drafts *(station0 ≥ 0.52)* |
 | `member` | no admin access — signs in on the public site to see [members-only pages](#members-only-access) |
 
-The only finer controls are `roles` on [admin menu groups](#admin-menu-groups) (and `Roles:` on a page subtree or collection, *station0 ≥ 0.26*) and on [tasks](#site-tasks--hooks), and `admin.roles` in `site/config.php` (who may enter the admin, default `admin` + `chief-editor` + `editor`). The admin roles are a ladder — admin ⊃ chief editor ⊃ editor: anything open to `editor` (task / group `roles`, `admin.roles`) is open to the roles above it. Roles can lock a section *up* the ladder (e.g. chief editors only), but there are no per-person permissions and no approval workflow: an editor can publish, move or delete any page they may open.
+The only finer controls are `roles` on [admin menu groups](#admin-menu-groups) (and `Roles:` on a page subtree or collection, *station0 ≥ 0.26*) and on [tasks](#site-tasks--hooks), and `admin.roles` in `site/config.php` (who may enter the admin, default `admin` + `chief-editor` + `editor` + `contributor`; a list of your own must name `contributor`). The admin roles are a ladder — admin ⊃ chief editor ⊃ editor ⊃ contributor: anything open to `editor` (task / group `roles`, `admin.roles`) is open to the roles above it. Roles can lock a section *up* the ladder (e.g. chief editors only), but there are no per-person permissions: an editor can publish, move or delete any page they may open.
 
-Create users in the admin (*Users*, admins and chief editors) or with `php vendor/bin/console user:create <username> <email> [admin|chief-editor|editor|member]`. Accounts can be created and deleted, not edited. You can't delete your own account or the last admin. Password reset by e-mail needs working SMTP settings. Since station0 0.28 *Users* can mail an account a one-time link (*send link*: a password-reset link for admin accounts, a sign-in link for members), and the *New user* form can send an invitation instead of setting a password (the person chooses their own within 72 hours). The demo's `/guide/users-and-roles` page has the full permission table.
+**Review** *(station0 ≥ 0.52)*: a contributor's *Submit for review* sets `Status: pending` (in review, never live). Editors see it under *Waiting for review* on the dashboard (count in the sidebar) and by e-mail, and *Publish* it or *Return to author* with a note (the author gets an e-mail). Events `page.submitted`, `page.approved`, `page.returned` (+ `collection.item.…`) let a task react. Changes to live content still go through an editor. Reference: `vendor/lexislav/station0/docs/admin-access.md` → "Contributors and review".
+
+Create users in the admin (*Users*, admins and chief editors) or with `php vendor/bin/console user:create <username> <email> [admin|chief-editor|editor|contributor|member]`. Accounts can be created and deleted, not edited. You can't delete your own account or the last admin. Password reset by e-mail needs working SMTP settings. Since station0 0.28 *Users* can mail an account a one-time link (*send link*: a password-reset link for admin accounts, a sign-in link for members), and the *New user* form can send an invitation instead of setting a password (the person chooses their own within 72 hours). The demo's `/guide/users-and-roles` page has the full permission table.
 
 **Two-factor sign-in** *(station0 ≥ 0.41)*: on *Your profile* every admin account can turn on a code from an authenticator app (scan the QR code, save the six one-time recovery codes); the sign-in then asks for the code after the password. `ADMIN_REQUIRE_2FA=true` (or a list of roles, e.g. `admin,chief-editor`) in `.env` makes it mandatory — set it in production only, so local copies and staging keep it optional (`site/config.php` reads it into `"admin" => ["require2fa" => …]`). Someone who lost their phone and codes: *reset 2FA* on the *Users* screen or `php vendor/bin/console user:2fa-reset <username|email>`. Accounts with 2FA can't use the public member sign-in. *(station0 ≥ 0.42)* The secrets are stored encrypted with `TWO_FACTOR_KEY` from `.env`, else `writable/2fa.key` (generated on first use) — take the key along when moving the site and keep it apart from database backups; a lost key leaves only the recovery codes. Profiles can also make new recovery codes, the account owner gets an e-mail whenever 2FA is turned on or off, and a password change signs out other devices. *(station0 ≥ 0.44)* After the code, *Trust this device for 30 days* lets that browser sign the account in with the password only; a password change, turning 2FA off or a reset, and new recovery codes end it, and *Your profile* lists trusted browsers with *Forget* / *Forget all*. `"admin" => ["trustDays" => 30]` in `site/config.php` changes the days (0 = no such option). Reference: `vendor/lexislav/station0/docs/admin-access.md`.
 
@@ -1118,7 +1121,7 @@ A short name loads a plugin bundled with Station0. Plugins can add admin tabs, r
 Run from the project root:
 
 ```bash
-php vendor/bin/console user:create <username> <email> [admin|chief-editor|editor|member]   # role defaults to editor
+php vendor/bin/console user:create <username> <email> [admin|chief-editor|editor|contributor|member]   # role defaults to editor
 php vendor/bin/console user:reset-password <email>
 php vendor/bin/console user:2fa-reset <username|email>   # turn off someone's two-factor sign-in (station0 >= 0.41)
 php vendor/bin/console mail:test <email>   # send a test e-mail with the MAIL_* settings (station0 >= 0.36)
