@@ -812,7 +812,12 @@ the editor pick any number of options as chips in one field — no list rows,
 nothing to drag. The value is a list of option values (YAML list in the
 front matter), `required` / `min: N` count the picks when publishing, and
 relations (`referrers()`, `references` / `via`, **Used by**) and `where`
-match any of them. The blog's categories use it:
+match any of them. *(≥ 0.54)* The "+ Add…" field filters as you type
+(case and diacritics ignored — `cest` finds *Cestování*; option groups stay
+as headings): ↓ / ↑ move, Enter adds, Esc closes, Backspace in the empty
+field removes the last chip, and screen readers hear each change. In a
+collection's computed `title:` a multiple select fills in its values
+joined with ", ". The blog's categories use it:
 
 ```yaml
 categories:

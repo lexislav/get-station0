@@ -36,6 +36,7 @@ SHOTS = [
     ('editor-layout-add-block','editor-layout',     '/admin/pages/work/edit', {'do': 'add_block', 'clip': ['.builder-head', '#block-add-menu']}),
     ('editor-layout-person',   'editor-layout',     '/admin/collections/people/ada-novak/edit', {}),
     ('streams-records',        'streams',           '/admin/pages?view=streams&stream=%2Fblog', {}),
+    ('streams-categories-picker', 'streams',        '/admin/pages/blog/editing-basics/edit', {'do': 'chips', 'clip': ['fieldset.page-fields', '.chip-listbox']}),
     ('admin-menu-group',       'admin-menu-groups', '/admin/groups/catalog', {}),
     ('collections-list',       'collections',       '/admin/collections/people', {}),
     ('seo-preview',            'seo',               '/admin/pages/catalog/desk-lamp/edit#tab-seo', {'clip': ['#plugin-fields-seo-seo', '.seo-preview'], 'wait': 1.5}),
@@ -236,6 +237,12 @@ def act(cdp, what, site):
         # Enlarge on the first gallery row: the image + its _media.yaml defaults panel (≥ 0.49).
         cdp.js("(() => { const z = document.querySelector('.img-thumb-zoom'); z.scrollIntoView({block: 'center'}); z.click(); })()")
         time.sleep(0.8)
+    elif what == 'chips':
+        # Type-ahead picker of the article's categories (multiple select, ≥ 0.54): "be" typed.
+        cdp.js("(() => { const i = document.querySelector('.chip-select[data-multi-field=categories] .chip-input');"
+               " i.scrollIntoView({block: 'center'}); i.focus(); i.value = 'be';"
+               " i.dispatchEvent(new Event('input', {bubbles: true})); })()")
+        time.sleep(0.5)
     elif what == 'run_task':
         cdp.js("document.querySelector('form[action$=\"/run\"] button[type=submit]').click()")
         cdp.settle()

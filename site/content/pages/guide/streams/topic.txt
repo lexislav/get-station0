@@ -134,6 +134,13 @@ Demo: /blog
          - behind-the-scenes
        ```
 
+       The *+ Add…* field filters as you type *(station0 >= 0.54)*, accents
+       and case ignored: ↓ / ↑ and Enter add a category, Backspace in the
+       empty field removes the last one.
+
+       ![An article's Page details: the Categories field with the How-to chip and "be" typed into it, a list below offering Behind the scenes](streams-categories-picker.webp)
+       *Picking a category by typing.*
+
     3. **Templates** show and group them. The badges are a partial,
        `site/templates/partials/category-badges.twig` (in a subfolder, so the
        admin doesn't offer it as a page template):
