@@ -91,7 +91,7 @@ A page is `site/content/pages/<slug>/<template>.txt` (the homepage is
 
 ```
 Title: Our services            # required
-Status: published              # draft | published | archived
+Status: published              # draft | pending (≥ 0.52, in review) | published | archived
 PublishAt: 2026-06-01 09:00    # optional, scheduled until then (site timezone)
 ExpireAt: 2026-09-30 23:59     # optional, 410 Gone from then on
 PublishedAt: 2026-06-01        # optional, display / sort date
@@ -465,12 +465,26 @@ fields:
 
 ## Admin roles
 
-`admin` ⊃ `chief-editor` *(≥ 0.25)* ⊃ `editor`, plus `member` (public site
-only). A check for a role passes for the roles above it: `roles: [editor]`
+`admin` ⊃ `chief-editor` *(≥ 0.25)* ⊃ `editor` ⊃ `contributor` *(≥ 0.52)*,
+plus `member` (public site only). A check for a role passes for the roles above it: `roles: [editor]`
 on a task or menu group, plugin pages for `editor` and `admin.roles` also
 admit chief editors. A chief editor adds **Users** (never admins), every
 redirect rule and clearing the search log; settings stay with admins.
 `php vendor/bin/console user:create <user> <email> chief-editor`.
+
+Contributors *(≥ 0.52)* write but never publish: they create pages and
+collection items as drafts and **Submit for review** (`Status: pending` —
+in review, never live, like a draft); editors and above **Publish** or
+**Return to author** with a note, from *Waiting for review* on the
+dashboard (count in the sidebar) and an e-mail. A contributor edits only
+their own entries (`CreatedBy:` = account id, written on create; content
+without it is nobody's) while every language is draft / in review; live
+content is read-only to them, other people's drafts hidden, no
+reordering. `CreatedBy` / `ReviewNote` are reserved keys — don't name page
+fields so. Events `page.submitted|approved|returned` (+
+`collection.item.…`) for tasks. A site with its own `admin.roles` list
+must add `contributor`. See `vendor/lexislav/station0/docs/admin-access.md`
+→ "Contributors and review".
 
 Two-factor sign-in *(≥ 0.41)*: each admin account can add an
 authenticator-app code (TOTP) on its profile, with one-time recovery codes.
