@@ -700,6 +700,19 @@ requests a minute and 5 000 beacon views a day per network *(≥ 0.39)*. Behind 
 core `"proxy"` key (recipe below); the Traffic page warns when it's missing.
 The analytics `ipHeader` option is deprecated.
 
+Bundled: `"feed" => []` *(≥ 0.58)* — RSS 2.0 / Atom feeds: every live
+stream gets `<stream>/feed.xml` (per language under its prefix), `/feed.xml`
+the newest entries of all; entries are the anonymous view (live, listed, no
+members-only), newest first, with summary (`perex` / `summary` field, else
+the text's start) or `fullContent`, author, image enclosure. Autodiscovery
+`<link rel="alternate">` via `{{ head_tags() }}`, Twig `feeds(page)` (a
+compile error when the plugin is off — remove such loops with it), ETag /
+304, console `feed:list` / `feed:show`. A stream that also allows an
+overview template lists it too: name the feed instead —
+`"feeds" => [["source" => "/blog", "template" => "article"]]` (the demo).
+For a WordPress move, redirect `/feed` to the new feed with a rule. See
+`vendor/lexislav/station0/docs/feed.md`.
+
 ## Recipes
 
 - **New page type:** `site/templates/<t>.twig` (+ optional `<t>.blocks.yaml`
@@ -819,6 +832,7 @@ The analytics `ipHeader` option is deprecated.
 - `vendor/lexislav/station0/docs/redirects.md` — the redirect manager.
 - `vendor/lexislav/station0/docs/seo.md` — the SEO plugin.
 - `vendor/lexislav/station0/docs/analytics.md` — the analytics plugin, privacy-policy texts *(≥ 0.21)*.
+- `vendor/lexislav/station0/docs/feed.md` — RSS / Atom feeds *(≥ 0.58)*.
 - `vendor/lexislav/station0/docs/multilingual.md` — languages, translations, slugs.
 - `vendor/lexislav/station0/README.md` — library README (select options, thumbnails, access, actions in depth).
 - `vendor/lexislav/station0/CHANGELOG.md` — what each version added.

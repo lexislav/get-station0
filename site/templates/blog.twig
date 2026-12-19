@@ -45,6 +45,12 @@
         {% endfor %}
     </ul>
 
+    {# feeds(page) comes from the feed plugin (station0 >= 0.58, "feed" in
+       site/config.php) — remove this loop when you turn the plugin off. #}
+    {% for f in feeds(page) %}
+        <p class="muted feed-link"><a href="{{ f.url }}" type="{{ f.type }}">RSS feed</a> — follow the blog in a feed reader or a newsletter tool.</p>
+    {% endfor %}
+
     {% if articles.pageCount > 1 %}
         {% set base = url(page) ~ '?' ~ (category ? 'category=' ~ category.slug|url_encode ~ '&' : '') ~ 'page=' %}
         <nav class="pager">
