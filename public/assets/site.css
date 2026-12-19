@@ -63,6 +63,14 @@ a { color: var(--accent); }
 .video--1x1 video, .video--1x1 .video__frame { max-width: 480px; margin-inline: auto; }
 .video video { height: auto; }
 .video figcaption { font-size: .85rem; color: var(--muted); margin-top: .35rem; text-align: center; }
+/* Sizes as in the image block: `wide` and `full` step out of the text column
+   (centred, so 50% is its middle); full width = the body as a size container. */
+.video--wide, .video--full { position: relative; left: 50%; transform: translateX(-50%); }
+.video--wide { width: min(1040px, 100vw - 3rem); }
+body:has(.video--full) { container-type: inline-size; }
+.video--full { width: 100vw; width: 100cqi; }
+.video--full video, .video--full .video__frame { border-radius: 0; }
+.video--full figcaption { padding: 0 1.5rem; }
 
 /* ── Banners (collection-driven) ─────────────────────────────────────── */
 .site-banners { border-bottom: 1px solid var(--border); }

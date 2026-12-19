@@ -10,6 +10,10 @@
     like `si=` never reach the page. The iframe loads lazily.
   - Anything else → a plain link.
 
+  Size, as in the image block: `content` = the text column; `wide` (up to
+  1040px) and `full` (the whole window) step out of it — `.video--*` in
+  site.css mirrors `.image-block--*`.
+
   Public pages have no Content-Security-Policy, so the iframes need no
   configuration. `referrerpolicy` keeps the origin in the Referer header:
   YouTube refuses embeds that send none.
@@ -81,7 +85,8 @@
 {%- set bare = block.hide_controls ?? false %}
 
 {%- if kind %}
-<figure class="video{% if ratio and ratio != '16:9' %} video--{{ ratio|replace({':': 'x'}) }}{% endif %}">
+{%- set size = block.size|default('') in ['wide', 'full'] ? block.size : 'content' %}
+<figure class="video video--{{ size }}{% if ratio and ratio != '16:9' %} video--{{ ratio|replace({':': 'x'}) }}{% endif %}">
     {%- if kind == 'file' %}
         <video src="{{ file }}"
                {%- if block.poster %} poster="{{ block.poster|thumb(1440) }}"{% endif %}

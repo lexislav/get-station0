@@ -4,7 +4,7 @@
 // Demo files of get-station0 => sha1 (CRLF read as LF).
 
 return [
-    'public/assets/site.css' => '5071e108d45ee5bd04d4cf6c5a000fd41a1c1fbd',
+    'public/assets/site.css' => 'e444ef8d4d17f782805e82b01abbf83a836efdaf',
     'site/actions/contact.php' => '5fdf902e41380f0c83facc7299dbff34b9dd9c25',
     'site/content/_groups.yaml' => '83020c2e1aba7683060bf0036c430471edb74cd9',
     'site/content/_redirects.yaml' => 'e4ea255f9f704ff154640d4ef8122535603db658',
@@ -77,7 +77,7 @@ return [
     'site/content/pages/guide/media/topic.txt' => 'ebc690571d2a6a9f48de4ef0b8ab4a450c6b6c55',
     'site/content/pages/guide/members/topic.txt' => 'ad5c8be8178db7fd491a68fcac647bcafe6fb757',
     'site/content/pages/guide/multilingual/topic.txt' => '39194b6229f880c124733d08b7286a2acb420b1a',
-    'site/content/pages/guide/page-builder/topic.txt' => '7e584462acac5588ff098940fd4d68e84c1f5586',
+    'site/content/pages/guide/page-builder/topic.txt' => 'aaea9a2fb25e25a39e5286bd97b4411615278927',
     'site/content/pages/guide/page-fields/topic.txt' => '8fa5bad176ae9935b763de53a07a3068c23473ae',
     'site/content/pages/guide/pages/topic.txt' => '50445cc5499c47bb3238dfb8c44045be3dd33740',
     'site/content/pages/guide/plugins/plugins-settings.webp' => 'a9092cab6565a609f9e50420a235a3863e0eddc8',
@@ -118,7 +118,7 @@ return [
     'site/content/pages/members/page.txt' => '2e218769119dfb36aecc1d4581cbcd4bedf8877f',
     'site/content/pages/search/search.txt' => '627b512074dc28ba2eca9a11cc6be0674bec7745',
     'site/content/pages/studio/showcase.txt' => '355bbeb2a8f7583878721f00075e0b8770583124',
-    'site/content/pages/work/blocks.txt' => 'c1249a96d98a2813a30c567e481a422949589efb',
+    'site/content/pages/work/blocks.txt' => '4aa897c328337aaf5707aa515817b1f64553a374',
     'site/content/pages/work/four.jpg' => '83fc4fb2cf8d49235d63fed9bc22d0820fdb908e',
     'site/content/pages/work/one.jpg' => '8c2cb8ecc3077d70c0b8dda51440fd9b9e1938ae',
     'site/content/pages/work/three.jpg' => '929f2a2a7227ec92e69bb4b84c952e5dabee3057',

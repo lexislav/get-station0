@@ -165,6 +165,8 @@ Demo: /work
       `/media` answers Range requests, so visitors can seek.
     - *Automatic* aspect ratio = 16:9, Shorts 9:16, a file keeps its own;
       *Play muted in a loop* makes a background clip.
+    - *Size* — text width, wide or full width — works as in the image
+      block, so a video lines up with the pictures around it.
     - Any other link is shown as a plain link; the Markdown version of the
       page links to the video.
 
