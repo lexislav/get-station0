@@ -128,6 +128,12 @@ return function (
         // chunks of chunkSize (never above PHP's per-request limit) — the web
         // server must accept one (nginx client_max_body_size). See station0 docs/media.md.
         // "media" => ["maxImageSize" => "8MB", "maxSize" => "32MB", "chunkSize" => "8MB"],
+        // Shrink uploaded images (station0 >= 0.51, off by default): JPEG / PNG / WebP
+        // larger than the box are shrunk after the upload has answered, one at a
+        // time; same file name, format and mtime; failures keep the original. On
+        // without "maxImageSize" ⇒ the image upload cap is 20 MB. Existing files:
+        // php vendor/bin/console assets:shrink --dry-run. See station0 docs/media.md.
+        // "media" => ["shrink" => ["maxWidth" => 2560, "maxHeight" => 2560, "quality" => 85]],
 
         // Plugins (station0 >= 0.10, experimental) — optional features; a plugin
         // that is not listed is never loaded. Short name = bundled with station0,
