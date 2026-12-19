@@ -143,8 +143,39 @@ Demo: /work
     | `related` | `list` of `select`s filled from the page tree (`options_from: pages`) |
     | `shared` | embeds an item of the `shared-blocks` collection |
     | `faq` | `list` of question / answer rows; also FAQ structured data for search engines |
+    | `video` | `file` with its own `max_size` / `accept`, next to a plain link; an `info` hint |
 
     The [Page builder demo](/work) uses every one of them.
+
+    ## Video
+
+    The `video` block takes a **YouTube or Vimeo link** — any form an
+    editor copies: `watch?v=`, `youtu.be/…`, Shorts, embed links, Vimeo
+    pages and private Vimeo links with their hash — or an **uploaded file**
+    (.mp4 / .webm, up to 200 MB). Its template keeps only the video ID and
+    the start time (`?t=1m30s`) and builds the player itself:
+
+    - YouTube plays from `youtube-nocookie.com`, Vimeo with `dnt=1`; the
+      player loads only when it scrolls into view (`loading="lazy"`), and
+      tracking parameters of the pasted link (`si=…`) never reach the page.
+    - An uploaded file becomes a `<video>` with the poster image. Large
+      files go up in chunks, so PHP's upload limit doesn't cap them, and
+      `/media` answers Range requests, so visitors can seek.
+    - *Automatic* aspect ratio = 16:9, Shorts 9:16, a file keeps its own;
+      *Play muted in a loop* makes a background clip.
+    - Any other link is shown as a plain link; the Markdown version of the
+      page links to the video.
+
+    ```yaml
+    # site/templates/blocks/video/schema.yaml (part)
+    fields:
+      url:  { type: text, label: YouTube / Vimeo link }
+      file: { type: file, label: Video file, max_size: 200MB, accept: [mp4, webm] }
+      poster: { type: image, label: Poster image (for a file) }
+    ```
+
+    Public pages send no Content-Security-Policy, so the players need no
+    configuration.
 
 - type: callout
   tone: info

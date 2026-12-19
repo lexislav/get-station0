@@ -31,7 +31,9 @@ Sort: 20
   body: |-
     Above: a `gallery` block — a `number` field (4 columns) and a `list` of
     images uploaded into this page's folder. Below: three `callout` blocks,
-    showing a `select` (tone), a `color` (accent) and a `boolean` (compact).
+    showing a `select` (tone), a `color` (accent) and a `boolean` (compact),
+    then a `video` block with a YouTube link — played from
+    youtube-nocookie.com. The same block takes an uploaded .mp4 / .webm.
 - type: callout
   tone: info
   title: Info
@@ -46,6 +48,10 @@ Sort: 20
   title: Custom accent
   body: 'The `accent` colour field overrides the tone: `#db2777`.'
   accent: '#db2777'
+- type: video
+  url: https://www.youtube.com/watch?v=aqz-KE-bpKQ
+  title: Big Buck Bunny
+  caption: Big Buck Bunny © Blender Foundation, CC BY 3.0
 - type: quote
   text: |-
     Content is text files. Layout is Twig.

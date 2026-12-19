@@ -113,7 +113,7 @@ mysite/
 │       ├── blog.twig, article.twig, …
 │       └── blocks/         ← page-builder block types
 │           ├── text/, gallery/, callout/, quote/
-│           └── features/, person/, related/, shared/
+│           └── features/, person/, related/, shared/, video/
 ├── writable/               ← cache, sessions, logs, db.sqlite (created automatically)
 ├── vendor/                 ← Station0 core + dependencies
 └── .env                    ← environment settings
