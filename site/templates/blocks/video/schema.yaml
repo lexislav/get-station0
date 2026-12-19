@@ -1,0 +1,66 @@
+# Shows the `file` field type with its own `max_size` / `accept`
+# (station0 >= 0.29) next to a plain URL, and a `select` whose empty
+# value means "automatic".
+label: Video
+# Shown in the admin's "Add block" list and block header (station0 >= 0.16).
+icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>'
+fields:
+  howto:
+    type: info
+    label: A link or a file
+    text: |
+      Paste a **YouTube** or **Vimeo** link (any form: watch, share, Shorts,
+      embed — a start time like `?t=90` is kept), or upload a video file
+      (.mp4 / .webm). When both are filled, the file wins. Any other link
+      is shown as a plain link.
+  url:
+    type: text
+    label: YouTube / Vimeo link
+    width: 2/3
+  ratio:
+    type: select
+    label: Aspect ratio
+    width: 1/3
+    placeholder: Automatic
+    # Automatic = 16:9 for YouTube and Vimeo (9:16 for Shorts), the file's
+    # own shape for an uploaded video.
+    options:
+      '16:9': 16:9 (widescreen)
+      '4:3': 4:3
+      '1:1': 1:1 (square)
+      '9:16': 9:16 (vertical)
+      '21:9': 21:9 (cinema)
+    translate: false
+  file:
+    type: file
+    label: Video file
+    # Large files go up in chunks, so PHP's upload limit does not cap them
+    # (docs/media.md → "Large files: chunked uploads").
+    max_size: 200MB
+    accept: [mp4, webm]
+    width: 1/2
+    # translate: false (station0 >= 0.13): one file for every language.
+    translate: false
+  poster:
+    type: image
+    label: Poster image (for a file)
+    width: 1/2
+    translate: false
+  title:
+    type: text
+    label: Title (for screen readers)
+    width: 1/2
+  caption:
+    type: text
+    label: Caption
+    width: 1/2
+  autoplay:
+    type: boolean
+    label: Play muted in a loop (no sound, starts by itself)
+    width: 1/2
+    translate: false
+  hide_controls:
+    type: boolean
+    label: Hide the player controls
+    width: 1/2
+    translate: false

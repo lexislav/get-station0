@@ -1,0 +1,122 @@
+{#
+  Video: an uploaded file, a YouTube / Vimeo link, or any other link.
+
+  - File (`block.file`, a /media URL; /media answers Range requests, so the
+    browser can seek) or a link straight to an .mp4 / .webm file → <video>.
+  - YouTube (watch?v=, youtu.be/, /shorts/, /embed/, /live/) → an iframe on
+    youtube-nocookie.com; Vimeo (vimeo.com/<id>[/<hash>], player.vimeo.com)
+    → an iframe with dnt=1. Only the video ID (and the start time / Vimeo
+    privacy hash) is taken from the pasted link, so tracking parameters
+    like `si=` never reach the page. The iframe loads lazily.
+  - Anything else → a plain link.
+
+  Public pages have no Content-Security-Policy, so the iframes need no
+  configuration. `referrerpolicy` keeps the origin in the Referer header:
+  YouTube refuses embeds that send none.
+#}
+{%- set url = block.url|default('')|trim %}
+{%- set file = block.file|default('') %}
+{%- set ratio = block.ratio|default('') %}
+{%- set label = block.title|default('') ?: block.caption|default('') %}
+
+{# Pick the link apart: host, path segments, query parameters. #}
+{%- set kind = '' %}
+{%- set id = '' %}
+{%- set hash = '' %}
+{%- if not file and url %}
+    {%- set rest = url|split('#')|first|replace({'https://': '', 'http://': ''}) %}
+    {%- set host = rest|split('/')|first|split('?')|first|lower %}
+    {%- set host = host starts with 'www.' or host starts with 'm.' ? host|split('.', 2)|last : host %}
+    {%- set segments = rest|split('?')|first|split('/')|slice(1) %}
+    {%- set params = {} %}
+    {%- for pair in (rest|split('?', 2)[1] ?? '')|split('&') %}
+        {%- set kv = pair|split('=', 2) %}
+        {%- if kv[0] != '' %}{% set params = params|merge({(kv[0]): kv[1] ?? ''}) %}{% endif %}
+    {%- endfor %}
+
+    {%- if host in ['youtube.com', 'youtube-nocookie.com', 'music.youtube.com'] %}
+        {%- set id = (segments[0] ?? '') in ['shorts', 'embed', 'live', 'v'] ? (segments[1] ?? '') : (params.v ?? '') %}
+        {%- set shorts = (segments[0] ?? '') == 'shorts' %}
+    {%- elseif host == 'youtu.be' %}
+        {%- set id = segments[0] ?? '' %}
+    {%- elseif host in ['vimeo.com', 'player.vimeo.com'] %}
+        {# vimeo.com/123, /123/<hash>, /channels/x/123, player.vimeo.com/video/123?h=<hash> #}
+        {%- for s in segments %}
+            {%- if not id and s matches '/^\\d+$/' %}
+                {%- set id = s %}
+                {%- set hash = params.h ?? (segments[loop.index] ?? '') %}
+            {%- endif %}
+        {%- endfor %}
+        {%- set kind = id ? 'vimeo' : '' %}
+    {%- elseif url|split('?')|first|lower matches '/\\.(mp4|m4v|webm|mov)$/' %}
+        {%- set kind = 'file' %}
+        {%- set file = url %}
+    {%- endif %}
+
+    {%- if host in ['youtube.com', 'youtube-nocookie.com', 'music.youtube.com', 'youtu.be'] and id matches '/^[A-Za-z0-9_-]{11}$/' %}
+        {%- set kind = 'youtube' %}
+        {# Start time: ?t=90, ?t=1m30s, ?start=90 → seconds. #}
+        {%- set t = params.t ?? params.start ?? '' %}
+        {%- set start = 0 %}
+        {%- set num = '' %}
+        {%- for ch in t|split('') %}
+            {%- if ch matches '/\\d/' %}
+                {%- set num = num ~ ch %}
+            {%- else %}
+                {%- set start = start + (num ?: 0) * (ch == 'h' ? 3600 : (ch == 'm' ? 60 : 1)) %}
+                {%- set num = '' %}
+            {%- endif %}
+        {%- endfor %}
+        {%- set start = start + (num ?: 0) %}
+    {%- endif %}
+{%- endif %}
+{%- set kind = file ? 'file' : kind %}
+
+{# Aspect ratio: the editor's choice, else 16:9 (9:16 for Shorts); a file keeps its own. #}
+{%- if not ratio and kind in ['youtube', 'vimeo'] %}
+    {%- set ratio = (shorts ?? false) ? '9:16' : '16:9' %}
+{%- endif %}
+{%- set ratioCss = ratio ? ratio|replace({':': ' / '}) : '' %}
+{%- set ambient = block.autoplay ?? false %}
+{%- set bare = block.hide_controls ?? false %}
+
+{%- if kind %}
+<figure class="video{% if ratio and ratio != '16:9' %} video--{{ ratio|replace({':': 'x'}) }}{% endif %}">
+    {%- if kind == 'file' %}
+        <video src="{{ file }}"
+               {%- if block.poster %} poster="{{ block.poster|thumb(1440) }}"{% endif %}
+               {%- if not bare %} controls{% endif %}
+               {%- if ambient %} autoplay muted loop{% endif %}
+               {%- if ratioCss %} style="aspect-ratio: {{ ratioCss }}"{% endif %}
+               {%- if label %} aria-label="{{ label }}"{% endif %}
+               preload="metadata" playsinline>
+            <a href="{{ file }}">{{ label ?: 'Download the video' }}</a>
+        </video>
+    {%- else %}
+        {%- if kind == 'youtube' %}
+            {%- set q = {rel: 0} %}
+            {%- set q = start ? q|merge({start: start}) : q %}
+            {%- set q = ambient ? q|merge({autoplay: 1, mute: 1, loop: 1, playlist: id, playsinline: 1}) : q %}
+            {%- set q = bare ? q|merge({controls: 0}) : q %}
+            {%- set src = 'https://www.youtube-nocookie.com/embed/' ~ id ~ '?' ~ q|url_encode %}
+        {%- else %}
+            {%- set q = {dnt: 1} %}
+            {%- set q = hash and hash matches '/^[0-9a-f]+$/' ? q|merge({h: hash}) : q %}
+            {%- set q = ambient ? q|merge({autoplay: 1, muted: 1, loop: 1}) : q %}
+            {%- set q = bare ? q|merge({controls: 0}) : q %}
+            {%- set src = 'https://player.vimeo.com/video/' ~ id ~ '?' ~ q|url_encode %}
+        {%- endif %}
+        <div class="video__frame" style="aspect-ratio: {{ ratioCss }}">
+            <iframe src="{{ src }}"
+                    title="{{ label ?: (kind == 'youtube' ? 'YouTube video' : 'Vimeo video') }}"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    {%- endif %}
+    {%- if block.caption %}<figcaption>{{ block.caption }}</figcaption>{% endif %}
+</figure>
+{%- elseif url %}
+<p class="video video--link"><a href="{{ url }}">{{ label ?: url }}</a></p>
+{%- endif %}

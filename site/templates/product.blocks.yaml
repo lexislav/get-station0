@@ -74,5 +74,5 @@ fields:
         template: product
         option_label: "{title} — {price} €"
         sort_by: title
-allowedBlocks: [text, gallery, callout, quote]
+allowedBlocks: [text, image, gallery, callout, quote]
 defaultBlocks: [text]

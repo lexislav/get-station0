@@ -1,0 +1,36 @@
+{#
+  One image (block type `image`). `block.src` is a /media/… URL; the browser
+  picks a thumbnail from `srcset` by the slot `sizes` describes:
+    content — the 720px column (672px inside its padding)
+    wide    — up to 1040px, wider than the text
+    full    — the whole window
+  Thumbnails never upscale, so a small file stays its own size.
+
+  Image defaults (station0 >= 0.49): `block.src|image_meta(block)` = the
+  block's own alt / caption, or — where it leaves one empty — the file's
+  defaults from `_media.yaml` next to it, plus its title and copyright.
+  `image_info()` gives the pixel size for width / height (no layout shift).
+#}
+{% if block.src %}
+    {% set size = block.size in ['wide', 'full'] ? block.size : 'content' %}
+    {% set meta = block.src|image_meta(block) %}
+    {% set info = image_info(block.src) %}
+    {% set sizes = {
+        content: '(min-width: 720px) 672px, calc(100vw - 3rem)',
+        wide: '(min-width: 1088px) 1040px, calc(100vw - 3rem)',
+        full: '100vw',
+    } %}
+    <figure class="image-block image-block--{{ size }}">
+        {% if block.link %}<a href="{{ url(block.link) }}">{% endif %}
+        <img src="{{ block.src|thumb(1200) }}"
+             srcset="{{ block.src|thumb_srcset([480, 800, 1200, 1600, 2400]) }}"
+             sizes="{{ sizes[size] }}"
+             {% if info.width ?? false %}width="{{ info.width }}" height="{{ info.height }}"{% endif %}
+             alt="{{ meta.alt }}"{% if meta.title %} title="{{ meta.title }}"{% endif %}
+             loading="lazy" decoding="async">
+        {% if block.link %}</a>{% endif %}
+        {% if meta.caption or meta.copyright %}
+            <figcaption>{{ meta.caption }}{% if meta.copyright %} <small class="image-block__credit">© {{ meta.copyright }}</small>{% endif %}</figcaption>
+        {% endif %}
+    </figure>
+{% endif %}

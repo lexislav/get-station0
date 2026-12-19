@@ -1,0 +1,9 @@
+{# Markdown version (seo plugin, station0 >= 0.15.2): a link to the video —
+   the uploaded file, or the YouTube / Vimeo page as the editor pasted it. #}
+{% set target = block.file|default('') ?: block.url|default('')|trim %}
+{% if target %}
+[▶ {{ block.title|default('') ?: block.caption|default('') ?: 'Video' }}]({{ target }})
+{% if block.caption and block.title %}
+*{{ block.caption }}*
+{% endif %}
+{% endif %}
