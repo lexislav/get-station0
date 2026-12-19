@@ -32,5 +32,5 @@ fields:
 # newest first, so they can); the list never writes anything.
 list:
   columns: [title, categories, publishedAt, author, status]
-allowedBlocks: [text, quote, gallery, video, callout, related]
+allowedBlocks: [text, quote, image, video, gallery, callout, related]
 defaultBlocks: [text]

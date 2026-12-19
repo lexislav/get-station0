@@ -20,6 +20,13 @@ const KEEP = [
     'site/templates/page.twig',
     'site/templates/blocks/text/schema.yaml',
     'site/templates/blocks/text/template.twig',
+    // The image and video blocks stay too: the editor's "split the text
+    // block and insert" menu needs more than text. Their CSS is in blank/.
+    'site/templates/blocks/image/schema.yaml',
+    'site/templates/blocks/image/template.twig',
+    'site/templates/blocks/video/schema.yaml',
+    'site/templates/blocks/video/template.twig',
+    'site/templates/blocks/video/markdown.twig',
     'public/assets/admin.css',
 ];
 

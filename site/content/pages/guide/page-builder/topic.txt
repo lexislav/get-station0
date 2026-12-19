@@ -78,9 +78,10 @@ Demo: /work
     ## Images in text blocks
 
     A text block has **no image button** (station0 ≥ 0.43.1), and an image
-    dropped or pasted into it is left out. Put pictures in a **gallery**
-    block, or in an `image` field like the desk lamp's *Hero image* — they
-    have alt text, captions and sizes of their own. Images a text block
+    dropped or pasted into it is left out. Put a picture in an **image**
+    block, several in a **gallery** block, or use an `image` field like the
+    desk lamp's *Hero image* — they have alt text, captions and sizes of
+    their own. Images a text block
     already holds, like the ones on these guide pages, are still shown.
 
     To let editors put images into text blocks again, turn it on for a
@@ -136,6 +137,7 @@ Demo: /work
     |---|---|
     | `text` | `textarea` with Markdown — rendered by Station0 itself |
     | `gallery` | `number`, `list` with an `image` sub-field (multi-upload), a `required` sub-field (`alt`); the `paste:` target |
+    | `image` | one `image` field (`required`), a `select` for its size; alt text and caption fall back to the file's defaults (`image_meta`) |
     | `callout` | `select` with fixed options, `color`, `boolean`; rich text (`markdown`) |
     | `quote` | `image` — stored as a filename, rendered as a thumbnail |
     | `features` | `list` of rows with several sub-fields |
@@ -189,5 +191,5 @@ Demo: /work
     defaultBlocks: [text]                            # inserted into new pages
     ```
 
-    Here `topic` pages may use seven block types, `product` pages four, and the
+    Here `topic` pages may use eight block types, `product` pages five, and the
     `contact` template switches the builder off with `blocks: false`.

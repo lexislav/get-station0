@@ -80,7 +80,7 @@ php vendor/bin/console task:run wipe-demo --dry_run
 php vendor/bin/console task:run wipe-demo --confirm=WIPE --remove_tool
 ```
 
-It removes the demo pages, collections, block types (all but `text`), page
+It removes the demo pages, collections, block types (all but `text`, `image` and `video`), page
 templates, the contact action, the demo task `log-blog-saves`, the redirect
 rules and menu groups, the `demo-stats` task; empties the traffic statistics
 (`writable/analytics.sqlite`) and the 404 log (seeded or not — they describe
@@ -112,8 +112,8 @@ mysite/
 │       ├── page.twig       ← one file per page template
 │       ├── blog.twig, article.twig, …
 │       └── blocks/         ← page-builder block types
-│           ├── text/, gallery/, callout/, quote/
-│           └── features/, person/, related/, shared/, video/
+│           ├── text/, image/, video/, gallery/, callout/, quote/
+│           └── features/, person/, related/, shared/
 ├── writable/               ← cache, sessions, logs, db.sqlite (created automatically)
 ├── vendor/                 ← Station0 core + dependencies
 └── .env                    ← environment settings
@@ -415,7 +415,7 @@ Details:
 
 ### Images in text blocks
 
-Since station0 0.43.1 the `text` block's editor has **no image button**: an image file dropped or pasted into it is ignored, and a paste from Word leaves images out with a notice. Pictures go in a **gallery block** or an `image` field (like the desk lamp's *Hero image*), which have alt text, captions and sizes. Images a text block already holds keep rendering.
+Since station0 0.43.1 the `text` block's editor has **no image button**: an image file dropped or pasted into it is ignored, and a paste from Word leaves images out with a notice. Pictures go in an **image block**, a **gallery block** or an `image` field (like the desk lamp's *Hero image*), which have alt text, captions and sizes. Images a text block already holds keep rendering.
 
 To offer images in text blocks again — button, upload, drop and paste — set it per template in the manifest, or for the whole site in `site/config.php` (a template's setting wins):
 

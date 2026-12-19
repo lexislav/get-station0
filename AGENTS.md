@@ -71,7 +71,8 @@ its `/guide` topic too.
 `site/tasks/_wipe-demo/manifest.php`; changed demo files are kept unless
 `--force`, added files are never touched), empties the traffic statistics and
 the 404 log, and resets `layout.twig`, the error
-pages and `site.css` from `site/tasks/_wipe-demo/blank/`. Don't run it unless
+pages and `site.css` from `site/tasks/_wipe-demo/blank/`; the `text`, `image`
+and `video` block types stay (`KEEP` in `build-manifest.php`). Don't run it unless
 the user asks — it can't be undone. `STATION0_BLANK=1 composer create-project …`
 starts blank. **Demo statistics:** a demo install runs the `demo-stats` task
 once (`site/tasks/demo-stats.php`, code in `_demo-stats/seed.php`): two years
@@ -259,7 +260,7 @@ textBlock: { images: true }      # image button in text blocks (≥ 0.43.1; defa
 
 Text blocks have **no image button** by default *(≥ 0.43.1)*: dropped or
 pasted image files are ignored, stored images still render. Put pictures in
-a gallery block or an `image` field; `textBlock: { images: true }` turns the
+an image or gallery block or an `image` field; `textBlock: { images: true }` turns the
 button back on per template, `"textBlock" => ["images" => true]` in
 `site/config.php` for the whole site (the template wins).
 `textBlock: { format, tools }` *(≥ 0.48)* chooses the text block's buttons
