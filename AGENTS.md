@@ -492,6 +492,14 @@ fields so. Events `page.submitted|approved|returned` (+
 must add `contributor`. See `vendor/lexislav/station0/docs/admin-access.md`
 → "Contributors and review".
 
+Pending revisions *(≥ 0.57)*: a contributor's save of their own **live**
+entry is stored as a proposal next to it — `<content file>.pending.txt`
+(`page.pending.en.txt`, `item.pending.txt` …) — and the live file stays
+as it is until an editor publishes it from the form's diff card (or
+returns / discards it). Proposal files are never content files: the
+index, search, relations, sitemap and `/media` skip them. Don't create or
+edit them by hand, and don't name a template `pending`.
+
 Two-factor sign-in *(≥ 0.41)*: each admin account can add an
 authenticator-app code (TOTP) on its profile, with one-time recovery codes.
 `ADMIN_REQUIRE_2FA=true` (or roles: `admin,chief-editor`) in the production

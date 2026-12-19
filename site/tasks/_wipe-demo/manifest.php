@@ -100,7 +100,7 @@ return [
     'site/content/pages/guide/tasks/topic.txt' => 'cec60b278344bc466f26498da0a52d86cd3b0c76',
     'site/content/pages/guide/templates/topic.txt' => '763dc45f009d3d4c4fecba42659ae055c0cc2219',
     'site/content/pages/guide/typography/topic.txt' => 'ac5dd002bf92264441325afe7ec824192efd5261',
-    'site/content/pages/guide/users-and-roles/topic.txt' => 'f5aafd2ab50850d0b4aa1f53bdbe4029e707c814',
+    'site/content/pages/guide/users-and-roles/topic.txt' => '9b8e0cd488b32f47b4c28465e3924311eea4b35e',
     'site/content/pages/guide/visibility/archived/page.txt' => 'f8e3006f6a4531a98a211fd4b06a554b4f806fbc',
     'site/content/pages/guide/visibility/draft/page.txt' => '35553d9240942cfe6acb4b672fa134c6ff75c629',
     'site/content/pages/guide/visibility/expired/page.txt' => '736a991837d217b0169c14d19f11a59b7aa2df43',
