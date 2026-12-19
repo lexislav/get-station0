@@ -1,0 +1,42 @@
+# One image with alt text, caption, an optional link and a size. For several
+# photos side by side use the gallery block.
+label: Image
+# Shown in the admin's "Add block" list and block header (station0 >= 0.16).
+icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-4.5-4.5L7 19"/></svg>'
+# No `paste: images` here: "Split into blocks" uses one target per site (the
+# first block type in the palette that declares one), and the gallery keeps a
+# run of pasted photos together in one block. Swap it over if your editors
+# would rather get one image block per photo.
+fields:
+  src:
+    type: image
+    label: Image
+    # station0 >= 0.19: a published page needs one.
+    required: true
+    # One file for every language; translations change only the texts.
+    translate: false
+  alt:
+    type: text
+    label: Alt text
+    width: 1/2
+    # Left empty, it falls back to the file's default from `_media.yaml`
+    # (station0 >= 0.49), which the admin also fills in from the Enlarge view.
+    required: true
+  caption:
+    type: text
+    label: Caption
+    width: 1/2
+  link:
+    type: text
+    label: Link (optional, a path or https://…)
+    width: 2/3
+  size:
+    type: select
+    label: Size
+    width: 1/3
+    default: content
+    translate: false
+    options:
+      content: Text width
+      wide: Wide
+      full: Full width

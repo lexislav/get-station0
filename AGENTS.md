@@ -259,7 +259,7 @@ textBlock: { images: true }      # image button in text blocks (≥ 0.43.1; defa
 
 Text blocks have **no image button** by default *(≥ 0.43.1)*: dropped or
 pasted image files are ignored, stored images still render. Put pictures in
-a gallery block or an `image` field; `textBlock: { images: true }` turns the
+an image or gallery block or an `image` field; `textBlock: { images: true }` turns the
 button back on per template, `"textBlock" => ["images" => true]` in
 `site/config.php` for the whole site (the template wins).
 `textBlock: { format, tools }` *(≥ 0.48)* chooses the text block's buttons
