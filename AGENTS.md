@@ -302,7 +302,7 @@ and task `params`:
 | `markdown` | HTML (rich text) | *(≥ 0.33)* edited like a `text` block (ToastUI; one editor, headings from a text style menu Paragraph / Heading 2–4 *(≥ 0.45.1)*); stored as Markdown; `{{ fields.x }}` prints HTML (own `<p>` — wrap in a `<div>`), `fields.x.markdown` = source, `fields.x.text` = plain text, empty = `''`; any page field (perex, intro) — demo `article` perex, `product` story; `format: inline \| basic \| full` *(≥ 0.43)*: toolbar + rendered HTML (`inline` = bold, italic, strike, inline code *(≥ 0.43.1)*, link; `basic` + lists, quote; disallowed Markdown renders as text, source unchanged); `tools: [bold, italic, link]` *(≥ 0.48)* keeps only those buttons of the format (never widens it; names `heading` `bold` `italic` `strike` `code` `quote` `ul` `ol` `task` `indent` `outdent` `table` `link` `codeblock` `hr` `image`), render and paste follow; no image button unless `images: true` (full only) *(≥ 0.43)* — pictures go in an `image` field / gallery block; stored images still render; collections: `item.extra.x\|markdown(item)` (`\|markdown(item, 'inline')`); in list rows the same editor *(≥ 0.44.2; before a plain textarea)*, built when the row is clicked |
 | `number` | number | `min`, `max`, `step` (decimals allowed by default) |
 | `boolean` | `true` / `false` | |
-| `select` | stored value | `options` or `options_from` (below), `placeholder`; `multiple: true` *(≥ 0.23)* = pick several (chips), value = list of values, `required` / `min: N` count them |
+| `select` | stored value | `options` or `options_from` (below), `placeholder`; `multiple: true` *(≥ 0.23)* = pick several (chips; the "+ Add…" field filters as you type, case and diacritics ignored *(≥ 0.54)*), value = list of values, `required` / `min: N` count them; in a collection's computed `title:` the values joined with ", " *(≥ 0.54)* |
 | `color` | `#rrggbb` | |
 | `image` | `/media/…` URL (stored: bare filename) | `max_size: 20MB`, `accept: [jpg, png]` *(≥ 0.29)*; admin: drop zone, preview with size / pixel dimensions, enlarge (lightbox, ← / → in galleries) *(≥ 0.46)*; per-file defaults in `_media.yaml`, Twig `image_meta()` *(≥ 0.49)*; `shrink: false \| true \| {maxWidth: …}` *(≥ 0.51)* |
 | `file` | `/media/…` URL | `max_size: 45MB`, `accept: [mp4, webm]` *(≥ 0.29)*; collections take `file` too |
@@ -345,6 +345,8 @@ match any value. Demo: the blog's `categories`. A `list` whose item has one
 `select` (rows) is for picks that carry more fields or a meaningful order.
 Switching a field to `multiple: true` keeps stored content (a single value
 or one-select rows are read as values); update the templates to iterate values.
+The picker filters as you type *(≥ 0.54)*: `cest` finds *Cestování*; ↓ / ↑,
+Enter adds, Esc closes, Backspace in the empty field removes the last chip.
 
 ## Collections (headless content)
 

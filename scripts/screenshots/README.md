@@ -60,6 +60,7 @@ options). Options: `clip` (CSS selectors; the shot is their bounding box),
 | `editor-layout-add-block.webp` | editor-layout | `/admin/pages/work/edit` | header *Add block* opened, clipped to `.builder-head` + menu |
 | `editor-layout-person.webp` | editor-layout | `/admin/collections/people/ada-novak/edit` | — |
 | `streams-records.webp` | streams | `/admin/pages?view=streams&stream=%2Fblog` | — |
+| `streams-categories-picker.webp` | streams | `/admin/pages/blog/editing-basics/edit` | "be" typed into the Categories picker (≥ 0.54), clip `fieldset.page-fields` + `.chip-listbox` |
 | `admin-menu-group.webp` | admin-menu-groups | `/admin/groups/catalog` | — |
 | `collections-list.webp` | collections | `/admin/collections/people` | — |
 | `seo-preview.webp` | seo | desk lamp `#tab-seo` | clip Search & sharing + preview |
