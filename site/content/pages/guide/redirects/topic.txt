@@ -27,6 +27,12 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     files follow too. The page's edit form gets a *Redirects* panel listing
     the old URLs that lead to it.
 
+    Delete a published page, and the admin asks what its address should
+    do: *Redirect to the parent* (a 301 for the page and everything below
+    it), *Answer 410 Gone* or *Keep as 404*. It says how many rules lead to
+    the page; those follow your choice, so no link ends in a chain or a
+    dead end. Drafts are deleted without the question.
+
     ## Rules
 
     `site/content/_redirects.yaml` — try each link:
