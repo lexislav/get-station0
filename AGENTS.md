@@ -109,6 +109,10 @@ Subtitle: any extra key        # → page.extra.subtitle
 Body: Markdown, or a YAML list of blocks.
 ```
 
+- Deleting a page deletes its folder with everything in it — translations,
+  files and **every sub-page** *(≥ 0.56; before, sub-pages stayed on disk,
+  unreachable)*; the admin's confirm says how many go. Leftovers of older
+  deletes: `php vendor/bin/console pages:orphans`, then `--delete`.
 - Not live (draft, scheduled, expired, archived, or under a hidden parent) →
   404, or 410 for archived / expired. Signed-in editors see a preview with a
   bar. Full rules: `vendor/lexislav/station0/docs/visibility.md`.
