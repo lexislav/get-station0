@@ -176,5 +176,34 @@ Demo: /blog
     [scheduled for 2030](/blog/coming-soon), and lists contain live pages
     only.
 
+    ## RSS / Atom feed *(station0 ≥ 0.58)*
+
+    The bundled **feed** plugin publishes a stream as a feed for feed
+    readers, aggregators and the RSS campaigns of newsletter tools
+    (Ecomail, Mailchimp). This site turns it on for the blog's articles:
+
+    ```php
+    // site/config.php
+    'plugins' => [
+        'feed' => ['feeds' => [['source' => '/blog', 'template' => 'article']]],
+    ],
+    ```
+
+    - [/blog/feed.xml](/blog/feed.xml) lists the newest 20 live articles,
+      with summary (the perex), author, date and image; drafts, scheduled
+      and members-only pages never appear — the [scheduled
+      article](/blog/coming-soon) joins on its date. `/feed.xml` lists the
+      newest entries of all feeds.
+    - Without `feeds` every stream gets `<stream>/feed.xml`. Here the list
+      names `template: article`, so the [Categories](/blog/categories)
+      overview page is not an entry.
+    - Every page of the blog and the home page announce it in `<head>`
+      (`<link rel="alternate" type="application/rss+xml">`, through
+      `{{ head_tags() }}`); `feeds(page)` gives the template a visible
+      link, as at the bottom of the [Blog](/blog).
+    - `'format' => 'atom'` for Atom, `'fullContent' => true` for the whole
+      text (also under *Settings → Plugins → feed*); on a multilingual site
+      each language has its own (`/en/news/feed.xml`).
+
     This site has three streams: the [Blog](/blog) (articles), the
     [Catalog](/catalog) (products) and this [Guide](/guide) (topics).

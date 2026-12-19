@@ -46,6 +46,8 @@ Summary: Optional features you switch on in site/config.php — bundled with Sta
     section to the page form and answers `/sitemap.xml` and `/robots.txt`.
     The third bundled plugin, [analytics](/guide/analytics), counts visitors
     without cookies: a *Traffic* screen, a dashboard widget and a page panel.
+    The fourth, **feed** *(station0 ≥ 0.58)*, publishes streams as RSS / Atom
+    feeds — see [Streams](/guide/streams).
 
     ## Keep `head_tags()` in your layout
 

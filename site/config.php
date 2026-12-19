@@ -206,6 +206,16 @@ return function (
             // | "both" (server count + script for time on page). Add the privacy
             // policy text from station0 docs/analytics.md. See /guide/analytics.
             "analytics" => [],
+            // Feeds (station0 >= 0.58): RSS 2.0 / Atom for feed readers and RSS
+            // newsletter campaigns (Ecomail, Mailchimp). Without "feeds" every
+            // stream gets <stream>/feed.xml; here only the blog's articles
+            // (/blog/feed.xml, /en/… per language) plus /feed.xml. Pages announce
+            // them through head_tags(); Twig feeds(page) for a visible link.
+            // Options: "format" => "atom", "limit" => 20, "fullContent" => true …
+            // See /guide/streams and station0 docs/feed.md.
+            "feed" => [
+                "feeds" => [["source" => "/blog", "template" => "article"]],
+            ],
             // \Acme\Station0Sitemap\Plugin::class => [],
         ],
 
