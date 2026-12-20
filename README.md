@@ -304,6 +304,8 @@ fields:
 
 **Adding a block type:** create the directory with both files. It appears in the admin's "+ Add block" bar immediately — and in the *Insert block* menu of every text block (station0 ≥ 0.59), which splits the text at the cursor and puts the block between the two halves. Image values are stored as bare file names and arrive in `template.twig` as full `/media/…` URLs.
 
+**Blocks side by side** *(station0 ≥ 0.60)*: the core **Layout** block (`type: columns`) holds two to four columns of ordinary blocks — a photo beside text, three boxes in a row. A template offers it when its manifest lists `columns` in `allowedBlocks` (`columns: {allowedBlocks: […], layouts: […]}` narrows the columns); Station0 prints only the markup (`.columns.columns--1-2` › `.columns__col`) and this skeleton's `public/assets/site.css` lays it out — replace either with `site/templates/blocks/columns/template.twig` and your own CSS (Bootstrap: `col-md-{{ col.span12 }}`). Image templates ask for column-wide thumbnails with `block_sizes()`; `columns: false` keeps the image's *Size* out of a column. See [/guide/page-builder](/guide/page-builder) and `vendor/lexislav/station0/README.md` → "Layout block".
+
 All field types are listed in the [field types reference](#field-types-reference).
 
 ---

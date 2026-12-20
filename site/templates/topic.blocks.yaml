@@ -6,5 +6,8 @@ fields:
   demo:
     type: text
     label: Live demo (URL path)
-allowedBlocks: [text, callout, features, related, quote, image, gallery, faq]
+allowedBlocks: [text, columns, callout, features, related, quote, image, gallery, faq]
+# Layout block (station0 >= 0.60): what its columns take, and its layouts.
+columns:
+  allowedBlocks: [text, callout, quote, image, gallery]
 defaultBlocks: [text]

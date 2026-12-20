@@ -245,6 +245,35 @@ alt, caption}`). Remote images of a paste can be imported from the notice
 (SSRF-guarded server download; `'admin' => ['pasteImport' => false]` turns
 it off).
 
+**Layout block** *(≥ 0.60)*: the core block `columns` puts blocks side by
+side (layouts `1-1`, `1-2`, `2-1`, `1-1-1`, `1-1-1-1`; one level, no
+layout in a layout). Offered only when the manifest's `allowedBlocks` lists
+`columns`; `columns: {allowedBlocks: [...], layouts: [...]}` narrows what a
+column takes. Body:
+
+```yaml
+- type: columns
+  layout: 1-2
+  stack: reverse        # optional, 2 columns: column 2 first on phones
+  columns:
+    - blocks: [{type: image, src: photo.jpg, alt: Photo}]
+    - blocks: [{type: text, body: Beside the photo.}]
+```
+
+The core prints bare markup (`.columns.columns--1-2` > `.columns__col`) and
+**no CSS** — the layout is `site.css` (rules "Layout block"); a
+`site/templates/blocks/columns/template.twig` of your own replaces the
+markup (`columns[].html|raw`, `.span12`, `.fraction`, `.empty`,
+`block.layout`, `block.stack`). Inside a column a block's template gets
+`container` (`layout`, `column`, `count`, `fraction`; `null` at top level).
+Images: `sizes="{{ block_sizes({content: '…', wide: '…'}, 'content') }}"`
+gives the column's width there (config `"blocks" => ["contentWidth" =>
+1040, "gap" => 32, "stackBelow" => 720]` — keep it equal to `site.css`);
+`columns: false` on a field (the image / video `size`) hides it in a column
+and drops its value there. A nested block of a type the manifest doesn't
+allow in columns is kept in the file and not rendered. Demo:
+`/guide/page-builder`, `topic.blocks.yaml`.
+
 ## Template manifest (`<template>.blocks.yaml`)
 
 All keys optional:
@@ -258,6 +287,7 @@ blocks: false      # no builder at all (form-style page)
 allowedBlocks: [text, gallery]   # palette, in this order
 defaultBlocks: [gallery]         # pre-inserted into NEW pages (must be allowed)
 textBlock: { images: true }      # image button in text blocks (≥ 0.43.1; default off)
+columns: { allowedBlocks: [text, image] }   # Layout block's columns (≥ 0.60; needs `columns` in allowedBlocks)
 # textBlock: { format: basic, tools: [heading, bold, italic, link, quote, ul, ol] }  # its buttons (≥ 0.48)
 ```
 

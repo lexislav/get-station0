@@ -80,6 +80,11 @@ return function (
         // vendor/lexislav/station0/docs/typography.md.
         "typography" => "en",
 
+        // Layout block (station0 >= 0.60): the widths image `sizes` are
+        // computed from in a column (block_sizes()). Keep them equal to the
+        // ".columns" rules in public/assets/site.css; these are the defaults.
+        // "blocks" => ["contentWidth" => 1040, "gap" => 32, "stackBelow" => 720, "edge" => 48],
+
         // Admin editor preferences (station0 >= 0.7).
         // blockCollapse: 'remember' (default) | 'expanded' | 'collapsed' —
         // initial collapse state of block editors on the page edit screen.

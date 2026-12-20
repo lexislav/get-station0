@@ -6,6 +6,10 @@
     full    — the whole window
   Thumbnails never upscale, so a small file stays its own size.
 
+  In a Layout block's column (station0 >= 0.60) `block_sizes()` returns the
+  column's width instead (config `blocks`, in step with site.css), and
+  `size` is not offered there (`columns: false` in schema.yaml).
+
   Image defaults (station0 >= 0.49): `block.src|image_meta(block)` = the
   block's own alt / caption, or — where it leaves one empty — the file's
   defaults from `_media.yaml` next to it, plus its title and copyright.
@@ -24,7 +28,7 @@
         {% if block.link %}<a href="{{ url(block.link) }}">{% endif %}
         <img src="{{ block.src|thumb(1200) }}"
              srcset="{{ block.src|thumb_srcset([480, 800, 1200, 1600, 2400]) }}"
-             sizes="{{ sizes[size] }}"
+             sizes="{{ block_sizes(sizes, 'content') }}"
              {% if info.width ?? false %}width="{{ info.width }}" height="{{ info.height }}"{% endif %}
              alt="{{ meta.alt }}"{% if meta.title %} title="{{ meta.title }}"{% endif %}
              loading="lazy" decoding="async">

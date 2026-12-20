@@ -107,6 +107,62 @@ Demo: /work
     yourself — and images that still live on another website can be
     imported from the notice.
 
+    ## Blocks side by side: Layout
+
+    The **Layout** block (station0 ≥ 0.60) puts blocks next to each other —
+    a photo beside its text, three boxes in a row. Pick it from **Add
+    block**, choose the columns (1 : 1, 1 : 2, 2 : 1, three or four equal)
+    and fill each column with **Add to column** or by dragging blocks in.
+    A block in a column is the same block as on the page: ← / → move it to
+    the neighbouring column. Switching to fewer columns moves the blocks of
+    the dropped ones into the last column; removing the layout asks whether
+    to keep its blocks on the page. On phones the columns stack — *On mobile
+    first* chooses which comes first. Like this:
+
+- type: columns
+  layout: 1-2
+  columns:
+    - blocks:
+        - type: image
+          src: lake.jpg
+          alt: Blue gradient
+          caption: An image block in the narrow column
+    - blocks:
+        - type: text
+          body: |
+            ### Text beside a photo
+
+            The wide column of 1 : 2 is as wide as the text of the page,
+            so the paragraph reads like the rest of it. The image asks for
+            a thumbnail as wide as its column (`block_sizes()`), and its
+            *Size* is not offered in a column.
+        - type: quote
+          text: A column holds any blocks the template allows there.
+
+- type: text
+  body: |
+    In the admin the same layout looks like this — each column a list of
+    ordinary blocks, edited in place:
+
+    ![The Layout block in the page form: the layout picker, two columns with an image, a text and a quote block](page-builder-layout.webp)
+
+    A template offers the Layout block when its manifest lists `columns`:
+
+    ```yaml
+    # site/templates/topic.blocks.yaml
+    allowedBlocks: [text, columns, callout, quote, image, gallery]
+    columns:                                  # optional
+      allowedBlocks: [text, callout, quote, image, gallery]   # what a column takes
+      layouts: [1-1, 1-2, 2-1]                # which layouts are offered
+    ```
+
+    Station0 prints only the markup (`.columns.columns--1-2`, one
+    `.columns__col` per column); this site's `site.css` lays it out. A
+    template of your own, `site/templates/blocks/columns/template.twig`,
+    can print any grid — Bootstrap's `col-md-{{ col.span12 }}`, for
+    example. Inside a column a block's template gets `container` (layout,
+    column, fraction), so it may render differently there.
+
     ## Block types
 
     Each type is a folder in `site/templates/blocks/`:
