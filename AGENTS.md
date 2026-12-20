@@ -57,8 +57,7 @@ The demo content explains itself — every page describes the feature it uses,
 and `/guide` (a stream of `topic` pages) covers them in order. Live demos:
 `/` (Markdown), `/guide/admin` (a tour of the admin), `/guide/editor-layout` (tabs, right
 column, widths), `/guide/visibility/*` (every visibility state), `/work` (the page
-builder: one block of most types — `faq` is on `/guide/seo`, the Layout block on
-`/guide/page-builder`), `/catalog` (page fields, `Group: Catalog`), `/blog` (a stream
+builder: one block of each type, the Layout block included), `/catalog` (page fields, `Group: Catalog`), `/blog` (a stream
 of `article` pages with categories), `/studio` (collections, `Group: Marketing`), `/members`
 (`Access: members`, `login.twig`), `/contact` (the `contact` site action),
 `/search` (`search.twig`, the header search box), `/blog` paging and

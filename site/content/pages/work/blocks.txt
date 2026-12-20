@@ -7,10 +7,10 @@ Sort: 20
     # Page builder
 
     This page is a **list of blocks** — one of each block type this site
-    has but `faq` (on [SEO](/guide/seo)) and the Layout block, which only
-    appears where a template lists `columns` (see
-    [Page builder](/guide/page-builder)). It uses the `blocks` template,
-    which allows every other block type.
+    has, the Layout block included. It uses the `blocks` template, whose
+    manifest lists every block type and `columns` (the Layout block is
+    offered only where a template lists it — see
+    [Page builder](/guide/page-builder)).
     Open it in the admin to see the form behind each block, or read
     [Page builder](/guide/page-builder) in the Guide.
 
@@ -67,6 +67,22 @@ Sort: 20
   title: Big Buck Bunny
   size: wide
   caption: Big Buck Bunny © Blender Foundation, CC BY 3.0
+- type: columns
+  layout: 1-1
+  columns:
+    - blocks:
+        - type: text
+          body: |-
+            ### Blocks side by side
+
+            A `columns` block (the Layout block) — built into Station0, no
+            schema of its own. Layouts `1-1`, `1-2`, `2-1`, `1-1-1` and
+            `1-1-1-1`; on phones the columns stack.
+    - blocks:
+        - type: callout
+          tone: tip
+          title: Any block in a column
+          body: 'Each column is a list of ordinary blocks. The template''s manifest can narrow which types a column takes (`columns: {allowedBlocks}`).'
 - type: quote
   text: |-
     Content is text files. Layout is Twig.
@@ -88,6 +104,17 @@ Sort: 20
       title: Page fields
       text: Typed fields per template.
       link: /guide/page-fields
+- type: faq
+  heading: Questions — a faq block
+  items:
+    - question: What does the faq block store?
+      answer: |-
+        A heading and a `list` of rows, each a question (`text`) and an
+        answer (`textarea`, printed through `|markdown`).
+    - question: Why would I use it instead of headings?
+      answer: |-
+        With the seo plugin a page with this block also gets FAQPage
+        structured data (JSON-LD) — see [SEO](/guide/seo).
 - type: person
   person: ben-okafor
   note: A person block — a select filled from the people collection.
