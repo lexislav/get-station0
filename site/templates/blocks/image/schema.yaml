@@ -36,6 +36,8 @@ fields:
     width: 1/3
     default: content
     translate: false
+    # Not in a Layout column (station0 >= 0.60): there the column sets the width.
+    columns: false
     options:
       content: Text width
       wide: Wide

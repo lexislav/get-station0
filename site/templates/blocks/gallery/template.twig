@@ -3,6 +3,8 @@
   it opens the original. The cells are 200px tall with `object-fit: cover`;
   `sizes` tells the browser how wide one cell is inside the 720px container
   (1rem gaps), so it picks the smallest thumbnail that still looks sharp.
+  In a Layout block's column (station0 >= 0.60, `container`) the cells share
+  the column's width: 1040px wide layouts with 32px gaps, as in site.css.
 
   Image defaults (station0 >= 0.49): `image.src|image_meta(image)` = the
   row's own alt / caption, or — where the row leaves one empty — the file's
@@ -10,7 +12,8 @@
   view), plus its title and copyright.
 #}
 {% set cols = block.columns|default(3) %}
-{% set slot = ((672 - (cols - 1) * 16) / cols)|round %}
+{% set width = container ? (1040 - 32 * (container.count - 1)) * container.fraction : 672 %}
+{% set slot = ((width - (cols - 1) * 16) / cols)|round %}
 <div class="gallery gallery--cols-{{ cols }}">
     {% for image in block.images | default([]) %}
         {% set meta = image.src|image_meta(image) %}

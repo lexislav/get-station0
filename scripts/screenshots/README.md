@@ -58,6 +58,7 @@ options). Options: `clip` (CSS selectors; the shot is their bounding box),
 | `editor-layout-product.webp` | editor-layout | `/admin/pages/catalog/desk-lamp/edit` | — |
 | `editor-layout-details.webp` | editor-layout | same `#tab-details` | — |
 | `editor-layout-add-block.webp` | editor-layout | `/admin/pages/work/edit` | header *Add block* opened, clipped to `.builder-head` + menu |
+| `page-builder-layout.webp` | page-builder | `/admin/pages/guide/page-builder/edit` | clip `.block-item.is-layout` |
 | `editor-layout-person.webp` | editor-layout | `/admin/collections/people/ada-novak/edit` | — |
 | `streams-records.webp` | streams | `/admin/pages?view=streams&stream=%2Fblog` | — |
 | `streams-categories-picker.webp` | streams | `/admin/pages/blog/editing-basics/edit` | "be" typed into the Categories picker (≥ 0.54), clip `fieldset.page-fields` + `.chip-listbox` |

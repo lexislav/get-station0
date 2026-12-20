@@ -34,6 +34,7 @@ SHOTS = [
     ('editor-layout-product',  'editor-layout',     '/admin/pages/catalog/desk-lamp/edit', {}),
     ('editor-layout-details',  'editor-layout',     '/admin/pages/catalog/desk-lamp/edit#tab-details', {}),
     ('editor-layout-add-block','editor-layout',     '/admin/pages/work/edit', {'do': 'add_block', 'clip': ['.builder-head', '#block-add-menu']}),
+    ('page-builder-layout',    'page-builder',      '/admin/pages/guide/page-builder/edit', {'clip': ['.block-item.is-layout']}),
     ('editor-layout-person',   'editor-layout',     '/admin/collections/people/ada-novak/edit', {}),
     ('streams-records',        'streams',           '/admin/pages?view=streams&stream=%2Fblog', {}),
     ('streams-categories-picker', 'streams',        '/admin/pages/blog/editing-basics/edit', {'do': 'chips', 'clip': ['fieldset.page-fields', '.chip-listbox']}),
