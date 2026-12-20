@@ -18,11 +18,13 @@ Demo: /admin
     The sidebar shows the site's `name` from `site/config.php` (with an
     *Open site* link), a search box (⌘K, below) and three parts:
 
-    - **Content** — the dashboard, *Pages* (the whole tree), *Streams*, one
+    - **Content** — the dashboard (with *Waiting for review* for editors
+      and *My drafts* for contributors, and a count next to *Dashboard*,
+      *≥ 0.52*), *Pages* (the whole tree), *Streams*, one
       entry per [admin menu group](/guide/admin-menu-groups), and the
       collections that have no group, marked *no URL*;
-    - **Tools** — plugin screens (Redirects, Search log …), *Tasks*, and for
-      admins *Users* and *Site Settings*;
+    - **Tools** — plugin screens (Redirects, Search log …), *Tasks*, *Users*
+      for admins and chief editors, and *Site Settings* for admins;
     - at the bottom, **you**: your role and sign-out. Click your name for
       the profile.
 
@@ -64,6 +66,14 @@ Demo: /admin
       see [Visibility](/guide/visibility)), *Address & template* (slug and
       template), any fields the template puts there, the page's **Files**,
       **Used by** and *Delete page*.
+    - On a wide monitor the admin uses the room *(≥ 0.60)*: on a 1920 px
+      screen the editor is about 1140 px wide and the right column 340 px,
+      while text in the editors and textareas still wraps at a readable
+      line.
+    - Text blocks take clean pastes from Word and Google Docs, split a
+      pasted article into blocks and *Insert block* at the cursor — see
+      [Page builder](/guide/page-builder). Image fields are drop zones with
+      a preview, *Replace*, *Enlarge* and *Remove* — see [Media](/guide/media).
 
     ![The Files card listing datasheet.pdf, detail.jpg and hero.jpg with sizes and an Upload button, and the Used by card listing the Oak chair page](admin-files-used-by.webp)
     *Files and Used by in the right column of the desk lamp.*
@@ -126,12 +136,18 @@ Demo: /admin
     system, the default), *Dark* or *Light*. The choice is stored with your
     account, so it follows you to another computer, and the page arrives
     already in the right theme — no flash of white.
+
+    The profile also turns on **two-factor sign-in** *(≥ 0.41)*: a code
+    from an authenticator app, with one-time recovery codes, and *Trust
+    this device for 30 days* *(≥ 0.44)* with a list of trusted browsers to
+    forget. See [Users and roles](/guide/users-and-roles).
 - type: callout
   tone: info
   title: Who sees what
   body: |
-    Editors see the content screens; *Users*, *Site Settings* and most
-    plugin settings are for admins. Collections and menu groups can be
+    Editors see the content screens; *Users* is for admins and chief
+    editors (a chief editor never manages admin accounts); *Site Settings*
+    and most plugin settings are for admins only. Collections and menu groups can be
     limited to roles. The full table is in [Users and roles](/guide/users-and-roles).
 - type: related
   heading: Related

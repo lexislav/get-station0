@@ -56,8 +56,9 @@ plugin keeps its statistics in `writable/analytics.sqlite`.
 The demo content explains itself — every page describes the feature it uses,
 and `/guide` (a stream of `topic` pages) covers them in order. Live demos:
 `/` (Markdown), `/guide/admin` (a tour of the admin), `/guide/editor-layout` (tabs, right
-column, widths), `/guide/visibility/*` (every visibility state), `/work` (one
-block of each type), `/catalog` (page fields, `Group: Catalog`), `/blog` (a stream
+column, widths), `/guide/visibility/*` (every visibility state), `/work` (the page
+builder: one block of most types — `faq` is on `/guide/seo`, the Layout block on
+`/guide/page-builder`), `/catalog` (page fields, `Group: Catalog`), `/blog` (a stream
 of `article` pages with categories), `/studio` (collections, `Group: Marketing`), `/members`
 (`Access: members`, `login.twig`), `/contact` (the `contact` site action),
 `/search` (`search.twig`, the header search box), `/blog` paging and
@@ -171,7 +172,11 @@ A new `site/templates/<name>.twig` appears in the admin's Template dropdown.
 | `render_collection_item(item)` | Item body as HTML |
 | `src\|thumb(w, h = 0, fit = 'contain')` | Resized image URL (`fit: 'cover'` crops); never upscales |
 | `src\|thumb_srcset([400, 800])` | `srcset` string |
-| `text\|markdown(page = current)` | Markdown → HTML like a text block (page-local images, thumbnails) *(≥ 0.10.3)*; alias `markdown_to_html` |
+| `text\|markdown(page = current)` | Markdown → HTML like a text block (page-local images, thumbnails) *(≥ 0.10.3)*; alias `markdown_to_html`; `\|markdown(base, format, tools)` limits the formatting *(≥ 0.43 / 0.48)*, `\|markdown(typography: false)` skips the site's typography *(≥ 0.55)* |
+| `image_meta(src, own)` / `src\|image_meta(own)` | A file's `alt`, `title`, `caption`, `copyright` from `_media.yaml` in the current language; non-empty values of `own` (e.g. the gallery row) win *(≥ 0.49)* |
+| `image_info(src)` | `{size, sizeLabel, width, height}` of a `/media/…` image (`null` for anything else; an SVG has no width / height) *(≥ 0.46)* |
+| `block_sizes({content: '…', wide: '…'}, 'content')` | A `sizes` attribute for the block's size — or its column's width inside a Layout block *(≥ 0.60)* |
+| `feeds(page)` | The feeds that list the page (`feed` plugin only — a compile error when it is off) *(≥ 0.58)* |
 | `action_state('name')` | Flash / state of a site action — read **once** per render |
 | `t('key', {name: …}, 'fallback')` | Site string from `site/lang/<lang>.yaml`; falls back to the default language, the third argument, the key *(≥ 0.11)* |
 | `url(page)` / `url('/path')` | Public URL in the current language *(≥ 0.11)* — use for **every** internal link, never `page.urlPath` |
@@ -642,6 +647,9 @@ link fields go through `url()` too *(≥ 0.11.1)*: external URLs, `/media`,
   `alt` / `caption`). Keep block order equal across languages.
 - `"languageDetect" => true` *(≥ 0.13)*: `/` → 302 to the best
   `Accept-Language` match (not for clicks from the site itself).
+- Translation tabs in the admin have **Show original** *(≥ 0.44.3)*: each
+  translatable input shows the default-language value under it, read-only
+  (blocks paired by position and type, list rows by index).
 
 ## Plugins *(≥ 0.10, experimental)*
 
@@ -867,6 +875,13 @@ For a WordPress move, redirect `/feed` to the new feed with a rule. See
 - `vendor/lexislav/station0/docs/analytics.md` — the analytics plugin, privacy-policy texts *(≥ 0.21)*.
 - `vendor/lexislav/station0/docs/feed.md` — RSS / Atom feeds *(≥ 0.58)*.
 - `vendor/lexislav/station0/docs/multilingual.md` — languages, translations, slugs.
+- `vendor/lexislav/station0/docs/media.md` — uploads, limits, the image field, shrinking, `_media.yaml`.
+- `vendor/lexislav/station0/docs/admin-access.md` — roles, contributors and review, two-factor sign-in, trusted devices.
+- `vendor/lexislav/station0/docs/content-query.md` — `pages()`, `where`, facets, relations.
+- `vendor/lexislav/station0/docs/search.md` — full-text search, the search log.
+- `vendor/lexislav/station0/docs/required-fields.md` — `required` / `min` and `fields:check`.
+- `vendor/lexislav/station0/docs/editor-paste.md` — clean paste, paste as blocks, importing remote images.
+- `vendor/lexislav/station0/docs/typography.md` — typography rules and opting out.
 - `vendor/lexislav/station0/README.md` — library README (select options, thumbnails, access, actions in depth).
 - `vendor/lexislav/station0/CHANGELOG.md` — what each version added.
 - `vendor/lexislav/station0/CLAUDE.md` — core internals; only needed when a

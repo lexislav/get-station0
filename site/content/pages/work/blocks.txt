@@ -7,11 +7,15 @@ Sort: 20
     # Page builder
 
     This page is a **list of blocks** — one of each block type this site
-    has. It uses the `blocks` template, which allows every block type.
+    has but `faq` (on [SEO](/guide/seo)) and the Layout block, which only
+    appears where a template lists `columns` (see
+    [Page builder](/guide/page-builder)). It uses the `blocks` template,
+    which allows every other block type.
     Open it in the admin to see the form behind each block, or read
     [Page builder](/guide/page-builder) in the Guide.
 
-    This first one is a `text` block: Markdown in a textarea.
+    This first one is a `text` block: Markdown, written in a WYSIWYG /
+    Markdown editor.
 - type: gallery
   columns: 4
   images:

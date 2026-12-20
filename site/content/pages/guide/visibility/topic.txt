@@ -4,7 +4,7 @@ Status: published
 Published: true
 Updated: 2026-12-08 19:42:38
 Sort: 20
-Summary: Draft, published or archived; scheduled from and until a date; listed, hidden from menus or reachable by link only.
+Summary: Draft, in review, published or archived; scheduled from and until a date; listed, hidden from menus or reachable by link only.
 ---
 
 - type: text
@@ -14,6 +14,9 @@ Summary: Draft, published or archived; scheduled from and until a date; listed, 
     **Publication** — is it live?
 
     - `Status: draft` — not public. Answers **404**.
+    - `Status: pending` — submitted by a contributor for review *(≥ 0.52)*;
+      like a draft: not public, **404**, dates ignored. See
+      [Users and roles](/guide/users-and-roles).
     - `Status: published` — live, unless a date says otherwise:
       - `PublishAt` in the future → *scheduled*, **404** until then;
       - `ExpireAt` in the past → *expired*, **410 Gone**.

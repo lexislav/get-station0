@@ -167,7 +167,15 @@ Summary: Who can do what in the admin. Five fixed roles — admin, chief editor,
       codes). `ADMIN_REQUIRE_2FA=true` (or `admin,chief-editor`) in the
       production `.env` makes it mandatory there; local copies stay optional. Lost phone and
       codes: *reset 2FA* in *Users*, or
-      `php vendor/bin/console user:2fa-reset ada`.
+      `php vendor/bin/console user:2fa-reset ada`. The secrets are stored
+      encrypted with `TWO_FACTOR_KEY` from `.env`, else
+      `writable/2fa.key` — move the key with the site *(≥ 0.42)*. The
+      profile makes new recovery codes, the owner gets an e-mail whenever
+      2FA changes, and a password change signs out other devices. After
+      the code, *Trust this device for 30 days* lets that browser in with
+      the password only (`"admin" => ["trustDays" => 30]`, 0 = off); the
+      profile lists trusted browsers with *Forget* *(≥ 0.44)*. Reference:
+      `vendor/lexislav/station0/docs/admin-access.md`.
     - **Safety nets:** you can't delete your own account, nor the last
       admin. Deleting a member ends their sign-ins on the next request.
 

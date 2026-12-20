@@ -11,13 +11,15 @@ Summary: Optional features you switch on in site/config.php — bundled with Sta
   body: |
     A **plugin** is a feature that not every site needs. It is off until
     `site/config.php` lists it, and an unlisted plugin is never loaded — no
-    classes, routes, admin tabs or database tables. This site enables the
-    two bundled ones:
+    classes, routes, admin tabs or database tables. This site enables all
+    four bundled ones:
 
     ```php
     'plugins' => [
         'redirects' => [],  // bundled with Station0
         'seo' => [ … ],     // bundled, station0 >= 0.15
+        'analytics' => [],  // bundled, station0 >= 0.21
+        'feed' => [ … ],    // bundled, station0 >= 0.58
         // from a Composer package:
         // \Acme\Station0Sitemap\Plugin::class => [],
     ],
