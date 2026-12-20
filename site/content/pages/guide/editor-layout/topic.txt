@@ -102,7 +102,7 @@ Demo: /catalog/desk-lamp
     `icon: "🖼️"` works as well. Every block type of this demo has an SVG icon.
 
     ![The Content blocks header with its block count, reordering hint and Add block button, and the open list of block types, each with its icon](editor-layout-add-block.webp)
-    *The Add block list with the demo's block icons (the picture predates the image and video blocks).*
+    *The Add block list with the demo's eleven block types and their icons.*
 
     ## Collections
 
