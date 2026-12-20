@@ -112,8 +112,8 @@ mysite/
 │       ├── page.twig       ← one file per page template
 │       ├── blog.twig, article.twig, …
 │       └── blocks/         ← page-builder block types
-│           ├── text/, image/, video/, gallery/, callout/, quote/
-│           └── features/, person/, related/, shared/
+│           ├── text/, image/, video/, gallery/, callout/, quote/, faq/
+│           └── features/, person/, related/, shared/   (the Layout block `columns` is built in)
 ├── writable/               ← cache, sessions, logs, db.sqlite (created automatically)
 ├── vendor/                 ← Station0 core + dependencies
 └── .env                    ← environment settings
@@ -129,18 +129,18 @@ built with, and **`/guide`** walks through all of them in order.
 | `/guide/admin` | `topic` | A tour of the admin: sidebar, page tree, page editor and its right column (page files, Used by), edit conflicts, ⌘K, profile and dark mode |
 | `/guide/editor-layout` | `topic` | Arranging the edit form: `tabs:`, `section: meta`, `width:`, `type: info`, block `icon:` |
 | `/guide/visibility/…` | `page` | Draft, scheduled, expired, archived, unlisted, nav-hidden pages, `Cascade: false` |
-| `/guide/media` | `topic` | Page-local images, `thumb` / `thumb_srcset`, Markdown images |
+| `/guide/media` | `topic` | Page-local images, `thumb` / `thumb_srcset`, Markdown images, the image field, shrinking uploads, alt / caption / copyright per file (`_media.yaml`, `image_meta()`) |
 | `/guide/plugins` | `topic` | Turning plugins on, `head_tags()`, plugin fields, plugin settings in the admin, `plugins:list` |
 | `/guide/seo` | `topic` | The SEO plugin: head tags, page fields and previews, sitemap, robots.txt / AI policy, IndexNow |
 | `/guide/multilingual` | `topic` | Translations, `translate: false`, translated slugs, `t()`, per-language redirects |
-| `/work` | `blocks` | The page builder — one block of every type |
+| `/work` | `blocks` | The page builder — one block of most types (`faq` is on `/guide/seo`; the Layout block, which a template must list as `columns`, on `/guide/page-builder`) |
 | `/catalog`, `/catalog/…` | `catalog`, `product` | **Page fields** of every type, an arranged editor (tabs, right column, widths, an info box), a stream, `Group: Catalog` |
 | `/blog`, `/blog/…` | `blog`, `article` | A **stream**; `PublishedAt`, `Author`, a perex field, a scheduled article, **categories** (`blog-categories` collection, `/blog/categories`) |
 | `/studio` | `showcase` | Content pulled from **collections** (`people`, `shared-blocks`, `categories`) |
 | `/members` | `page` | `Access: members` — sign-in at `/login` (`login.twig`) |
 | `/contact` | `contact` | A **site action** form (`site/actions/contact.php`), `blocks: false` |
 
-**The admin** (`/admin`) edits the same files. Beyond the page tree and the edit forms it has **⌘K / Ctrl+K** quick search over every page and item (drafts and all languages included), a **Files** card in the page editor's right column (upload, copy a file's bare name), a **Used by** card on pages and items that others point at, a guard against **edit conflicts** (a save over someone else's newer change is refused, with *Overwrite* or *Reload*), and a **profile** page (your name at the bottom of the sidebar) with password change and **Appearance: System / Dark / Light**. `/guide/admin` is the tour.
+**The admin** (`/admin`) edits the same files. Beyond the page tree and the edit forms it has a *Waiting for review* queue on the dashboard for editors (*station0 ≥ 0.52*), **⌘K / Ctrl+K** quick search over every page and item (drafts and all languages included), a **Files** card in the page editor's right column (upload, copy a file's bare name), a **Used by** card on pages and items that others point at, a guard against **edit conflicts** (a save over someone else's newer change is refused, with *Overwrite* or *Reload*), and a **profile** page (your name at the bottom of the sidebar) with password change and **Appearance: System / Dark / Light**, and two-factor sign-in (*station0 ≥ 0.41*). On a wide monitor the admin grows with the window (*station0 ≥ 0.60*). `/guide/admin` is the tour.
 
 Also: the banner bar above the header (`banners` collection), two site tasks
 (`content-report`, the hook `log-blog-saves`), and the redirects plugin with
@@ -186,7 +186,7 @@ The body: Markdown, or a YAML list of blocks (see below).
 | `Title` | Page title (required) |
 | `Metatitle` | Optional `<title>` override |
 | `Template` | Template name (also implied by the file name) |
-| `Status` | `draft` / `published` / `archived` (older files: `Published: true/false`). Drafts are 404 on the site, archived pages 410 Gone; all stay in the admin. |
+| `Status` | `draft` / `pending` (in review, never live, *station0 ≥ 0.52*) / `published` / `archived` (older files: `Published: true/false`). Drafts and pages in review are 404 on the site, archived pages 410 Gone; all stay in the admin. |
 | `PublishAt` / `ExpireAt` | `Y-m-d H:i` in the site `timezone`. A published page is scheduled until `PublishAt` and gone (410) from `ExpireAt`. |
 | `PublishedAt` | `Y-m-d H:i`. The date shown to readers (and used for sorting). In older files without `PublishAt`, a future date still schedules the page. |
 | `Listing` | `listed` (default) / `nav-hidden` (live, not in menus) / `unlisted` (live, URL only — not in menus or `child_pages()`) |
@@ -203,6 +203,8 @@ You can edit these files by hand, commit them, or deploy them with Git. The admi
 **One URL per page** *(station0 ≥ 0.15.4)*: a page answers on one address only — lower-case, no trailing slash (except `/`), no `//`, on multilingual sites the translated slug. Other spellings (`/Guide/`, `/en/o-nas`) get a single 301 to it, query kept. `/page.html` and `/index.php` are not aliases (404). Templates that link with `url(page)` are already canonical. Details: [docs/routing.md](https://github.com/lexislav/station0/blob/main/docs/routing.md).
 
 Signed-in editors can open pages that are not public yet: they render with a "not public" bar on top. The full visibility reference lives in the library: [docs/visibility.md](https://github.com/lexislav/station0/blob/main/docs/visibility.md).
+
+Deleting a page in the admin deletes its sub-pages too *(station0 ≥ 0.56)*; the confirm says how many. Earlier versions left them on disk, unreachable — `php vendor/bin/console pages:orphans` lists such leftovers and `--delete` removes them.
 
 ---
 
@@ -445,7 +447,7 @@ wins key by key). The page renders with the same set — a table becomes
 paragraphs, `~~x~~` plain text — and a paste is cleaned to it; the stored
 Markdown is not changed.
 
-> The editor is prepared for the template the page opens with. If you change the *Template* dropdown on a new page, save once to get that template's fields and palette.
+> Changing the *Template* dropdown asks first, then reloads the form with that template's fields and palette — nothing is saved until you press *Save*.
 
 ### Editor layout: tabs, right column, widths *(station0 ≥ 0.16)*
 
@@ -883,8 +885,6 @@ Page templates get `page`, `content` (print with `|raw`), `fields` (typed page f
 
 Rendered page and block HTML is cached in `writable/cache/`. The cache is cleared automatically whenever content is saved in the admin, and when a scheduled `PublishAt` / `ExpireAt` passes. After editing files by hand, run `php vendor/bin/console cache:clear`.
 
-Deleting a page in the admin deletes its sub-pages too *(station0 ≥ 0.56)*; the confirm says how many. Earlier versions left them on disk, unreachable — `php vendor/bin/console pages:orphans` lists such leftovers and `--delete` removes them.
-
 ---
 
 ## Users & roles
@@ -1024,6 +1024,8 @@ payload.
 | `ADMIN_BLOCK_COLLAPSE` | `remember` | Initial block state in the editor: `remember`, `expanded`, `collapsed` |
 | `SITE_PATH` | `./site` | Move `site/` elsewhere (absolute path) |
 | `MAIL_*` | | SMTP for password resets, member sign-in links, links sent from *Users* and your own actions' e-mail; `MAIL_TRANSPORT=log` writes mail to `writable/logs/mail.log` instead (development, *station0 ≥ 0.28*). Without SMTP (`MAIL_HOST=localhost`, no `MAIL_USERNAME`) mail goes through PHP `mail()`; `MAIL_FROM` must be a real address. *Site Settings → E-mail* shows the way mail is sent and sends a test e-mail, also `console mail:test <email>` (*station0 ≥ 0.36*) |
+| `ADMIN_REQUIRE_2FA` | | `true` or a list of roles (`admin,chief-editor`): two-factor sign-in is mandatory for them — set it in production only *(station0 ≥ 0.41)* |
+| `TWO_FACTOR_KEY` | | Key of the encrypted 2FA secrets; unset = `writable/2fa.key`, generated *(station0 ≥ 0.42)* |
 | `TASKS_RUNNER` | `auto` | How site tasks run in the background: `auto`, `spawn`, `fastcgi`, `inline` |
 | `TASKS_PHP` | | PHP CLI binary for `spawn` (detected when empty) |
 
@@ -1144,6 +1146,9 @@ php vendor/bin/console relations:rebuild         # build the reverse-relation st
 php vendor/bin/console sqlite:check              # does SQLite's WAL work on this storage? (station0 ≥ 0.41.2)
 php vendor/bin/console assets:relink --dry-run   # convert old absolute /media links to page-local names
 php vendor/bin/console assets:sanitize-svg [--dry-run]   # clean SVGs stored by hand or before 0.11 (station0 ≥ 0.11)
+php vendor/bin/console assets:shrink [--dry-run]  # shrink stored images with the media.shrink settings (station0 ≥ 0.51)
+php vendor/bin/console pages:orphans [--delete]   # sub-pages left on disk by deletes before 0.56 (station0 ≥ 0.56)
+php vendor/bin/console fields:check [--template=a,b] [--collection=c]   # published content missing required fields (station0 ≥ 0.19.1)
 php vendor/bin/console thumbs:warm [baseUrl]      # pre-generate thumbnails, every language (site must be running)
 php vendor/bin/console thumbs:clear              # delete generated thumbnails
 php vendor/bin/console collections:retitle [name] [--dry-run]   # rebuild computed collection titles (station0 ≥ 0.10)
@@ -1155,6 +1160,8 @@ php vendor/bin/console redirects:test /old/path
 php vendor/bin/console redirects:404
 php vendor/bin/console seo:sitemap               # seo plugin: also seo:robots, seo:llms [--full]
 php vendor/bin/console seo:indexnow --all [--dry-run]   # submit every indexable URL to IndexNow (station0 ≥ 0.15.6)
+php vendor/bin/console feed:list                 # feed plugin: the feeds and their URLs; feed:show <path> prints one (station0 ≥ 0.58)
+php vendor/bin/console analytics:stats           # analytics plugin: also analytics:export, analytics:rollup, analytics:purge
 ```
 
 ---
@@ -1218,7 +1225,8 @@ Content never goes into the database. `writable/db.sqlite` (created automaticall
 
 | Data | Tables | Since |
 |---|---|---|
-| Admin, chief editor, editor and member accounts, password resets, login throttling | `users*` | always |
+| Admin, chief editor, editor, contributor and member accounts, password resets, login throttling, two-factor secrets and recovery codes (0.41) | `users*` | always |
+| Browsers trusted after the 2FA code (hashed tokens) | `station0_trusted_devices` | 0.44 |
 | Member sign-ins (pass cookies) and one-time sign-in links | `station0_passes`, `station0_login_links` | 0.9 |
 | Rate limits for sign-ins and site actions | `station0_throttle` | 0.9 |
 | Which plugin migrations have run | `station0_migrations` | 0.10 |
@@ -1227,7 +1235,7 @@ Content never goes into the database. `writable/db.sqlite` (created automaticall
 
 The analytics plugin *(station0 ≥ 0.21)* keeps its statistics in a file of its own, `writable/analytics.sqlite` (no IPs or user agents; `cache:clear` keeps it).
 
-Losing it means re-creating accounts, and members sign in again; the content is unaffected.
+Losing it means re-creating accounts, and members sign in again; the content is unaffected. The key of the encrypted 2FA secrets (`writable/2fa.key` or `TWO_FACTOR_KEY`) belongs with the site, not in the same backup as the database.
 
 ---
 

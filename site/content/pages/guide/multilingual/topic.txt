@@ -60,6 +60,9 @@ Summary: Serve the same page tree in several languages. A translation is one mor
     In the admin the page form gets **a tab per language**. Saving a tab
     writes that file; *Delete translation* removes only it. The page tree
     shows a badge per language — dashed means not translated yet.
+    **Show original** on a translation tab *(≥ 0.44.3)* shows the
+    default-language text under every translatable field, read-only —
+    the fields of blocks and list rows too.
 
     ## Values shared by all languages
 

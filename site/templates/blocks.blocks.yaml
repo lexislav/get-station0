@@ -1,3 +1,4 @@
-# Manifest of the `blocks` template: no allowedBlocks = every block type.
+# Manifest of the `blocks` template: no allowedBlocks = every block type
+# except the Layout block (`columns`), which a template must list.
 # A new page starts with a text block and a feature grid.
 defaultBlocks: [text, features]

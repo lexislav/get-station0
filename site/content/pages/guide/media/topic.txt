@@ -24,8 +24,18 @@ Summary: Files live next to the page that uses them. Images are resized on deman
     can be renamed or moved and its images go with it. (The homepage's files
     are under `/media/~/…`, collection items' under `/media/_collections/…`.)
 
-    Images: jpg, png, gif, webp, svg, up to 8 MB. Other documents (pdf, …)
-    go through `file` fields.
+    Images: jpg, png, gif, webp, svg, up to 8 MB (20 MB with shrinking on,
+    see below; a field may set its own `max_size` / `accept`). Other
+    documents (pdf, …) go through `file` fields.
+
+    ## The image field
+
+    In the admin an empty `image` field is a **drop zone** — drop a file on
+    it or click. A filled one shows the picture uncropped with its file
+    size and pixel dimensions, and **Replace**, **Enlarge** and **Remove**.
+    *Enlarge* shows it full size; in a gallery ← / → step through the rows
+    *(≥ 0.46)*. A template can read the same facts with `image_info(src)`
+    → `size`, `sizeLabel`, `width`, `height`.
 
     ## Thumbnails
 
@@ -96,7 +106,10 @@ Summary: Files live next to the page that uses them. Images are resized on deman
     ## Images in Markdown
 
     A Markdown image with a bare name is resolved and thumbnailed too
-    (to 1200 px, with a 2× `srcset` and `loading="lazy"`):
+    (to 1200 px, with a 2× `srcset` and `loading="lazy"`). The text
+    block's editor has no image button unless the template sets
+    `textBlock: { images: true }` *(≥ 0.43.1)*; images already stored, like
+    this one, still render:
 
     ```markdown
     ![Lake](lake.jpg)
@@ -104,8 +117,27 @@ Summary: Files live next to the page that uses them. Images are resized on deman
 
     ![Lake](lake.jpg)
 
+    ## Shrinking uploads *(≥ 0.51, off by default)*
+
+    ```php
+    "media" => ["shrink" => true],   // or ["maxWidth" => 2560, "maxHeight" => 2560, "quality" => 85]
+    ```
+
+    Uploaded JPEG, PNG and WebP images larger than the box are shrunk
+    **after** the upload has answered, one at a time — same file name,
+    format and date, so nothing in the content changes. Orientation is
+    applied, nothing is upscaled, GIF and SVG stay as they are, and an
+    image that can't be shrunk keeps its original (a line in
+    `writable/logs/app.log`). An image field opts out with `shrink: false`
+    or sets its own box (`shrink: {maxWidth: 4000}`).
+
     ## Housekeeping
 
     - `php vendor/bin/console thumbs:clear` — delete generated thumbnails.
     - `php vendor/bin/console thumbs:warm` — pre-generate them for every page.
+    - `php vendor/bin/console assets:shrink --dry-run` — shrink images
+      already stored with the site's `media.shrink` settings (then without
+      `--dry-run`).
     - Absolute URLs (`https://…`) pass through unchanged and are not resized.
+
+    Reference: `vendor/lexislav/station0/docs/media.md`.

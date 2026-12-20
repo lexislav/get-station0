@@ -19,12 +19,16 @@ Summary: Everything you can do from the terminal — run it from the project roo
     | `index:rebuild` | Re-reads all content into the content index (see below) |
     | `search:rebuild` | Builds the [search](/guide/search) index in one go (deploys, large sites) |
     | `relations:rebuild` | Rebuilds the store of [relations](/guide/queries) ("Used by", `referrers()`) |
-    | `user:create <user> <email> [role]` | Creates an account: `admin`, `editor` or `member` |
+    | `user:create <user> <email> [role]` | Creates an account: `admin`, `chief-editor`, `editor` (default), `contributor` or `member` |
     | `user:reset-password <email>` | Sets a new password |
+    | `user:2fa-reset <user\|email>` | Turns off an account's two-factor sign-in (lost phone) *(≥ 0.41)* |
     | `thumbs:clear`, `thumbs:warm` | Deletes / pre-generates thumbnails |
     | `assets:relink [--dry-run]` | Turns old absolute `/media/…` links into bare file names |
     | `assets:sanitize-svg [--dry-run]` | Cleans SVG files stored by hand |
     | `collections:retitle <name> [--dry-run]` | Rebuilds computed collection titles |
+    | `assets:shrink [--dry-run]` | Shrinks stored images with the `media.shrink` settings *(≥ 0.51)* |
+    | `fields:check [--template=a,b] [--collection=c]` | Lists published content with empty required fields *(≥ 0.19.1)* |
+    | `sqlite:check [--days=N] [--since=…]` | Does SQLite's WAL journal work on this storage? Prints the setting to use *(≥ 0.41.2)* |
     | `pages:orphans [--delete]` | Lists (removes) sub-pages left behind on disk by page deletes before 0.56 *(≥ 0.56)* |
     | `mail:test <email>` | Sends a test e-mail with the `MAIL_*` settings and prints the outcome *(≥ 0.36)* |
     | `task:list`, `task:run <name> --param=value` | Site [tasks](/guide/tasks) |
@@ -32,6 +36,8 @@ Summary: Everything you can do from the terminal — run it from the project roo
     | `redirects:list`, `redirects:test <url>`, `redirects:404` | The [redirects](/guide/redirects) plugin |
     | `seo:robots`, `seo:sitemap`, `seo:llms [--full]` | What the [SEO](/guide/seo) plugin serves |
     | `seo:indexnow [path…\|--all] [--dry-run]` | Submits URLs to IndexNow |
+    | `feed:list`, `feed:show <path>` | The feeds of the feed plugin *(≥ 0.58)* |
+    | `analytics:stats`, `analytics:export`, `analytics:rollup`, `analytics:purge` | The [analytics](/guide/analytics) plugin |
 
     ## Running the site locally
 
@@ -67,7 +73,8 @@ Summary: Everything you can do from the terminal — run it from the project roo
 
     `BASE_URL`, `DEBUG` (detailed errors), `ADMIN_PATH`, `ADMIN_LOCALE`
     (`en` / `cs`), `TIMEZONE`, `HTTPS`, `MAIL_*` for sign-in links and your
-    own mail, `TASKS_RUNNER`. Errors are logged to `writable/logs/app.log`.
+    own mail, `TASKS_RUNNER`, `ADMIN_REQUIRE_2FA` and `TWO_FACTOR_KEY`
+    (two-factor sign-in). Errors are logged to `writable/logs/app.log`.
 
     Mail goes through SMTP once `MAIL_HOST` (not `localhost`) or
     `MAIL_USERNAME` is set, otherwise through PHP `mail()`; a failing SMTP

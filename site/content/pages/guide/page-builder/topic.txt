@@ -149,7 +149,7 @@ Demo: /work
     A template offers the Layout block when its manifest lists `columns`:
 
     ```yaml
-    # site/templates/topic.blocks.yaml
+    # a template's .blocks.yaml (example)
     allowedBlocks: [text, columns, callout, quote, image, gallery]
     columns:                                  # optional
       allowedBlocks: [text, callout, quote, image, gallery]   # what a column takes
@@ -199,7 +199,7 @@ Demo: /work
 
     | Type | Shows the field type |
     |---|---|
-    | `text` | `textarea` with Markdown — rendered by Station0 itself |
+    | `text` | the Markdown editor (WYSIWYG / Markdown, a *Paragraph* / Heading 2–4 menu) — the same as a `markdown` field; rendered by Station0 itself |
     | `gallery` | `number`, `list` with an `image` sub-field (multi-upload), a `required` sub-field (`alt`); the `paste:` target |
     | `image` | one `image` field (`required`), a `select` for its size; alt text and caption fall back to the file's defaults (`image_meta`) |
     | `callout` | `select` with fixed options, `color`, `boolean`; rich text (`markdown`) |
@@ -210,8 +210,11 @@ Demo: /work
     | `shared` | embeds an item of the `shared-blocks` collection |
     | `faq` | `list` of question / answer rows; also FAQ structured data for search engines |
     | `video` | `file` with its own `max_size` / `accept`, next to a plain link; an `info` hint |
+    | `columns` | the core **Layout** block (no folder): blocks in two to four columns, offered where `allowedBlocks` lists `columns` |
 
-    The [Page builder demo](/work) uses every one of them.
+    The [Page builder demo](/work) uses all of them but `faq` (on
+    [SEO](/guide/seo)) and the Layout block, which only appears where a
+    template lists `columns` — like this page.
 
     ## Video
 
@@ -257,5 +260,5 @@ Demo: /work
     defaultBlocks: [text]                            # inserted into new pages
     ```
 
-    Here `topic` pages may use eight block types, `product` pages five, and the
+    Here `topic` pages may use nine block types (the Layout block included), `product` pages five, and the
     `contact` template switches the builder off with `blocks: false`.
