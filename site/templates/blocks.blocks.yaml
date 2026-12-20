@@ -1,4 +1,5 @@
-# Manifest of the `blocks` template: no allowedBlocks = every block type
-# except the Layout block (`columns`), which a template must list.
+# Manifest of the `blocks` template: every block type, the Layout block
+# (`columns`, station0 >= 0.60) included — a template must list it.
+allowedBlocks: [text, columns, gallery, image, callout, video, quote, features, faq, person, shared, related]
 # A new page starts with a text block and a feature grid.
 defaultBlocks: [text, features]

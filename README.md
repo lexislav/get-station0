@@ -133,7 +133,7 @@ built with, and **`/guide`** walks through all of them in order.
 | `/guide/plugins` | `topic` | Turning plugins on, `head_tags()`, plugin fields, plugin settings in the admin, `plugins:list` |
 | `/guide/seo` | `topic` | The SEO plugin: head tags, page fields and previews, sitemap, robots.txt / AI policy, IndexNow |
 | `/guide/multilingual` | `topic` | Translations, `translate: false`, translated slugs, `t()`, per-language redirects |
-| `/work` | `blocks` | The page builder — one block of most types (`faq` is on `/guide/seo`; the Layout block, which a template must list as `columns`, on `/guide/page-builder`) |
+| `/work` | `blocks` | The page builder — one block of each type, the Layout block (`columns`) included |
 | `/catalog`, `/catalog/…` | `catalog`, `product` | **Page fields** of every type, an arranged editor (tabs, right column, widths, an info box), a stream, `Group: Catalog` |
 | `/blog`, `/blog/…` | `blog`, `article` | A **stream**; `PublishedAt`, `Author`, a perex field, a scheduled article, **categories** (`blog-categories` collection, `/blog/categories`) |
 | `/studio` | `showcase` | Content pulled from **collections** (`people`, `shared-blocks`, `categories`) |

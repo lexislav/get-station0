@@ -212,9 +212,8 @@ Demo: /work
     | `video` | `file` with its own `max_size` / `accept`, next to a plain link; an `info` hint |
     | `columns` | the core **Layout** block (no folder): blocks in two to four columns, offered where `allowedBlocks` lists `columns` |
 
-    The [Page builder demo](/work) uses all of them but `faq` (on
-    [SEO](/guide/seo)) and the Layout block, which only appears where a
-    template lists `columns` — like this page.
+    The [Page builder demo](/work) uses all of them; the Layout block
+    appears there and here because both templates list `columns`.
 
     ## Video
 
