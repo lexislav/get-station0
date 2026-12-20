@@ -230,6 +230,9 @@ is already HTML — see `blocks/callout/`. Before 0.33: a `textarea` printed
 with `{{ block.body|markdown }}` (still works). A block whose template throws renders as
 `<!-- block:<type> render error -->` and is logged to `writable/logs/app.log`.
 A new block directory shows up in the admin's "+ Add block" bar immediately.
+*(≥ 0.59)* **Insert block** in a text block's header splits the text at the
+cursor and puts the picked block between the halves — no need to write a
+"text before / text after" pair of fields into a block type.
 Editors may paste from Word / Google Docs / web pages into `text` blocks and
 collection bodies: the admin stores clean Markdown (no styles or Office
 markup), uploads pasted embedded images next to the page *(≥ 0.22)* — into a

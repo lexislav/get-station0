@@ -2,7 +2,7 @@ Title: Page builder
 Template: topic
 Status: published
 Published: true
-Updated: 2026-12-18 18:00:00
+Updated: 2026-12-20 10:00:00
 Sort: 30
 Summary: Compose a page from typed blocks. A block type is a folder with a schema (the admin form) and a Twig template (the HTML).
 Demo: /work
@@ -14,8 +14,16 @@ Demo: /work
     *Content blocks* section of the page form: editors add, collapse and
     reorder them — drag a block by its ⠿ handle, or focus the handle and
     press ↑ / ↓ (the ↑ ↓ buttons in the block header work too). Rows of
-    `list` fields, such as a gallery's images, have the same handle. On disk
-    the blocks are YAML:
+    `list` fields, such as a gallery's images, have the same handle.
+
+    To put an image, a video or any other block **into the middle of a
+    text**, click where it should go and press **Insert block** in the text
+    block's header (station0 ≥ 0.59). A dashed line shows where the text
+    splits — after the line with the cursor, or after a whole list, quote or
+    table — and the block you pick goes between the two halves. *Undo* in
+    the notice joins the text again.
+
+    On disk the blocks are YAML:
 
     ```yaml
     - type: text

@@ -302,7 +302,7 @@ fields:
 </div>
 ```
 
-**Adding a block type:** create the directory with both files. It appears in the admin's "+ Add block" bar immediately. Image values are stored as bare file names and arrive in `template.twig` as full `/media/…` URLs.
+**Adding a block type:** create the directory with both files. It appears in the admin's "+ Add block" bar immediately — and in the *Insert block* menu of every text block (station0 ≥ 0.59), which splits the text at the cursor and puts the block between the two halves. Image values are stored as bare file names and arrive in `template.twig` as full `/media/…` URLs.
 
 All field types are listed in the [field types reference](#field-types-reference).
 
