@@ -77,7 +77,7 @@ return [
     'site/content/pages/guide/media/topic.txt' => 'ebc690571d2a6a9f48de4ef0b8ab4a450c6b6c55',
     'site/content/pages/guide/members/topic.txt' => 'ad5c8be8178db7fd491a68fcac647bcafe6fb757',
     'site/content/pages/guide/multilingual/topic.txt' => '39194b6229f880c124733d08b7286a2acb420b1a',
-    'site/content/pages/guide/page-builder/topic.txt' => 'aaea9a2fb25e25a39e5286bd97b4411615278927',
+    'site/content/pages/guide/page-builder/topic.txt' => 'a32a3bcc94de1be40f48dd00aa2d045640b3c25c',
     'site/content/pages/guide/page-fields/topic.txt' => '8fa5bad176ae9935b763de53a07a3068c23473ae',
     'site/content/pages/guide/pages/topic.txt' => '50445cc5499c47bb3238dfb8c44045be3dd33740',
     'site/content/pages/guide/plugins/plugins-settings.webp' => 'a9092cab6565a609f9e50420a235a3863e0eddc8',
