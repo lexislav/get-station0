@@ -204,6 +204,9 @@ Demo: /blog
     - `'format' => 'atom'` for Atom, `'fullContent' => true` for the whole
       text (also under *Settings → Plugins → feed*); on a multilingual site
       each language has its own (`/en/news/feed.xml`).
+    - Moving from WordPress? Its feed lived at `/feed/`. A redirect rule
+      keeps subscribers and newsletter campaigns on it: this site sends
+      [/feed](/feed) to `/feed.xml` (`site/content/_redirects.yaml`).
 
     This site has three streams: the [Blog](/blog) (articles), the
     [Catalog](/catalog) (products) and this [Guide](/guide) (topics).
