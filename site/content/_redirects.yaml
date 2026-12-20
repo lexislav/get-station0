@@ -22,3 +22,6 @@
 - from: /guide/menu-groups
   to: /guide/admin-menu-groups
   note: Topic renamed — the old URL keeps working
+- from: /feed
+  to: /feed.xml
+  note: The old WordPress feed address — subscribers keep their feed

@@ -46,6 +46,7 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     | `/about` → `/studio`, status 302 | [/about](/about) |
     | `/old-offer`, status 410 | [/old-offer](/old-offer) |
     | `/guide/menu-groups` → `/guide/admin-menu-groups` (a renamed topic) | [/guide/menu-groups](/guide/menu-groups) |
+    | `/feed` → `/feed.xml` (a WordPress feed address, see [feeds](/guide/streams)) | [/feed](/feed) |
 
     Rules apply only where no live page answers, so they cost nothing on
     normal requests. `force: true` redirects even over an existing page.
