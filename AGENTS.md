@@ -238,11 +238,11 @@ A new block directory shows up in the admin's "+ Add block" bar immediately.
 cursor and puts the picked block between the halves — no need to write a
 "text before / text after" pair of fields into a block type.
 **Hard line breaks** (`\` or two spaces at a line's end) in a `text` block or
-`markdown` field: the WYSIWYG editor can't keep them, so such a text opens in
-Markdown mode and is saved unchanged unless edited *(≥ 0.60.8)*. Before
-0.60.8 any save of the page in the admin dropped them and joined the words
-(`first.second`) — update before editors touch imported content. When you
-write or import content, prefer separate paragraphs (a blank line).
+`markdown` field work in the WYSIWYG editor *(≥ 0.60.9)*: shown as line
+breaks, saved as `\`, Shift+Enter makes one. (0.60.8 opened such a text in
+Markdown mode.) Before 0.60.8 any save of the page in the admin dropped them
+and joined the words (`first.second`) — update before editors touch imported
+content.
 Editors may paste from Word / Google Docs / web pages into `text` blocks and
 collection bodies: the admin stores clean Markdown (no styles or Office
 markup), uploads pasted embedded images next to the page *(≥ 0.22)* — into a
