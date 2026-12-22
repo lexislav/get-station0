@@ -44,9 +44,15 @@ Summary: Give a part of the site its own tab in the admin's sidebar — pages an
       roles: [admin]
     ```
 
-    For collections the roles are enforced; for pages they only hide the
-    tab — the pages stay editable in *Structure*. What each role may do is
-    in [Users and roles](/guide/users-and-roles).
+    The roles are enforced for everything in the group, collections and
+    pages *(≥ 0.26)*: other users don't see them in the page tree or search
+    and can't open or save them. What each role may do is in
+    [Users and roles](/guide/users-and-roles).
+
+    A typo in this file never opens anything *(≥ 0.60.16)*: until the YAML
+    is repaired, everything in a menu group is for admins only. The same
+    goes for a collection whose `_collection.yaml` is broken. If an editor
+    suddenly misses a tab, `writable/logs/app.log` names the file.
 
     ![The Catalog menu group: the Catalog stream with its three products in custom order, then the Categories collection](admin-menu-group.webp)
     *The Catalog tab: a page subtree and a collection side by side.*

@@ -47,6 +47,9 @@ Demo: /work
     **Enter** once also starts a new line in the editor, but the page joins
     such lines with a space. Press it twice for a new paragraph.
 
+    In a **table cell** Enter breaks the line *(≥ 0.60.13)*; in Markdown it
+    is written `<br>`, the only HTML the page does not escape.
+
     ## Pasting from Word, Google Docs and the web
 
     Paste straight into a `text` block (or a collection item's body):
@@ -204,6 +207,15 @@ Demo: /work
     `required: true` (station0 ≥ 0.19) makes a field mandatory before the
     page is published, also per list row — every image of the `gallery`
     needs its *Alt text*. See [Page fields](/guide/page-fields).
+
+    ### Removing a block type
+
+    Delete the folder and its blocks stay in your content *(≥ 0.60.17)*:
+    the site and the search no longer show them, the page form shows each as
+    a locked **Unknown block**, and saving the page keeps them. Admins find
+    them all, with their data, in *Settings → Block types → Unknown blocks in
+    content* and can remove them from the pages they choose. That can't be
+    undone. Put the folder back and the blocks show again.
 
     ## The block types of this site
 

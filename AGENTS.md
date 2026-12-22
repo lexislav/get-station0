@@ -233,7 +233,14 @@ the "Add block" list and the block header — every demo block has one.
 is already HTML — see `blocks/callout/`. Before 0.33: a `textarea` printed
 with `{{ block.body|markdown }}` (still works). A block whose template throws renders as
 `<!-- block:<type> render error -->` and is logged to `writable/logs/app.log`.
+So does a block whose `schema.yaml` has a YAML error *(≥ 0.60.15; before, the
+whole page answered 500)*.
 A new block directory shows up in the admin's "+ Add block" bar immediately.
+**Deleting a block directory** leaves the stored blocks of that type in the
+content *(≥ 0.60.17)*: not shown, not searched, kept by every save, a locked
+**Unknown block** in the page form. Admins list them and remove them for good
+(no undo) at *Settings → Block types → Unknown blocks in content*; putting the
+directory back brings them back.
 *(≥ 0.59)* **Insert block** in a text block's header splits the text at the
 cursor and puts the picked block between the halves — no need to write a
 "text before / text after" pair of fields into a block type.
@@ -243,6 +250,8 @@ breaks, saved as `\`, Shift+Enter makes one. (0.60.8 opened such a text in
 Markdown mode.) Before 0.60.8 any save of the page in the admin dropped them
 and joined the words (`first.second`) — update before editors touch imported
 content.
+In a **table cell** a line break is `<br>` *(≥ 0.60.13)*, the only HTML that is
+not escaped; the editor writes it on Enter in a cell.
 Editors may paste from Word / Google Docs / web pages into `text` blocks and
 collection bodies: the admin stores clean Markdown (no styles or Office
 markup), uploads pasted embedded images next to the page *(≥ 0.22)* — into a
@@ -510,7 +519,11 @@ fields:
   search and lists) *(≥ 0.26; before, only the tab was hidden for pages)*.
   On top of the group: `Roles: chief-editor` in a page's front matter
   (whole subtree, nearest wins) and `roles: [chief-editor]` in
-  `_collection.yaml` — both must pass. See
+  `_collection.yaml` — both must pass.
+  **A YAML error in a file with `roles` closes, not opens** *(≥ 0.60.16)*: a
+  broken `_collection.yaml` leaves its collection, a broken `_groups.yaml` all
+  grouped pages and collections, to admins only until it is repaired;
+  `app.log` names the file. Check both after editing them by hand. See
   `vendor/lexislav/station0/docs/admin-access.md`.
 
 ## Admin roles
@@ -616,6 +629,9 @@ php vendor/bin/console task:run <name> --param=value --flag
 Hooks: `'on' => ['page.saved:/blog', 'collection.item.*:products']`.
 Scheduled publishing / expiry: `'on' => ['visibility.changed']` *(≥ 0.15.6)*
 (`$task->event('pages')`, `$task->event('items')`).
+Multilingual sites: `$task->event('lang')` is set only when the event is about
+a translation *(≥ 0.60.5, pages and items alike)* — no `lang` = the default
+language; don't compare it with the default language's code.
 
 ## Languages *(≥ 0.11)*
 
@@ -859,9 +875,11 @@ For a WordPress move, redirect `/feed` to the new feed with a rule. See
 2. Start the server (above) and request the pages you touched — expect 200,
    or the 404 / 410 you intended.
 3. Open the admin (`/admin`) and open the edit form of an affected page or
-   item: the fields / blocks you declared must appear. A YAML syntax error in
-   a schema or manifest can make the fields disappear without an error —
-   re-check the indentation.
+   item: the fields / blocks you declared must appear. A YAML error in a
+   template manifest makes its fields disappear without a message on the
+   page — re-check the indentation. One in a block's `schema.yaml` locks that
+   block in the form and leaves it out of the page; `app.log` names the file
+   *(≥ 0.60.15)*.
 4. After making a field `required` or importing content:
    `php vendor/bin/console fields:check` *(≥ 0.19.1)* lists published
    content that misses it.
