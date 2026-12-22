@@ -661,7 +661,7 @@ marketing:            # group id = slug of the group name
   roles: [admin]      # admins always have access
 ```
 
-`roles` is enforced for everything in the group *(station0 ≥ 0.26)*: other users get a 403 on its collections and pages (edit, save, move, delete, upload, preview), and those pages drop out of their page tree, search and lists. A page can narrow it further with `Roles: chief-editor` in its front matter (inherited by its sub-pages), a collection with `roles: [chief-editor]` in `_collection.yaml`; both the group's and the own roles must pass. Reference: `vendor/lexislav/station0/docs/admin-access.md`.
+`roles` is enforced for everything in the group *(station0 ≥ 0.26)*: other users get a 403 on its collections and pages (edit, save, move, delete, upload, preview), and those pages drop out of their page tree, search and lists. A page can narrow it further with `Roles: chief-editor` in its front matter (inherited by its sub-pages), a collection with `roles: [chief-editor]` in `_collection.yaml`; both the group's and the own roles must pass. If `_groups.yaml` or a `_collection.yaml` has a YAML error, what it limits is open to admins only until the file is repaired, and `writable/logs/app.log` names it *(station0 ≥ 0.60.16)* — look there when an editor suddenly misses a tab or a collection. Reference: `vendor/lexislav/station0/docs/admin-access.md`.
 
 ---
 
@@ -875,7 +875,9 @@ iterate values instead of rows.
 
 Pasting from Word, Google Docs or a web page into a `text` block or a collection item body stores clean Markdown — headings, emphasis, lists, links, tables and quotes stay, styles and Office / Docs markup go, pasted embedded images are uploaded next to the page (station0 ≥ 0.22) — in a text block only with `textBlock: {images: true}` (≥ 0.43.1, [Images in text blocks](#images-in-text-blocks)), else they are left out with a notice (see `vendor/lexislav/station0/docs/editor-paste.md`). Since station0 0.45 an article pasted into an empty text block can be split into text blocks and gallery blocks (*Split into blocks* in the notice; the gallery's `schema.yaml` has `paste: images`), and images that still point to another website can be imported from the notice (`'admin' => ['pasteImport' => false]` turns that off).
 
-For rich text in your own block types use a `markdown` field (station0 ≥ 0.33): editors get the text-block editor and `{{ block.body }}` prints HTML (see `blocks/callout/`). Older sites: a `textarea` printed with `{{ block.body|markdown }}` — still works. A block template that throws renders as `<!-- block:<type> render error -->` and the error is logged to `writable/logs/app.log`.
+For rich text in your own block types use a `markdown` field (station0 ≥ 0.33): editors get the text-block editor and `{{ block.body }}` prints HTML (see `blocks/callout/`). Older sites: a `textarea` printed with `{{ block.body|markdown }}` — still works. A block template that throws renders as `<!-- block:<type> render error -->` and the error is logged to `writable/logs/app.log`; a block with a YAML error in its `schema.yaml` does the same *(station0 ≥ 0.60.15)*.
+
+When you delete a block type's folder, its blocks stay in the content: they are not shown or searched, the page form shows each as a locked **Unknown block**, and saving keeps them. *Settings → Block types → Unknown blocks in content* lists them for admins and removes them where you choose; that can't be undone *(station0 ≥ 0.60.17)*.
 
 ### Typography
 
@@ -1144,7 +1146,7 @@ php vendor/bin/console index:rebuild             # re-read all content into the 
 php vendor/bin/console search:rebuild            # build the full-text search index in one go (station0 ≥ 0.17)
 php vendor/bin/console relations:rebuild         # build the reverse-relation store in one go (station0 ≥ 0.18)
 php vendor/bin/console sqlite:check              # does SQLite's WAL work on this storage? (station0 ≥ 0.41.2)
-php vendor/bin/console assets:relink --dry-run   # convert old absolute /media links to page-local names
+php vendor/bin/console assets:relink --dry-run   # deprecated, goes in the next minor release: old absolute /media links → page-local names
 php vendor/bin/console assets:sanitize-svg [--dry-run]   # clean SVGs stored by hand or before 0.11 (station0 ≥ 0.11)
 php vendor/bin/console assets:shrink [--dry-run]  # shrink stored images with the media.shrink settings (station0 ≥ 0.51)
 php vendor/bin/console pages:orphans [--delete]   # sub-pages left on disk by deletes before 0.56 (station0 ≥ 0.56)

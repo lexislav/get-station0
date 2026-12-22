@@ -23,7 +23,7 @@ Summary: Everything you can do from the terminal — run it from the project roo
     | `user:reset-password <email>` | Sets a new password |
     | `user:2fa-reset <user\|email>` | Turns off an account's two-factor sign-in (lost phone) *(≥ 0.41)* |
     | `thumbs:clear`, `thumbs:warm` | Deletes / pre-generates thumbnails |
-    | `assets:relink [--dry-run]` | Turns old absolute `/media/…` links into bare file names |
+    | `assets:relink [--dry-run]` | Turns old absolute `/media/…` links into bare file names; deprecated, goes in the next minor release |
     | `assets:sanitize-svg [--dry-run]` | Cleans SVG files stored by hand |
     | `collections:retitle <name> [--dry-run]` | Rebuilds computed collection titles |
     | `assets:shrink [--dry-run]` | Shrinks stored images with the `media.shrink` settings *(≥ 0.51)* |
