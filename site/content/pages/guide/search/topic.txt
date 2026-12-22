@@ -75,6 +75,11 @@ Summary: Full-text search on the site (search()) and ⌘K in the admin. station0
     admin" opens ⌘K with the query. `search(q, {log: false})` leaves a call
     out (e.g. a "related pages" box).
 
+    Only visitors count *(≥ 0.60.18)*: bots, monitoring and measuring tools
+    (`curl`, Lighthouse, headless browsers) and signed-in admin users get
+    their results, but leave no trace in the log. To try it out, search in a
+    browser where you are not signed in to the admin.
+
     ![The Search log: pills for 7, 30, 90 and 365 days, all queries or those without results, and a table of queries with counts, results and a Search in admin link](search-log.webp)
     *The search log of the demo, last 30 days.*
 
@@ -87,3 +92,7 @@ Summary: Full-text search on the site (search()) and ⌘K in the admin. station0
     ```
     php vendor/bin/console search:rebuild
     ```
+
+    Some updates of Station0 and every change of a schema rebuild the index
+    in full, with the next search. Run the command after such a deploy, so
+    that no visitor waits for it. It also compacts the file *(≥ 0.60.18)*.

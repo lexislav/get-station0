@@ -69,6 +69,7 @@ return function (
         // Search log (station0 >= 0.17.1): count what visitors search for on the
         // site — words only, no IP or visitor — and show top queries and those
         // without results in the admin (Tools → Search log). Off by default.
+        // Bots and signed-in admin users don't count (>= 0.60.18).
         // "search" => ["log" => true, "logDays" => 365],
 
         // Typography per language (station0 >= 0.32): typographic quotes,

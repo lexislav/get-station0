@@ -157,8 +157,15 @@ def prepare_site():
     return tmp, site, password
 
 
+# What a visitor's browser sends: the search log leaves out tools (station0 ≥ 0.60.18).
+BROWSER = {
+    'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    'Accept-Language': 'en',
+}
+
+
 def get(path, referer=None):
-    req = urllib.request.Request(BASE + path, headers={'Referer': referer} if referer else {})
+    req = urllib.request.Request(BASE + path, headers=BROWSER | ({'Referer': referer} if referer else {}))
     try:
         urllib.request.urlopen(req, timeout=20).read()
     except urllib.error.HTTPError:
