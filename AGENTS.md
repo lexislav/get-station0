@@ -237,6 +237,12 @@ A new block directory shows up in the admin's "+ Add block" bar immediately.
 *(≥ 0.59)* **Insert block** in a text block's header splits the text at the
 cursor and puts the picked block between the halves — no need to write a
 "text before / text after" pair of fields into a block type.
+**Hard line breaks** (`\` or two spaces at a line's end) in a `text` block or
+`markdown` field: the WYSIWYG editor can't keep them, so such a text opens in
+Markdown mode and is saved unchanged unless edited *(≥ 0.60.8)*. Before
+0.60.8 any save of the page in the admin dropped them and joined the words
+(`first.second`) — update before editors touch imported content. When you
+write or import content, prefer separate paragraphs (a blank line).
 Editors may paste from Word / Google Docs / web pages into `text` blocks and
 collection bodies: the admin stores clean Markdown (no styles or Office
 markup), uploads pasted embedded images next to the page *(≥ 0.22)* — into a
