@@ -79,7 +79,7 @@ return [
     'site/content/pages/guide/multilingual/topic.txt' => '566903ed523a61340ba7d1a2c1a7029e938eb2a8',
     'site/content/pages/guide/page-builder/lake.jpg' => '82d7a686256554885ac490492f4dd3b24465453e',
     'site/content/pages/guide/page-builder/page-builder-layout.webp' => 'a081e396c99a5549cae162e3850fb9acdf4fc110',
-    'site/content/pages/guide/page-builder/topic.txt' => 'fef3e052b517f46c719ec2aa32f59b7d61b6d5f7',
+    'site/content/pages/guide/page-builder/topic.txt' => 'ed22d1c05fc6e73fedb66e90cb4e603f26d7d1fb',
     'site/content/pages/guide/page-fields/topic.txt' => '8fa5bad176ae9935b763de53a07a3068c23473ae',
     'site/content/pages/guide/pages/topic.txt' => 'ecd9292a2209f869a0083064c575f286113f7dfe',
     'site/content/pages/guide/plugins/plugins-settings.webp' => 'b7d7ebf375566dbb6ab0ce9b90ce92a17752552a',

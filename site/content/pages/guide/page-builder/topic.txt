@@ -39,14 +39,13 @@ Demo: /work
 
     ## Line breaks inside a paragraph
 
-    A line break inside a paragraph is a `\` or two spaces at the end of a
-    line in Markdown; imported articles often have them. The visual
-    (WYSIWYG) editor cannot keep such breaks, so a text that has one opens
-    as **Markdown**, with a note under it (station0 ≥ 0.60.8). Switching it
-    to WYSIWYG asks first: once you edit the text there, the breaks are
-    lost and the words around them join. A text you don't edit is saved
-    exactly as it was. If you prefer the visual editor, make separate
-    paragraphs with a blank line instead.
+    Press **Shift+Enter** in the visual (WYSIWYG) editor to break a line
+    inside a paragraph, a list item or a quote (station0 ≥ 0.60.9). In
+    Markdown it is a `\` at the end of the line; two spaces there, common in
+    imported articles, mean the same.
+
+    **Enter** once also starts a new line in the editor, but the page joins
+    such lines with a space. Press it twice for a new paragraph.
 
     ## Pasting from Word, Google Docs and the web
 
