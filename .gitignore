@@ -9,11 +9,9 @@
 /writable/indexnow.key
 /writable/2fa.key
 /public/thumb/
-/public/uploads/*
 !/writable/cache/.gitkeep
 !/writable/sessions/.gitkeep
 !/writable/logs/.gitkeep
-!/public/uploads/.htaccess
 .env
 .DS_Store
 .claude/worktrees/

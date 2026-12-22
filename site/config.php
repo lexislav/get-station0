@@ -232,7 +232,6 @@ return function (
             "sessions" => $projectRoot . "/writable/sessions",
             "logs" => $projectRoot . "/writable/logs",
             "db" => $projectRoot . "/writable/db.sqlite",
-            "uploads" => $projectRoot . "/public/uploads",
             // Web root (station0 >= 0.31). Unset = env PUBLIC_DIR, else the first
             // of public/, www/ that holds index.php. Rename the folder to use www/.
             // "public" => $projectRoot . "/www",
