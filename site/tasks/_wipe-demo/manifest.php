@@ -92,7 +92,7 @@ return [
     'site/content/pages/guide/redirects/redirects-rules.webp' => 'bc340a82a161709b422fcc765de7d01e391f8295',
     'site/content/pages/guide/redirects/topic.txt' => '1afbfef1a2010ac9a1967c9ca25ba5815228d623',
     'site/content/pages/guide/search/search-log.webp' => 'edc25987aaee416dd05c29bf1670a05f3987ad5e',
-    'site/content/pages/guide/search/topic.txt' => 'd9a5ef4db05d12fd4aebf1742d2d19ce39c0a485',
+    'site/content/pages/guide/search/topic.txt' => 'b366937de3493e7292275b6953901e30526b1c9a',
     'site/content/pages/guide/seo/seo-preview.webp' => 'b70d960444188583894b5c906b6aedea01f5a4a4',
     'site/content/pages/guide/seo/topic.txt' => '08f29a9ce50f37ae1ee7c783b347905602a5a781',
     'site/content/pages/guide/streams/streams-categories-picker.webp' => 'f1aa681e58931ad9e89572aafd06f51dde4d04d0',

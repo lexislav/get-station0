@@ -820,6 +820,10 @@ For a WordPress move, redirect `/feed` to the new feed with a rule. See
   `php vendor/bin/console search:rebuild` in deploy scripts of large sites.
   `"search" => ["log" => true]` *(≥ 0.17.1)* counts visitors' queries (words
   only) for the admin's **Tools → Search log**; `{log: false}` skips a call.
+  *(≥ 0.60.18)* Bots and tools (`curl`, uptime monitors, Lighthouse, headless
+  browsers), requests without `Accept-Language`, prefetches and signed-in
+  admin users are not counted — to test the log, search signed out in a
+  normal browser.
 - **Typography** *(≥ 0.32)*: `"typography" => true` (or `"cs"`, or per
   language `["cs" => ["numbers" => true], "en" => false]`) gives rendered
   Markdown the language's quotes, non-breaking spaces and dashes; print
@@ -855,6 +859,10 @@ For a WordPress move, redirect `/feed` to the new feed with a rule. See
   `php vendor/bin/console sqlite:check` *(≥ 0.41.2)* tests WAL on the
   site's storage, names its file system and counts those errors in
   `app.log` — run it on the server and use the setting it prints.
+  Before 0.60.18 every full rebuild of the search index (an update that
+  changes its format, an edited schema) left a larger file, which made
+  searches for common words slower on such storage; after updating, run
+  `php vendor/bin/console search:rebuild` once to shrink it.
 - **Links:** build them with `url(page)` — every page has one canonical URL
   (lower-case, no trailing slash) and other spellings cost a 301 *(≥ 0.15.4)*.
 - **Forms and caching:** printing `csrf.name` / `csrf.value` starts a session
