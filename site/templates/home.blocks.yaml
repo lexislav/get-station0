@@ -1,5 +1,6 @@
 # Manifest of the `home` template — the hero is page fields, the body below
 # it stays Markdown / page builder. See /guide/page-fields.
+label: Homepage
 fields:
   eyebrow:
     type: text

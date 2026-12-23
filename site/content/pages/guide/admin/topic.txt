@@ -63,8 +63,8 @@ Demo: /admin
       sharing*. A template can add its own tabs — see
       [Editor layout](/guide/editor-layout).
     - The **right column** holds *Visibility* (status, schedule, listing —
-      see [Visibility](/guide/visibility)), *Address & template* (slug and
-      template), any fields the template puts there, the page's **Files**,
+      see [Visibility](/guide/visibility)), *Address & template* (where the
+      page is, its slug and, where there is a choice, its template), any fields the template puts there, the page's **Files**,
       **Used by**, *Delete page* and **History**.
     - On a wide monitor the admin uses the room *(≥ 0.60)*: on a 1920 px
       screen the editor is about 1140 px wide and the right column 340 px,

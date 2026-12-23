@@ -85,6 +85,8 @@ Summary: Twig templates in site/templates/, the variables every page gets, and t
       and [an archived page](/guide/visibility/archived).
     - `login.twig` — the member sign-in page at [/login](/login).
     - `<template>.blocks.yaml` — the manifest next to a template:
-      page fields, allowed and default blocks.
+      page fields, allowed and default blocks. Its `label:` is the name
+      editors see in the admin instead of the file name *(station0 ≥ 0.62)*:
+      this page's template `topic` is called *Guide topic* there.
 
     The footer of every page names the template that rendered it.

@@ -1,4 +1,5 @@
 # Manifest of the `contact` template: a form-style page with no page builder.
+label: Contact form
 fields:
   intro:
     type: textarea

@@ -1,4 +1,5 @@
 # Manifest of the `article` template (blog posts).
+label: Article   # name editors see in the admin (station0 >= 0.62)
 fields:
   # Rich text (station0 >= 0.33): edited with the same editor as a text
   # block, so the perex may carry *emphasis* or a link. Stored as Markdown
