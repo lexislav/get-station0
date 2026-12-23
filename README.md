@@ -319,6 +319,7 @@ Each page template can have an optional **manifest** next to it, `site/templates
 
 ```yaml
 # site/templates/product.blocks.yaml
+label: Product        # the template's name in the admin (station0 ≥ 0.62)
 fields:               # page fields: single values edited above the builder
   subtitle:
     type: text

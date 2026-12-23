@@ -301,6 +301,7 @@ allow in columns is kept in the file and not rendered. Demo:
 All keys optional:
 
 ```yaml
+label: Product     # the template's name in the admin (≥ 0.62); display only, content keeps the file name
 fields:            # page fields, edited above the builder, stored in front matter
   subtitle: { type: text, label: Subtitle }
   price:    { type: number, label: Price, step: 0.01 }

@@ -1,4 +1,5 @@
 # Manifest of the `topic` template (Guide pages).
+label: Guide topic
 fields:
   summary:
     type: textarea
