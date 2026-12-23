@@ -442,6 +442,10 @@ fields:
   *(≥ 0.50)*, + page built-ins `template`, `publishedAt`, `author`; headers
   sort date / title streams, custom streams keep dragging. Demo:
   `article.blocks.yaml`, `/guide/streams`.
+- **Search, filters, paging of the admin list** *(≥ 0.62)*: automatic above
+  10 items — title / slug search, state, the collection's `select` fields (so
+  declare categories as `select`, not `text`), 25 / 50 / 100 per page, all in
+  the URL.
 - **Computed title** *(≥ 0.10)*: `title: {from: "{brand} – {model}", input: readonly | editable | hidden}`.
   Placeholders = fields, `{slug}`, `{collection}`; separators next to empty
   fields are dropped. The result is stored in `Title:` on save. After adding
