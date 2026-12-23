@@ -321,6 +321,7 @@ def main():
         chrome = subprocess.Popen([CHROME, '--headless=new', f'--remote-debugging-port={CDP_PORT}',
                                    f'--user-data-dir={tmp}/chrome', '--lang=en-US', '--accept-lang=en-US,en',
                                    '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
+                                   '--use-mock-keychain', '--password-store=basic',  # never ask for the user's keychain
                                    f'--window-size={W},{H}', 'about:blank'],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(50):
