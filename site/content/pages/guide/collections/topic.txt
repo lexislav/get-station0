@@ -88,6 +88,12 @@ Demo: /studio
     column can be renamed or kept fixed with the long form
     `{field: position, label: Placement, sortable: false}`.
 
+    A collection with more than ten items gets a **search** by title and
+    slug, filters by state and by its `select` fields, and pages of 25, 50 or
+    100 items *(station0 ≥ 0.62)*. Nothing to set up: a filter shows when it
+    can narrow the list. The choice is in the address, and saving an item
+    leads back to the same place in the list.
+
     ## Titles built from fields
 
     An item's title doesn't have to be typed: the collection can **build it

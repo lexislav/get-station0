@@ -61,7 +61,7 @@ return [
     'site/content/pages/guide/analytics/analytics-widget.webp' => '55dd2cf0d8c2c8a2e1e702c97fc105e8d74d6b2d',
     'site/content/pages/guide/analytics/topic.txt' => 'f014814323988842406b96b7549813403375edac',
     'site/content/pages/guide/collections/collections-list.webp' => 'ab297bc84ea84f5263a9331ab5a2e6922a61d426',
-    'site/content/pages/guide/collections/topic.txt' => '2d9b83f1b3e53d621f01216cdced41f2ba1620a0',
+    'site/content/pages/guide/collections/topic.txt' => '6035814e0e4a02b704548c684d53ee349f194d7f',
     'site/content/pages/guide/console/topic.txt' => 'e524184e7e0300fbb1ce389f9c5d22d2d4a80bee',
     'site/content/pages/guide/editor-layout/editor-layout-add-block.webp' => '47e0edcce0d0188020235d778a0c291f147ad1d9',
     'site/content/pages/guide/editor-layout/editor-layout-details.webp' => '073e286f324202e15de711fdfc29b44018a4a6cc',
