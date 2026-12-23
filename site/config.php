@@ -51,7 +51,7 @@ return function (
         // "proxy" => ["trusted" => "auto"],
 
         // SQLite on shared / network storage (station0 >= 0.40): the relation
-        // and search indexes, the search log and analytics use WAL, which
+        // and search indexes, the search log, the 404 log and analytics use WAL, which
         // needs shared memory a web root shared between nodes (NFS) doesn't
         // give. If app.log shows "disk I/O error" / "database is locked" /
         // "file is not a database" during crawler bursts, switch to "delete".
@@ -65,6 +65,13 @@ return function (
         // `php vendor/bin/console cache:clear` after edits outside the admin
         // (add it to the deploy script).
         // "index" => ["check" => "mtime"],
+
+        // Content history (station0 >= 0.61): every save that changes the text of
+        // a page or collection item keeps the version it replaced; *History* on
+        // the edit form compares and restores them. On by default, 20 versions
+        // per entry and language (1-500), false = off. Stored in
+        // writable/history/ — back it up with site/content/.
+        // "history" => ["keep" => 20],
 
         // Search log (station0 >= 0.17.1): count what visitors search for on the
         // site — words only, no IP or visitor — and show top queries and those

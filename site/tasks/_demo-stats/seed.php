@@ -13,8 +13,9 @@
  * browser, OS …); the "fingerprint" is a made-up token, never an IP or a
  * user agent.
  *
- * 404 log: the redirects plugin's own migrations create the tables; the
- * rows follow what Log::record404() writes (path, hits, first / last seen,
+ * 404 log: the redirects plugin's Log sets up its own file
+ * (writable/redirects.sqlite, station0 >= 0.60.19) and first moves in what an
+ * older version left in db.sqlite; the rows follow what Log::record404() writes (path, hits, first / last seen,
  * daily counts, referrers without query, internal flag), backdated, and
  * Log::prune() trims them to `logLimit` / `logDays` at the end.
  */
@@ -23,12 +24,11 @@ use Station0\Bootstrap;
 use Station0\Plugin\Analytics\Detect;
 use Station0\Plugin\Analytics\Plugin as AnalyticsPlugin;
 use Station0\Plugin\Analytics\Store;
-use Station0\Plugin\Migrations;
-use Station0\Plugin\Plugins;
 use Station0\Plugin\Redirects\Log;
 use Station0\Plugin\Redirects\Rules;
 use Station0\Service\ContentRepository;
 use Station0\Service\Page;
+use Station0\Support\Sqlite;
 
 if (!class_exists('Station0DemoStats', false)) {
     final class Station0DemoStats
@@ -93,7 +93,7 @@ if (!class_exists('Station0DemoStats', false)) {
             } elseif (!$redirects->config('log404')) {
                 ($this->say)('warn', 'The redirects plugin has log404 off — no 404 log seeded.');
             } else {
-                $ok = $this->seed404($plugins, $redirects->config()) && $ok;
+                $ok = $this->seed404($redirects->config()) && $ok;
             }
             return $ok ? 0 : 1;
         }
@@ -365,22 +365,19 @@ if (!class_exists('Station0DemoStats', false)) {
 
         // ── 404 log ──────────────────────────────────────────────────────
 
-        private function seed404(Plugins $plugins, array $opt): bool
+        private function seed404(array $opt): bool
         {
-            $dbFile = (string) ($this->config['paths']['db'] ?? '');
-            if ($dbFile === '' || !is_file($dbFile)) {
-                ($this->say)('warn', '404 log: no database at ' . $this->rel($dbFile) . ' — run any console command or open the site first.');
-                return false;
-            }
-            $pdo = new \PDO('sqlite:' . $dbFile);
-            $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+            // The same file and options as the plugin's own service.
+            $dbFile = dirname((string) $this->config['paths']['cache']) . '/' . Log::FILE;
+            $legacy = (string) ($this->config['paths']['db'] ?? '');
+            $sqlite = Sqlite::options($this->config);
+            $log = (new Log($dbFile, $opt['ignore404'], (int) $opt['logLimit'], (int) $opt['logDays'],
+                $legacy !== '' ? $legacy : null, $sqlite))->patient();
             if (!$this->dryRun) {
-                Migrations::apply($pdo, $plugins->migrations());   // the plugin's own tables, if not there yet
+                $log->entries(1);   // creates the file and moves the old rows in
             }
-            $log = new Log($pdo, $opt['ignore404'], (int) $opt['logLimit'], (int) $opt['logDays']);
-
-            $existing = $this->tableExists($pdo, 'station0_404')
-                ? (int) $pdo->query('SELECT COUNT(*) FROM station0_404')->fetchColumn() : 0;
+            // A dry run creates nothing: count in both places.
+            $existing = $this->loggedPaths($dbFile) + ($this->dryRun ? $this->loggedPaths($legacy) : 0);
             if ($existing > 0 && !$this->replace) {
                 ($this->say)('warn', "404 log already holds {$existing} paths — left alone. Run with replace to start over.");
                 return true;
@@ -467,6 +464,7 @@ if (!class_exists('Station0DemoStats', false)) {
                 return true;
             }
 
+            $pdo = Sqlite::open($dbFile, ['busyMs' => Log::PATIENT_MS] + $sqlite);
             $pdo->exec('BEGIN IMMEDIATE');
             try {
                 if ($this->replace) {
@@ -511,6 +509,18 @@ if (!class_exists('Station0DemoStats', false)) {
             $log->prune();
             ($this->say)('ok', '404 log: ' . count($rows) . ' paths recorded.');
             return true;
+        }
+
+        /** Paths in the 404 log of a database file (0 = no file or no table). */
+        private function loggedPaths(string $file): int
+        {
+            if ($file === '' || !is_file($file) || filesize($file) === 0) {
+                return 0;
+            }
+            $pdo = new \PDO('sqlite:' . $file, null, null, [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]);
+            $pdo->exec('PRAGMA busy_timeout = ' . Log::PATIENT_MS);
+            return $this->tableExists($pdo, 'station0_404')
+                ? (int) $pdo->query('SELECT COUNT(*) FROM station0_404')->fetchColumn() : 0;
         }
 
         // ── Helpers ──────────────────────────────────────────────────────

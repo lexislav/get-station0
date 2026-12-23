@@ -29,7 +29,7 @@ SHOTS = [
     ('admin-page-editor',      'admin',             '/admin/pages/catalog/desk-lamp/edit', {}),
     ('admin-files-used-by',    'admin',             '/admin/pages/catalog/desk-lamp/edit', {'clip': ['#page-files', '#used-by']}),
     ('admin-quick-search',     'admin',             '/admin/pages', {'do': 'quick_search'}),
-    ('admin-edit-conflict',    'admin',             '/admin/pages/guide/media/edit', {'do': 'conflict', 'clip': ['.edit-head', '.edit-conflict', '#page-title'], 'top': True}),
+    ('admin-edit-conflict',    'admin',             '/admin/pages/guide/typography/edit', {'do': 'conflict', 'clip': ['.edit-head', '.edit-conflict', '#page-title'], 'top': True}),
     ('admin-profile-dark',     'admin',             '/admin/profile', {'do': 'dark'}),
     ('editor-layout-product',  'editor-layout',     '/admin/pages/catalog/desk-lamp/edit', {}),
     ('editor-layout-details',  'editor-layout',     '/admin/pages/catalog/desk-lamp/edit#tab-details', {}),
@@ -52,6 +52,8 @@ SHOTS = [
     ('tasks-run',              'tasks',             '/admin/tasks/content-report', {'do': 'run_task'}),
     ('plugins-settings',       'plugins',           '/admin/seo/settings', {}),
     ('media-image-defaults',   'media',             '/admin/pages/guide/media/edit', {'do': 'lightbox', 'wait': 1.0}),
+    # Last: it saves the page.
+    ('admin-history',          'admin',             '/admin/pages/blog/editing-basics/edit', {'do': 'history'}),
 ]
 
 
@@ -233,10 +235,10 @@ def act(cdp, what, site):
             cdp.settle()
     elif what == 'conflict':
         # Someone else changes the file while the form is open, then we save.
-        f = os.path.join(site, 'site', 'content', 'pages', 'guide', 'media', 'topic.txt')
+        f = os.path.join(site, 'site', 'content', 'pages', 'guide', 'typography', 'topic.txt')
         t = open(f).read()
-        open(f, 'w').write(t.replace('Title: Media', 'Title: Media and images', 1))
-        cdp.js("(() => { const t = document.querySelector('#page-title'); t.value = 'Media files';"
+        open(f, 'w').write(t.replace('Title: Typography', 'Title: Typography and languages', 1))
+        cdp.js("(() => { const t = document.querySelector('#page-title'); t.value = 'Typography rules';"
                " t.dispatchEvent(new Event('input', {bubbles: true})); })()")
         time.sleep(0.3)
         cdp.js("document.querySelector('#save-btn').disabled = false; document.querySelector('#save-btn').click()")
@@ -251,6 +253,14 @@ def act(cdp, what, site):
                " i.scrollIntoView({block: 'center'}); i.focus(); i.value = 'be';"
                " i.dispatchEvent(new Event('input', {bubbles: true})); })()")
         time.sleep(0.5)
+    elif what == 'history':
+        # Two saves with another title, then the History screen (≥ 0.61).
+        for title in ('Editing in a nutshell', 'Editing basics for new authors'):
+            cdp.js("(() => { const t = document.querySelector('#page-title'); t.value = %s;"
+                   " t.dispatchEvent(new Event('input', {bubbles: true}));"
+                   " const b = document.querySelector('#save-btn'); b.disabled = false; b.click(); })()" % json.dumps(title))
+            cdp.settle()
+        cdp.go(cdp.js("document.querySelector('a[href*=\"/history\"]').href"))
     elif what == 'run_task':
         cdp.js("document.querySelector('form[action$=\"/run\"] button[type=submit]').click()")
         cdp.settle()

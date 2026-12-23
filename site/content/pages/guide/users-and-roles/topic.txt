@@ -10,8 +10,7 @@ Summary: Who can do what in the admin. Five fixed roles — admin, chief editor,
 - type: text
   body: |
     User accounts live in the SQLite database `writable/db.sqlite`, next to
-    other runtime data (member sign-ins, rate limits, the 404 log of the
-    redirects plugin) — never content. Back it up with `site/`. Every
+    other runtime data (member sign-ins, rate limits) — never content. Back it up with `site/`. Every
     account has one **role**. There are five,
     and they are fixed — a site can't define its own.
 

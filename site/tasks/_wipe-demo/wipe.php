@@ -10,13 +10,14 @@
  * A demo file you changed is kept unless `force`; files you added are never
  * touched, and a folder that still holds them stays. Files in blank/ replace
  * their demo originals (layout, error pages, CSS) or fill a gap (homepage).
- * The traffic statistics and the 404 log (demo-stats seed) are emptied.
+ * The traffic statistics and the 404 log (demo-stats seed) are emptied, and
+ * the previous versions (content history) of the removed demo texts go too.
  */
 
 if (!function_exists('station0_wipe_demo')) {
     /**
      * @param array{projectRoot: string, siteRoot?: string, publicDir?: string, cacheDir?: string,
-     *              dbFile?: string, analyticsDb?: string,
+     *              dbFile?: string, analyticsDb?: string, redirectsDb?: string,
      *              dryRun?: bool, force?: bool, removeTool?: bool} $opt
      * @param callable(string $level, string $text): void $say  level: info|ok|warn
      * @return array{removed: int, reset: int, kept: int}
@@ -211,14 +212,16 @@ PHP;
 
         // 6. Statistics about the demo pages: the traffic statistics
         //    (analytics plugin, its own database) and the 404 log
-        //    (redirects plugin, tables in writable/db.sqlite) — the
-        //    demo-stats seed and any visits counted since. User accounts
-        //    and the rest of db.sqlite stay.
+        //    (redirects plugin, also its own database; before station0
+        //    0.60.19 tables in writable/db.sqlite) — the demo-stats seed
+        //    and any visits counted since. User accounts and the rest of
+        //    db.sqlite stay.
+        $log404  = ['station0_404', 'station0_404_daily', 'station0_404_refs', 'station0_redirect_hits'];
         $runtime = [
             $opt['analyticsDb'] ?? dirname($cache) . '/analytics.sqlite'
                 => ['hits', 'visits', 'daily', 'daily_dim', 'salt'],
-            $opt['dbFile'] ?? $root . '/writable/db.sqlite'
-                => ['station0_404', 'station0_404_daily', 'station0_404_refs', 'station0_redirect_hits'],
+            $opt['redirectsDb'] ?? dirname($cache) . '/redirects.sqlite' => $log404,
+            $opt['dbFile'] ?? $root . '/writable/db.sqlite'              => $log404,
         ];
         foreach ($runtime as $file => $tables) {
             if (!is_file($file) || filesize($file) === 0 || !class_exists(PDO::class)) {
@@ -251,7 +254,30 @@ PHP;
             }
         }
 
-        // 7. This tool itself.
+        // 7. Content history (station0 >= 0.61): the previous versions of the
+        //    removed demo texts, or a new page at the same address would
+        //    start with them. The history of everything that stays is kept.
+        $history  = dirname($cache) . '/history';
+        $versions = 0;
+        foreach (array_keys($gone) as $file) {
+            if (!str_starts_with($file, $site . '/content/') || !str_ends_with($file, '.txt')) {
+                continue;
+            }
+            // topic.txt => "_" (default language), topic.en.txt => "en"
+            $key = explode('.', basename($file, '.txt'))[1] ?? '_';
+            $dir = $history . substr(dirname($file), strlen($site . '/content')) . '/.v';
+            foreach (glob($dir . '/' . $key . '.*') ?: [] as $version) {
+                $versions += str_ends_with($version, '.txt') ? 1 : 0;
+                $dry || unlink($version);
+            }
+            // The folders this leaves empty (rmdir refuses the others).
+            for ($d = $dir; !$dry && $d !== $history && is_dir($d) && @rmdir($d); $d = dirname($d));
+        }
+        if ($versions > 0) {
+            $say('info', "{$would}clear    the history of the removed pages and items ({$versions} versions)");
+        }
+
+        // 8. This tool itself.
         if (!empty($opt['removeTool'])) {
             $rel = ltrim(substr($tool, strlen($root)), '/');
             $say('info', "{$would}remove   " . dirname($rel) . '/wipe-demo.php and ' . $rel . '/');

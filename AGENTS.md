@@ -7,9 +7,12 @@ is in [README.md](README.md).
 Station0 is a flat-file CMS on Slim 4 + Twig 3. Content is plain text in
 `site/content/`, templates are Twig in `site/templates/`, the admin edits the
 same files. SQLite (`writable/db.sqlite`) holds no content — only runtime
-data: user accounts, member sign-ins and links, rate limits, plugin
-migrations and (redirects plugin) the 404 log and hit counts. The analytics
-plugin keeps its statistics in `writable/analytics.sqlite`.
+data: user accounts, member sign-ins and links, rate limits and plugin
+migrations. Statistics have files of their own: `writable/analytics.sqlite`
+(analytics plugin), `writable/redirects.sqlite` (redirects plugin: 404 log and
+hit counts, *≥ 0.60.19*; before in `db.sqlite`) and
+`writable/search-log.sqlite`. Previous versions of content are text files in
+`writable/history/` *(≥ 0.61)*.
 
 ## Ground rules
 
@@ -557,6 +560,17 @@ returns / discards it). Proposal files are never content files: the
 index, search, relations, sitemap and `/media` skip them. Don't create or
 edit them by hand, and don't name a template `pending`.
 
+Content history *(≥ 0.61)*: every save that changes the text of a page or
+item keeps the version it replaced — *History* on the edit form compares
+and restores (never status, dates, address, template or order; a restore can
+be undone the same way). On by default, 20 versions per entry and language:
+`"history" => ["keep" => 20]` in `site/config.php`, `false` = off. A save that
+changes nothing makes no version. Tasks saving through the repositories are
+recorded; a file edited by hand only with the next save that changes it — for
+hand edits rely on Git. Stored in `writable/history/`: back it up, keep it on
+deploys, don't edit it. Deleting a page deletes its history; images have
+none. See `vendor/lexislav/station0/docs/content-history.md`.
+
 Two-factor sign-in *(≥ 0.41)*: each admin account can add an
 authenticator-app code (TOTP) on its profile, with one-time recovery codes.
 `ADMIN_REQUIRE_2FA=true` (or roles: `admin,chief-editor`) in the production
@@ -849,7 +863,8 @@ For a WordPress move, redirect `/feed` to the new feed with a rule. See
   "Behind a proxy".
 - **Shared hosting / network storage** *(≥ 0.40)*: when `app.log` shows
   `disk I/O error`, `database is locked` or `file is not a database` for
-  `relations.sqlite` / `search.sqlite` / `analytics.sqlite` (usually in
+  `relations.sqlite` / `search.sqlite` / `analytics.sqlite` /
+  `redirects.sqlite` (usually in
   bursts of parallel crawler requests), the web root is likely on network
   storage, where SQLite's WAL mode does not work: set
   `"sqlite" => ["journal" => "delete"]` (optionally `"busyMs" => 2000`).
@@ -908,6 +923,7 @@ For a WordPress move, redirect `/feed` to the new feed with a rule. See
 - `vendor/lexislav/station0/docs/multilingual.md` — languages, translations, slugs.
 - `vendor/lexislav/station0/docs/media.md` — uploads, limits, the image field, shrinking, `_media.yaml`.
 - `vendor/lexislav/station0/docs/admin-access.md` — roles, contributors and review, two-factor sign-in, trusted devices.
+- `vendor/lexislav/station0/docs/content-history.md` — previous versions: what makes one, restoring, storage *(≥ 0.61)*.
 - `vendor/lexislav/station0/docs/content-query.md` — `pages()`, `where`, facets, relations.
 - `vendor/lexislav/station0/docs/search.md` — full-text search, the search log.
 - `vendor/lexislav/station0/docs/required-fields.md` — `required` / `min` and `fields:check`.

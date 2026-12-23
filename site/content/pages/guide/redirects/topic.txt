@@ -74,7 +74,9 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     Every miss that no rule answers is counted in SQLite: the path (without
     its query), hits per day and up to ten referrers. No IP addresses or user
     agents. Scanner noise (`/wp-*`, `*.php`, `/.env`, …) is skipped — see
-    `ignore404` in `docs/redirects.md`.
+    `ignore404` in `docs/redirects.md`. The log has a file of its own,
+    `writable/redirects.sqlite` *(≥ 0.60.19)*, so a burst of bots never
+    holds up sign-ins.
 
     The **Redirects → 404 log** tab *(≥ 0.17.2)* shows:
 
