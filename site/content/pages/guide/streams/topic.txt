@@ -21,6 +21,9 @@ Demo: /blog
     - In the admin, new pages under `/blog` can only use the `article`
       template, and the *Streams* tab lists the records of every stream with
       their state, date and author.
+    - The form of a new record asks only what is left to choose
+      *(station0 ≥ 0.62)*: its place is text (*In Blog*), and the template is
+      shown only when the stream allows several.
     - The template lists the children:
 
     ```twig

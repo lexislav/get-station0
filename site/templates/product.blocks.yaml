@@ -3,6 +3,7 @@
 #
 # It also arranges the editor (station0 >= 0.16, see /guide/editor-layout):
 # two content tabs, the shop data in the right column, fields side by side.
+label: Product
 tabs:
   content: { label: Product, blocks: true }      # the page builder sits here
   details: { label: Details, fields: [specs, datasheet, related] }
