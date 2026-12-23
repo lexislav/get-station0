@@ -41,7 +41,7 @@ Summary: Optional features you switch on in site/config.php — bundled with Sta
     | Admin menu | its own tab with its own screens (*Redirects*) |
     | Settings | a form for the options admins may change (*seo*: AI crawlers) |
     | Console | commands (`redirects:list` …) |
-    | Database | its own SQLite tables (the 404 log) |
+    | Database | its own SQLite tables or file (the 404 log) |
 
     The [redirects plugin](/guide/redirects) uses almost all of these; the
     [seo plugin](/guide/seo) fills the `<head>`, adds the *Search & sharing*

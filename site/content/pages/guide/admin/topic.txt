@@ -2,7 +2,7 @@ Title: Working in the admin
 Template: topic
 Status: published
 Sort: 15
-Summary: A tour of the admin — sidebar, page tree, the page editor and its right column, ⌘K search, "Used by", edit conflicts, your profile and dark mode.
+Summary: A tour of the admin — sidebar, page tree, the page editor and its right column, ⌘K search, "Used by", edit conflicts, history, your profile and dark mode.
 Demo: /admin
 ---
 - type: text
@@ -65,7 +65,7 @@ Demo: /admin
     - The **right column** holds *Visibility* (status, schedule, listing —
       see [Visibility](/guide/visibility)), *Address & template* (slug and
       template), any fields the template puts there, the page's **Files**,
-      **Used by** and *Delete page*.
+      **Used by**, *Delete page* and **History**.
     - On a wide monitor the admin uses the room *(≥ 0.60)*: on a 1920 px
       screen the editor is about 1140 px wide and the right column 340 px,
       while text in the editors and textareas still wraps at a readable
@@ -94,7 +94,7 @@ Demo: /admin
     links to them, and deleting the page warns how many references would
     break. See [Queries and relations](/guide/queries).
 
-    ![A red notice above the title: the page was changed by someone else since you opened it, with the buttons Overwrite with my version and Reload (discard my changes)](admin-edit-conflict.webp)
+    ![A red notice above the title: the page was changed by someone else since you opened it, how the title in the form differs from the stored one, and the buttons Overwrite with my version and Reload (discard my changes)](admin-edit-conflict.webp)
     *The notice after a save that would overwrite someone else's change.*
 
     ### Edit conflicts
@@ -104,7 +104,8 @@ Demo: /admin
     import, a `git pull` — your save is refused instead of silently
     overwriting theirs. The form comes back with your input and a notice:
     **Overwrite with my version** or **Reload** to see theirs. On a
-    translation tab only the translation file counts. *(≥ 0.15.7)*
+    translation tab only the translation file counts. *(≥ 0.15.7)* The
+    notice also shows what the other person changed *(≥ 0.61)*.
 
     The same goes for the rest of your editing *(≥ 0.44.1)*: **Delete** on
     the edit form deletes nothing if the page changed after you opened it
@@ -113,6 +114,29 @@ Demo: /admin
     undone and the list reloads with a notice; and if someone moves or
     renames the page while you edit it, *Save* brings the form back at its
     new address with your changes kept, instead of *Not found*.
+
+    ### History
+
+    Every save that changes the text of a page or a collection item keeps
+    the version it replaced *(≥ 0.61)*. **History** at the end of the right
+    column lists them with author and time and compares each with the
+    current text, field by field. *Restore this version* brings the text
+    back; *Open in the form* lets you adjust it first. A restore is an
+    ordinary save, so you can undo it the same way.
+
+    - A restore never changes status, dates, address, template or order.
+    - A save that changes nothing makes no version.
+    - Each language has its own history, and a deleted translation can be
+      restored from it, as a draft.
+    - Images have no history, and deleting a page deletes its versions.
+
+    The site keeps 20 versions per page and language; `"history" =>
+    ["keep" => 50]` in `site/config.php` changes the number, `false` turns
+    it off. They are stored in `writable/history/`, outside the content —
+    include it in your backups.
+
+    ![The History screen of an article: the current version and two older ones with time and author on the left; on the right the selected version compared with the current title, and the buttons Restore this version and Open in the form](admin-history.webp)
+    *The history of an article after two saves.*
 
     ![The quick search dialog over the page tree: the query lamp finds Desk lamp, Page fields, Editor layout and Pages are folders, with highlighted snippets and keyboard hints](admin-quick-search.webp)
     *⌘K with the query "lamp".*

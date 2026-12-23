@@ -83,8 +83,9 @@ php vendor/bin/console task:run wipe-demo --confirm=WIPE --remove_tool
 It removes the demo pages, collections, block types (all but `text`, `image` and `video`), page
 templates, the contact action, the demo task `log-blog-saves`, the redirect
 rules and menu groups, the `demo-stats` task; empties the traffic statistics
-(`writable/analytics.sqlite`) and the 404 log (seeded or not — they describe
-the demo pages); resets `layout.twig`, `404.twig`, `410.twig` and
+(`writable/analytics.sqlite`) and the 404 log (`writable/redirects.sqlite`;
+seeded or not — they describe the demo pages); drops the content history of
+the removed pages; resets `layout.twig`, `404.twig`, `410.twig` and
 `site.css` to plain versions; creates a one-line homepage
 (`site/content/pages/page.txt`); turns the demo's `/login` page off in
 `site/config.php` and clears the cache. User accounts, `.env`, `vendor/`, the
@@ -114,7 +115,7 @@ mysite/
 │       └── blocks/         ← page-builder block types
 │           ├── text/, image/, video/, gallery/, callout/, quote/, faq/
 │           └── features/, person/, related/, shared/   (the Layout block `columns` is built in)
-├── writable/               ← cache, sessions, logs, db.sqlite (created automatically)
+├── writable/               ← cache, sessions, logs, history, db.sqlite (created automatically)
 ├── vendor/                 ← Station0 core + dependencies
 └── .env                    ← environment settings
 ```
@@ -907,6 +908,8 @@ The only finer controls are `roles` on [admin menu groups](#admin-menu-groups) (
 
 Create users in the admin (*Users*, admins and chief editors) or with `php vendor/bin/console user:create <username> <email> [admin|chief-editor|editor|contributor|member]`. Accounts can be created and deleted, not edited. You can't delete your own account or the last admin. Password reset by e-mail needs working SMTP settings. Since station0 0.28 *Users* can mail an account a one-time link (*send link*: a password-reset link for admin accounts, a sign-in link for members), and the *New user* form can send an invitation instead of setting a password (the person chooses their own within 72 hours). The demo's `/guide/users-and-roles` page has the full permission table.
 
+**Content history** *(station0 ≥ 0.61)*: every save that changes the text of a page or collection item keeps the version it replaced. *History* on the edit form lists the versions with author and time, compares them with the current text and restores one — never its status, dates, address, template or order, and a restore can be undone the same way. A save that changes nothing makes no version. On by default with 20 versions per entry and language; `"history" => ["keep" => 50]` in `site/config.php` changes that, `false` turns it off. Files have no history, and deleting a page deletes its versions. Reference: [docs/content-history.md](https://github.com/lexislav/station0/blob/main/docs/content-history.md).
+
 **Two-factor sign-in** *(station0 ≥ 0.41)*: on *Your profile* every admin account can turn on a code from an authenticator app (scan the QR code, save the six one-time recovery codes); the sign-in then asks for the code after the password. `ADMIN_REQUIRE_2FA=true` (or a list of roles, e.g. `admin,chief-editor`) in `.env` makes it mandatory — set it in production only, so local copies and staging keep it optional (`site/config.php` reads it into `"admin" => ["require2fa" => …]`). Someone who lost their phone and codes: *reset 2FA* on the *Users* screen or `php vendor/bin/console user:2fa-reset <username|email>`. Accounts with 2FA can't use the public member sign-in. *(station0 ≥ 0.42)* The secrets are stored encrypted with `TWO_FACTOR_KEY` from `.env`, else `writable/2fa.key` (generated on first use) — take the key along when moving the site and keep it apart from database backups; a lost key leaves only the recovery codes. Profiles can also make new recovery codes, the account owner gets an e-mail whenever 2FA is turned on or off, and a password change signs out other devices. *(station0 ≥ 0.44)* After the code, *Trust this device for 30 days* lets that browser sign the account in with the password only; a password change, turning 2FA off or a reset, and new recovery codes end it, and *Your profile* lists trusted browsers with *Forget* / *Forget all*. `"admin" => ["trustDays" => 30]` in `site/config.php` changes the days (0 = no such option). Reference: `vendor/lexislav/station0/docs/admin-access.md`.
 
 ---
@@ -1122,7 +1125,7 @@ Translators get a "Not translated: <language>" filter above the page tree and "S
 
 **Behind a proxy** *(station0 ≥ 0.37)*: on shared hosting behind a proxy (Forpsi, Wedos), Cloudflare or a load balancer PHP sees the proxy's address for everyone. Add `"proxy" => ["trusted" => "auto"]` to `site/config.php` (or a list of the proxy's CIDRs; `"*"` only when the site can't be reached past the proxy): the visitor's address is then read from `X-Forwarded-For` from the right, so a browser can't fake it — rate limits and analytics tell visitors apart again — and https from `X-Forwarded-Proto`. The analytics report warns when this is missing. Details: [docs/routing.md → Behind a proxy](https://github.com/lexislav/station0/blob/main/docs/routing.md#behind-a-proxy-037).
 
-**Shared hosting / network storage** *(station0 ≥ 0.40)*: the relation and search indexes, the search log and the analytics statistics are SQLite files in WAL mode, which does not work when the web root sits on network storage shared between web nodes. Symptoms in `writable/logs/app.log`, mostly while a crawler sends many requests at once: `disk I/O error`, `database is locked`, `file is not a database`. Set `"sqlite" => ["journal" => "delete"]` in `site/config.php` (and ask the host whether the storage is NFS / shared). `php vendor/bin/console sqlite:check` *(station0 ≥ 0.41.2)* run on the server tests WAL there, names the file system and counts those errors in the log, then prints the setting to use. Pages never fail because of it — a busy store answers empty for that request — but "related" lists and search miss results meanwhile. Before station0 0.60.18 the search index file also grew with every full rebuild (after some updates, or an edited schema), which slowed down searches for common words on such storage; after updating, run `php vendor/bin/console search:rebuild` once to shrink it. Details: [station0 README → Shared hosting / network storage](https://github.com/lexislav/station0/blob/main/README.md#shared-hosting--network-storage-sqlite).
+**Shared hosting / network storage** *(station0 ≥ 0.40)*: the relation and search indexes, the search log, the 404 log and the analytics statistics are SQLite files in WAL mode, which does not work when the web root sits on network storage shared between web nodes. Symptoms in `writable/logs/app.log`, mostly while a crawler sends many requests at once: `disk I/O error`, `database is locked`, `file is not a database`. Set `"sqlite" => ["journal" => "delete"]` in `site/config.php` (and ask the host whether the storage is NFS / shared). `php vendor/bin/console sqlite:check` *(station0 ≥ 0.41.2)* run on the server tests WAL there, names the file system and counts those errors in the log, then prints the setting to use. Pages never fail because of it — a busy store answers empty for that request — but "related" lists and search miss results meanwhile. Before station0 0.60.18 the search index file also grew with every full rebuild (after some updates, or an edited schema), which slowed down searches for common words on such storage; after updating, run `php vendor/bin/console search:rebuild` once to shrink it. Details: [station0 README → Shared hosting / network storage](https://github.com/lexislav/station0/blob/main/README.md#shared-hosting--network-storage-sqlite).
 
 A short name loads a plugin bundled with Station0. Plugins can add admin tabs, routes, console commands, panels on the page edit form and *(station0 ≥ 0.14)* their own fields in it, saved with the page.
 
@@ -1219,7 +1222,7 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 ```
 
-**Backups:** `site/` holds your content, templates and redirect rules — keeping it in Git is the easiest backup. Back up `writable/db.sqlite` too: it holds the accounts.
+**Backups:** `site/` holds your content, templates and redirect rules — keeping it in Git is the easiest backup. Back up `writable/db.sqlite` too: it holds the accounts. Previous versions of pages and items *(station0 ≥ 0.61)* are in `writable/history/`; back it up as well if you want to keep them, and keep `writable/` when you deploy.
 
 ### What's in the database
 
@@ -1232,10 +1235,8 @@ Content never goes into the database. `writable/db.sqlite` (created automaticall
 | Member sign-ins (pass cookies) and one-time sign-in links | `station0_passes`, `station0_login_links` | 0.9 |
 | Rate limits for sign-ins and site actions | `station0_throttle` | 0.9 |
 | Which plugin migrations have run | `station0_migrations` | 0.10 |
-| 404 log and redirect hit counts (redirects plugin, only when enabled) | `station0_404`, `station0_redirect_hits` | 0.10.1 |
-| 404 daily counts and referrers (redirects plugin; no IPs or user agents) | `station0_404_daily`, `station0_404_refs` | 0.17.2 |
 
-The analytics plugin *(station0 ≥ 0.21)* keeps its statistics in a file of its own, `writable/analytics.sqlite` (no IPs or user agents; `cache:clear` keeps it).
+The analytics plugin *(station0 ≥ 0.21)* keeps its statistics in a file of its own, `writable/analytics.sqlite` (no IPs or user agents; `cache:clear` keeps it). So does the redirects plugin with its 404 log and hit counts: `writable/redirects.sqlite` *(station0 ≥ 0.60.19)*. Older versions kept them in `db.sqlite`; they move over by themselves on the first use.
 
 Losing it means re-creating accounts, and members sign in again; the content is unaffected. The key of the encrypted 2FA secrets (`writable/2fa.key` or `TWO_FACTOR_KEY`) belongs with the site, not in the same backup as the database.
 

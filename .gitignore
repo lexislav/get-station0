@@ -5,6 +5,9 @@
 /writable/logs/*
 /writable/db.sqlite
 /writable/analytics.sqlite*
+/writable/redirects.sqlite*
+/writable/search-log.sqlite*
+/writable/history/
 /writable/thumbs.key
 /writable/indexnow.key
 /writable/2fa.key

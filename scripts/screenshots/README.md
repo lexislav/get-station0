@@ -53,7 +53,7 @@ options). Options: `clip` (CSS selectors; the shot is their bounding box),
 | `admin-page-editor.webp` | admin | `/admin/pages/catalog/desk-lamp/edit` | — |
 | `admin-files-used-by.webp` | admin | same | clip `#page-files`, `#used-by` |
 | `admin-quick-search.webp` | admin | `/admin/pages` | ⌘K dialog opened, query "lamp" |
-| `admin-edit-conflict.webp` | admin | `/admin/pages/guide/media/edit` | the copy's `topic.txt` is changed on disk after the form opened, then Save |
+| `admin-edit-conflict.webp` | admin | `/admin/pages/guide/typography/edit` | the copy's `topic.txt` is changed on disk after the form opened, then Save |
 | `admin-profile-dark.webp` | admin | `/admin/profile` | Appearance → Dark (set back to System afterwards) |
 | `editor-layout-product.webp` | editor-layout | `/admin/pages/catalog/desk-lamp/edit` | — |
 | `editor-layout-details.webp` | editor-layout | same `#tab-details` | — |
@@ -76,6 +76,7 @@ options). Options: `clip` (CSS selectors; the shot is their bounding box),
 | `tasks-run.webp` | tasks | `/admin/tasks/content-report` | Run clicked, waits for the output |
 | `plugins-settings.webp` | plugins | `/admin/seo/settings` | — |
 | `media-image-defaults.webp` | media | `/admin/pages/guide/media/edit` | *Enlarge* on the first gallery row: lightbox + `_media.yaml` defaults panel |
+| `admin-history.webp` | admin | `/admin/pages/blog/editing-basics/edit` | saved twice with another title, then *History*; last, because it changes the page |
 
 A new shot: add a row to `SHOTS`, run the script for it, put
 `![meaningful alt](name.webp)` and an italic caption into the topic's text
