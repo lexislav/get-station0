@@ -421,7 +421,7 @@ Details:
 
 ### Images in text blocks
 
-Since station0 0.43.1 the `text` block's editor has **no image button**: an image file dropped or pasted into it is ignored, and a paste from Word leaves images out with a notice. Pictures go in an **image block**, a **gallery block** or an `image` field (like the desk lamp's *Hero image*), which have alt text, captions and sizes. Images a text block already holds keep rendering.
+Since station0 0.43.1 the `text` block's editor has **no image button**: an image file dropped or pasted into it is ignored, and a paste from Word leaves images out with a notice. Pictures go in an **image block**, a **gallery block** or an `image` field (like the desk lamp's *Hero image*), which have alt text, captions and sizes. Images a text block already holds keep rendering, show in the editor and can be moved within the page by cut and paste *(station0 ≥ 0.63)*.
 
 To offer images in text blocks again — button, upload, drop and paste — set it per template in the manifest, or for the whole site in `site/config.php` (a template's setting wins):
 
