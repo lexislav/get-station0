@@ -109,7 +109,8 @@ Summary: Files live next to the page that uses them. Images are resized on deman
     (to 1200 px, with a 2× `srcset` and `loading="lazy"`). The text
     block's editor has no image button unless the template sets
     `textBlock: { images: true }` *(≥ 0.43.1)*; images already stored, like
-    this one, still render:
+    this one, still render. The editor shows them, and cut and paste moves
+    them between the texts of the page *(≥ 0.63)*:
 
     ```markdown
     ![Lake](lake.jpg)

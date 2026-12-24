@@ -57,6 +57,10 @@ Demo: /admin
       even a draft, for signed-in editors), *Cancel* and *Save* — ⌘S /
       Ctrl+S saves too (also a collection item, *≥ 0.34*). It stays at the top
       while you scroll.
+    - **Unsaved text is safe** *(≥ 0.63)*: *Save* is on when there is
+      something to save, and leaving the form with changes asks first. If
+      you were signed out meanwhile, *Save* offers to sign in in a new tab
+      and then saves the same form.
     - Under the big **title** with its state pill come the tabs: *Content*
       (the template's *Page details* and the *Content blocks* of the
       [page builder](/guide/page-builder)) and *SEO &
