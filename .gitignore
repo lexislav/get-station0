@@ -7,6 +7,7 @@
 /writable/analytics.sqlite*
 /writable/redirects.sqlite*
 /writable/search-log.sqlite*
+/writable/.sqlite-health/
 /writable/history/
 /writable/thumbs.key
 /writable/indexnow.key

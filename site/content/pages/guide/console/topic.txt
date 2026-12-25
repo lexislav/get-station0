@@ -28,7 +28,7 @@ Summary: Everything you can do from the terminal — run it from the project roo
     | `collections:retitle <name> [--dry-run]` | Rebuilds computed collection titles |
     | `assets:shrink [--dry-run]` | Shrinks stored images with the `media.shrink` settings *(≥ 0.51)* |
     | `fields:check [--template=a,b] [--collection=c]` | Lists published content with empty required fields *(≥ 0.19.1)* |
-    | `sqlite:check [--days=N] [--since=…]` | Does SQLite's WAL journal work on this storage? Prints the setting to use *(≥ 0.41.2)* |
+    | `sqlite:check [--days=N] [--since=…]` | Does SQLite's WAL journal work on this storage? Prints the setting to use *(≥ 0.41.2)* and checks every database for damage *(≥ 0.64)* |
     | `pages:orphans [--delete]` | Lists (removes) sub-pages left behind on disk by page deletes before 0.56 *(≥ 0.56)* |
     | `mail:test <email>` | Sends a test e-mail with the `MAIL_*` settings and prints the outcome *(≥ 0.36)* |
     | `task:list`, `task:run <name> --param=value` | Site [tasks](/guide/tasks) |
