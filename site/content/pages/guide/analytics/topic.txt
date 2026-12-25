@@ -123,6 +123,15 @@ Summary: The bundled analytics plugin counts visitors without cookies and withou
     and removes the task — a real site starts from zero. To skip the seed
     at install: `STATION0_DEMO_STATS=0 composer create-project …`.
 
+    ## Damaged database
+
+    *(station0 ≥ 0.64)* Some shared hosting keeps files on network storage,
+    where two writes at once can damage a database. Station0 checks the
+    statistics once a day and repairs them by itself; the file as it was
+    stays next to the new one. When a safe repair isn't possible, the file
+    is kept, counting stops and **Tools → Traffic** says what to do. Admins
+    can check every database at **Settings → Databases**.
+
     ## Your privacy policy
 
     No consent banner does not mean no information duty: say in the privacy

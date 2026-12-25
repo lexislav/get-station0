@@ -886,6 +886,15 @@ For a WordPress move, redirect `/feed` to the new feed with a rule. See
   changes its format, an edited schema) left a larger file, which made
   searches for common words slower on such storage; after updating, run
   `php vendor/bin/console search:rebuild` once to shrink it.
+  *(≥ 0.64)* Damaged `analytics.sqlite`, `redirects.sqlite` and
+  `search-log.sqlite` are found by a daily check and repaired after a response;
+  the file as it was stays as `<file>.before-repair-<date>` or
+  `<file>.damaged-<date>`, with a line in `app.log`. Statistics that can't be
+  repaired safely are kept and counting stops (the Traffic page says so) —
+  never delete that file, repair a copy. `journal: delete` does not replace
+  working file locks. `writable/db.sqlite` (accounts) is only checked, never
+  repaired: back it up. Check every database with `sqlite:check` or in the
+  admin at *Settings → Databases*.
 - **Links:** build them with `url(page)` — every page has one canonical URL
   (lower-case, no trailing slash) and other spellings cost a 301 *(≥ 0.15.4)*.
 - **Forms and caching:** printing `csrf.name` / `csrf.value` starts a session
