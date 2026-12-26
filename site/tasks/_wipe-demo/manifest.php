@@ -117,7 +117,7 @@ return [
     'site/content/pages/guide/visibility/unlisted/page.txt' => 'd0f1dad46aae2a4b572fe996736b6a000a078944',
     'site/content/pages/hero.jpg' => '926bc1126937b8d3bdc775f4edb002fd5ab6b442',
     'site/content/pages/home.png' => '91fd539dc201c963ed263b6d5ec31d7c93ab85a4',
-    'site/content/pages/home.txt' => 'a90fc4decd8d3f9c556ad18f93ffdd09162233bb',
+    'site/content/pages/home.txt' => '35cd5e4eced259fd3bb0ee2fecf56b2029e070e5',
     'site/content/pages/members/page.txt' => '2e218769119dfb36aecc1d4581cbcd4bedf8877f',
     'site/content/pages/search/search.txt' => '627b512074dc28ba2eca9a11cc6be0674bec7745',
     'site/content/pages/studio/showcase.txt' => '355bbeb2a8f7583878721f00075e0b8770583124',
