@@ -1,5 +1,6 @@
 label: Banners
 group: Marketing
+new_label: New banner   # a card on the admin dashboard (station0 ≥ 0.65)
 fields:
   subtitle:
     type: text

@@ -2,7 +2,7 @@ Title: Working in the admin
 Template: topic
 Status: published
 Sort: 15
-Summary: A tour of the admin — sidebar, page tree, the page editor and its right column, ⌘K search, "Used by", edit conflicts, history, your profile and dark mode.
+Summary: A tour of the admin — sidebar, dashboard, page tree, the page editor and its right column, ⌘K search, "Used by", edit conflicts, history, your profile and dark mode.
 Demo: /admin
 ---
 - type: text
@@ -34,6 +34,33 @@ Demo: /admin
 
     ![The Pages screen: the Compact / Detailed view switch in the toolbar, New page on the right; the page tree with status, template and last change columns; streams show a short preview and a Manage stream link](admin-page-tree.webp)
     *The page tree. Guide, Catalog and Blog are streams.*
+
+    ## The dashboard
+
+    The first screen has cards on top and boxes below *(≥ 0.65)*:
+
+    - **Cards** open what editors need most. *New article*, *New product* and
+      *New banner* come from the sections themselves: `NewLabel: New article`
+      in the front matter of a page, `new_label: New banner` in a
+      collection's `_collection.yaml`. Everyone sees only the cards for what
+      they may do.
+    - **Boxes** show *Waiting for review*, *Continue where you left off* (the
+      pages and items you saved last), *Coming up* (what goes live or expires
+      in the next 14 days) and the boxes of plugins, such as *Traffic*.
+
+    **Adjust** lets admins arrange both: drag to reorder, remove, change a
+    box's width, add a link of your own. It works for everyone or for one
+    role, and you choose which roles may keep a version of their own (none at
+    first). *Most read* can be added once per section, for example for the
+    blog — see [Analytics](/guide/analytics). The layout is stored in
+    `site/content/_dashboard.yaml`, so it is versioned with the content; all
+    the options are in `docs/dashboard.md` of station0.
+
+    ![The dashboard: the cards New article, New product and New banner next to the page count, New page and Users; below them the boxes Waiting for review, Continue where you left off, Traffic and Not found (404)](admin-dashboard.webp)
+    *The dashboard of this demo, before anyone adjusts it.*
+
+    ![Adjust: pills for Everyone and each role, the cards and boxes as tiles with a drag handle, arrows, width and a remove button, and the Add action and Add box lists](admin-dashboard-adjust.webp)
+    *Adjust, with a Most read box added for the blog.*
 
     ## The page tree
 

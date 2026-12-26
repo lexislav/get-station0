@@ -49,6 +49,8 @@ options). Options: `clip` (CSS selectors; the shot is their bounding box),
 
 | File | Topic | URL | Setup |
 |---|---|---|---|
+| `admin-dashboard.webp` | admin | `/admin` | two pages saved first, for *Continue where you left off* |
+| `admin-dashboard-adjust.webp` | admin | `/admin/dashboard/edit?for=everyone` | *Most read* added for the blog, not saved |
 | `admin-page-tree.webp` | admin | `/admin/pages` | — |
 | `admin-page-editor.webp` | admin | `/admin/pages/catalog/desk-lamp/edit` | — |
 | `admin-files-used-by.webp` | admin | same | clip `#page-files`, `#used-by` |
