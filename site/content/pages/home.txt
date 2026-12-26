@@ -31,6 +31,17 @@ of the [redirects plugin](/guide/redirects).
 Each page of this demo explains the feature it is built with, and the
 [Guide](/guide) walks through all of them in order.
 
+## Why PHP?
+
+For a site made of content, PHP is still the simplest thing to run. It works on
+ordinary hosting, needs no build step, and keeps your pages, uploads and
+SQLite files on the same disk as the code. Serverless platforms such as Vercel
+don't keep files written at runtime, so there the same site needs a database,
+file storage and often a hosted CMS on top.
+
+Node.js and Next.js are the better choice for an application: a rich
+client-side interface, realtime features, or a team that already works in React.
+
 ## What's where
 
 | Feature | Read about it | See it live |

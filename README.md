@@ -8,6 +8,7 @@ This repository is the **project skeleton**. The CMS itself (`lexislav/station0`
 
 ---
 
+- [Why PHP?](#why-php)
 - [Quick start](#quick-start)
 - [What's inside](#whats-inside)
 - [Content: pages](#content-pages)
@@ -27,6 +28,19 @@ This repository is the **project skeleton**. The CMS itself (`lexislav/station0`
 - [Command line](#command-line)
 - [Deployment](#deployment)
 - [Updating Station0](#updating-station0)
+
+---
+
+## Why PHP?
+
+For a site made of content that editors change, PHP is still the simplest thing to run:
+
+- **Runs on ordinary hosting.** Any host with PHP 8.4.1+ and SQLite will do, from cheap shared hosting to your own server. There is no Node process to keep alive and no platform to be tied to.
+- **No build step.** Edit a template or save a page, reload, and it's live. There is no bundler and no redeploy to fix a typo.
+- **The disk stays.** Station0 keeps content, uploads and SQLite as files next to the code. Serverless platforms such as Vercel don't keep files written at runtime, so the same site there needs a database, file storage and often a hosted CMS, each a separate service.
+- **Little to maintain.** One `composer update`, no `node_modules`. Each request starts clean, so a failed one doesn't take the site down.
+
+**Choose Node.js / Next.js on Vercel or similar instead** when you build an application rather than a site: a rich client-side interface, realtime features, traffic that needs scaling on demand or rendering close to users worldwide, or a team that already works in React. You can still use JavaScript here: add any script or bundled front end to `public/assets/`.
 
 ---
 
