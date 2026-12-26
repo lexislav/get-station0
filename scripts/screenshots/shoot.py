@@ -25,6 +25,8 @@ MAX_W = 1600              # clipped shots are taken at 2× and kept ≤ 1600 px 
 
 # name, topic folder, url, options — see README.md
 SHOTS = [
+    ('admin-dashboard',        'admin',             '/admin', {'do': 'recent', 'wait': 1.5}),
+    ('admin-dashboard-adjust', 'admin',             '/admin/dashboard/edit?for=everyone', {'do': 'adjust', 'clip': ['#dashboard-scopes', '[data-list=actions]', '[data-list=boxes]', '[data-add=boxes]']}),
     ('admin-page-tree',        'admin',             '/admin/pages', {}),
     ('admin-page-editor',      'admin',             '/admin/pages/catalog/desk-lamp/edit', {}),
     ('admin-files-used-by',    'admin',             '/admin/pages/catalog/desk-lamp/edit', {'clip': ['#page-files', '#used-by']}),
@@ -261,6 +263,29 @@ def act(cdp, what, site):
                    " const b = document.querySelector('#save-btn'); b.disabled = false; b.click(); })()" % json.dumps(title))
             cdp.settle()
         cdp.go(cdp.js("document.querySelector('a[href*=\"/history\"]').href"))
+    elif what == 'recent':
+        # Something for "Continue where you left off": two saves without a change of meaning.
+        for path in ('blog/editing-basics', 'catalog/desk-lamp'):
+            cdp.go(f'/admin/pages/{path}/edit')
+            cdp.js("(() => { const b = document.querySelector('#save-btn'); b.disabled = false; b.click(); })()")
+            time.sleep(0.8)
+            cdp.settle()
+        cdp.go('/admin')
+        for _ in range(40):
+            if not cdp.js("!!document.querySelector('.dashboard-widget-body.is-loading')"):
+                break
+            time.sleep(0.25)
+    elif what == 'adjust':
+        # Most read for the blog, added like an admin would; never saved.
+        cdp.js("(() => { const row = document.querySelector('[data-add=boxes]');"
+               " row.querySelector('option[data-box=\"analytics:most-read\"]').selected = true; row.querySelector('button').click();"
+               " const s = document.querySelector('[data-box=\"analytics:most-read\"] [data-setting=stream]'); s.value = '/blog';"
+               " s.dispatchEvent(new Event('change', {bubbles: true})); document.activeElement.blur(); })()")
+        # Leave a few tiles out, so the picture stays short.
+        for box in ('core:drafts', 'core:upcoming', 'redirects:404-trend'):
+            cdp.js("document.querySelector('.dash-tile[data-box=%s] [data-remove]').click()" % json.dumps(box))
+        cdp.js('document.activeElement.blur()')
+        time.sleep(0.4)
     elif what == 'run_task':
         cdp.js("document.querySelector('form[action$=\"/run\"] button[type=submit]').click()")
         cdp.settle()

@@ -384,15 +384,16 @@ if (!class_exists('Station0DemoStats', false)) {
             }
 
             $site = 'https://' . $this->host;
+            // path, misses a day, from / until days ago, referrers, flag, who asked in % (Log's kinds; the rest = people)
             $misses = [
                 // An old shop the catalog replaced: a folder cluster, still in search results and on Pinterest.
-                ['/shop/oak-chair', 2.0, 400, 0, ['https://www.google.com/' => 5, 'https://www.pinterest.com/pin/' => 2, '' => 3]],
-                ['/shop/desk-lamp', 1.4, 400, 0, ['https://www.google.com/' => 5, 'https://www.bing.com/' => 1, '' => 3]],
+                ['/shop/oak-chair', 2.0, 400, 0, ['https://www.google.com/' => 5, 'https://www.pinterest.com/pin/' => 2, '' => 3], '', ['engines' => 25]],
+                ['/shop/desk-lamp', 1.4, 400, 0, ['https://www.google.com/' => 5, 'https://www.bing.com/' => 1, '' => 3], '', ['engines' => 25]],
                 ['/shop/wool-throw', 1.0, 400, 0, ['https://www.pinterest.com/pin/' => 3, '' => 2]],
                 ['/shop/gift-cards', 0.5, 400, 0, ['https://www.google.com/' => 2, '' => 3]],
                 // News posts of the previous site.
-                ['/news/2021/new-studio', 0.4, 400, 0, ['https://www.facebook.com/' => 2, '' => 3]],
-                ['/news/2022/summer-break', 0.3, 400, 0, ['' => 1]],
+                ['/news/2021/new-studio', 0.4, 400, 0, ['https://www.facebook.com/' => 2, '' => 3], '', ['engines' => 40]],
+                ['/news/2022/summer-break', 0.3, 400, 0, ['' => 1], '', ['engines' => 60]],
                 ['/news/2023/hello-again', 0.35, 400, 0, ['https://partner-directory.example/studios' => 2, '' => 3]],
                 // An old blog slug shared on Hacker News; a typo in a link on this very site (recent).
                 ['/blog/hello-world', 0.9, 300, 0, ['https://news.ycombinator.com/item?id=1' => 3, '' => 2]],
@@ -402,10 +403,10 @@ if (!class_exists('Station0DemoStats', false)) {
                 ['/catalog/oak-chiar', 0.2, 120, 0, ['https://www.instagram.com/' => 1, '' => 1]],
                 ['/guide/getting-started', 1.1, 250, 0, ['https://github.com/' => 3, 'https://stackoverflow.com/questions/1' => 2, '' => 2]],
                 // Feed readers and leftovers from the old WordPress site.
-                ['/feed', 1.3, 400, 0, ['' => 1]],
-                ['/rss.xml', 0.6, 400, 0, ['' => 1]],
-                ['/sitemap_index.xml', 0.7, 400, 0, ['' => 1]],
-                ['/backup.zip', 0.25, 150, 0, ['' => 1]],
+                ['/feed', 1.3, 400, 0, ['' => 1], '', ['bots' => 100]],
+                ['/rss.xml', 0.6, 400, 0, ['' => 1], '', ['bots' => 100]],
+                ['/sitemap_index.xml', 0.7, 400, 0, ['' => 1], '', ['engines' => 80, 'bots' => 20]],
+                ['/backup.zip', 0.25, 150, 0, ['' => 1], '', ['bots' => 100]],
                 // Hidden by an editor (Ignore): asked for by phones, nothing to fix.
                 ['/apple-app-site-association', 0.8, 300, 0, ['' => 1], 'ignored'],
                 // Fixed six weeks ago (a redirect rule): history only, counted as "closed" in the trend.
@@ -424,6 +425,9 @@ if (!class_exists('Station0DemoStats', false)) {
             foreach ($misses as $m) {
                 [$path, $rate, $from, $until, $refs] = $m;
                 $flag = $m[5] ?? '';
+                $kinds = ($m[6] ?? []) + ['engines' => 0, 'bots' => 0];
+                $kinds['people'] = 100 - array_sum($kinds);
+                $by = ['people' => 0, 'engines' => 0, 'bots' => 0];
                 $path = mb_strcut(Rules::normalizePath($path), 0, Log::MAX_PATH);
                 if ($log->ignores($path)) {
                     $skipped[] = $path;
@@ -447,12 +451,16 @@ if (!class_exists('Station0DemoStats', false)) {
                 sort($times);
                 $hits = [];
                 foreach ($times as $ts) {
-                    $ref = (string) $this->pick($refs);
+                    $kind = (string) $this->pick(array_filter($kinds));
+                    $by[$kind]++;
+                    $ref = $kind === 'people' ? (string) $this->pick($refs) : '';
                     $ref = $ref === '' ? null : mb_strcut((string) preg_replace('/[?#].*$/s', '', $ref), 0, Log::MAX_PATH);
                     $hits[] = [$ts, $ref];
-                    $daily[date('Y-m-d', $ts)] = ($daily[date('Y-m-d', $ts)] ?? 0) + 1;
+                    $day = date('Y-m-d', $ts);
+                    $daily[$day] ??= ['people' => 0, 'engines' => 0, 'bots' => 0];
+                    $daily[$day][$kind]++;
                 }
-                $rows[] = ['path' => $path, 'hits' => $hits, 'daily' => $daily, 'flag' => $flag];
+                $rows[] = ['path' => $path, 'hits' => $hits, 'daily' => $daily, 'by' => $by, 'flag' => $flag];
             }
 
             ($this->say)('info', sprintf('404 log: %d paths, %d misses → %s', count($rows),
@@ -472,13 +480,13 @@ if (!class_exists('Station0DemoStats', false)) {
                         $pdo->exec('DELETE FROM ' . $table);
                     }
                 }
-                $insLog = $pdo->prepare('INSERT INTO station0_404 (path, hits, first_seen, last_seen, referrer, ignored)
-                    VALUES (?, ?, ?, ?, ?, ?)');
-                $insDay = $pdo->prepare('INSERT INTO station0_404_daily (day, path, hits) VALUES (?, ?, ?)');
+                $insLog = $pdo->prepare('INSERT INTO station0_404 (path, hits, first_seen, last_seen, referrer, ignored, bots, engines)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+                $insDay = $pdo->prepare('INSERT INTO station0_404_daily (day, path, hits, bots, engines) VALUES (?, ?, ?, ?, ?)');
                 $insRef = $pdo->prepare('INSERT INTO station0_404_refs (path, referrer, internal, hits, last_seen) VALUES (?, ?, ?, ?, ?)');
                 foreach ($rows as $r) {
                     foreach ($r['daily'] as $day => $n) {
-                        $insDay->execute([$day, $r['path'], $n]);
+                        $insDay->execute([$day, $r['path'], array_sum($n), $n['bots'], $n['engines']]);
                     }
                     if ($r['flag'] === 'closed') {
                         continue;   // answered since: only its history stays
@@ -496,7 +504,7 @@ if (!class_exists('Station0DemoStats', false)) {
                         }
                     }
                     $insLog->execute([$r['path'], count($r['hits']), date('c', $r['hits'][0][0]),
-                        date('c', end($r['hits'])[0]), $last, $r['flag'] === 'ignored' ? 1 : 0]);
+                        date('c', end($r['hits'])[0]), $last, $r['flag'] === 'ignored' ? 1 : 0, $r['by']['bots'], $r['by']['engines']]);
                     foreach ($refs as $ref => $s) {
                         $insRef->execute([$r['path'], $ref, Log::isInternal($ref, $this->host) ? 1 : 0, $s['hits'], date('c', $s['last'])]);
                     }

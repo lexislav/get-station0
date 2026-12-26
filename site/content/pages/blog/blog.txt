@@ -2,6 +2,7 @@ Title: Blog
 Status: published
 Sort: 40
 AllowedChildTemplates: article, blog-categories
+NewLabel: New article
 ---
 A **stream**: this page says `AllowedChildTemplates: article, blog-categories`,
 so only articles and the [categories page](/blog/categories) can be added

@@ -78,11 +78,16 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     `writable/redirects.sqlite` *(≥ 0.60.19)*, so a burst of bots never
     holds up sign-ins.
 
+    The log opens on the misses of **people** *(≥ 0.65)*. *Search engines*,
+    *Bots* and *All* are one click away, and a line says how many paths are
+    left out. Bots go by what a request says about itself; one that imitates
+    a browser perfectly still counts as a person.
+
     The **Redirects → 404 log** tab *(≥ 0.17.2)* shows:
 
     - **Misses per day** — a chart over 7, 30 or 90 days, each bar split
       into misses still open and those fixed or ignored since, so you see the
-      effect of a new rule.
+      effect of a new rule; search engines and bots are parts of their own.
     - **Every path** with its hits, a 30-day sparkline, *new* / *rising*
       tags and a **suggested target**; *Redirect* adds the rule in one click
       *(≥ 0.10.2)*.
@@ -104,12 +109,13 @@ Summary: The bundled redirects plugin keeps old URLs working — automatically w
     [Analytics](/guide/analytics)): an old `/shop/…` and `/news/…` that
     share a folder, an old blog slug shared on Hacker News, a typo
     `/blog/editing-basic` linked from two pages of this site, feed readers
-    asking for `/feed`, an ignored path and a fixed one in the trend.
+    asking for `/feed` (under *Bots*), search engines still trying the old
+    shop, an ignored path and a fixed one in the trend.
     Scanner probes such as `/wp-login.php` never reach it (`ignore404`).
     `php vendor/bin/console task:run demo-stats --replace` seeds it again;
     wiping the demo empties it.
 
-    ![The 404 log: a Misses per day chart over 30 days, folder clusters for /shop/ and /news/, filters, bulk actions and the paths with hits, sparklines, referrers and suggested targets](redirects-404.webp)
+    ![The 404 log: a Misses per day chart over 30 days, folder clusters for /shop/ and /news/, the People, Search engines, Bots and All pills, filters, bulk actions and the paths with hits, sparklines, referrers and suggested targets](redirects-404.webp)
     *The 404 log with the demo's seeded misses.*
 
     Type a path into the first filter box to see one miss on its own. Here

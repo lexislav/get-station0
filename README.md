@@ -929,6 +929,12 @@ Create users in the admin (*Users*, admins and chief editors) or with `php vendo
 
 ---
 
+### The dashboard *(station0 ≥ 0.65)*
+
+The admin's first screen has cards on top and boxes below. Give a section its own card: `NewLabel: New article` in the front matter of a page (a stream, see `site/content/pages/blog/blog.txt`), or `new_label: New banner` in a collection's `_collection.yaml`. A map (`cs: …`, `en: …`) sets one label per admin language.
+
+Admins arrange cards and boxes with **Adjust**, for everyone or per role, and choose which roles may keep a version of their own (none at first). The layout is stored in `site/content/_dashboard.yaml`; without the file you get the default dashboard. Everyone sees only the cards and boxes for what they may do. If you deploy from Git, remember that *Adjust* on the live site changes that file there. Reference: `vendor/lexislav/station0/docs/dashboard.md`.
+
 ## Members-only access
 
 *(station0 ≥ 0.9)* Off by default. Gate one section or the whole site in `site/config.php`:

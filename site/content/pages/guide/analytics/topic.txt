@@ -84,7 +84,9 @@ Summary: The bundled analytics plugin counts visitors without cookies and withou
       campaigns, devices, browsers, systems and languages. Click any row
       to filter the whole report; **Export CSV** downloads it.
     - The **dashboard** gets a *Traffic* widget: visitors today and this
-      week, a sparkline and the top pages.
+      week, a sparkline and the top pages. *Adjust* on the dashboard adds a
+      **Most read** box *(≥ 0.65)* for one section, such as the blog, or for
+      the whole site — as many as you have sections.
     - Every page's **edit form** gets a *Traffic (30 days)* panel with its
       views, visitors and top sources.
     - `'badges' => true` shows the views next to each page in the tree.

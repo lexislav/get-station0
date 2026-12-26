@@ -2,6 +2,7 @@ Title: Catalog
 Status: published
 Sort: 30
 AllowedChildTemplates: product
+NewLabel: New product
 ChildOrder: custom
 Group: Catalog
 ---

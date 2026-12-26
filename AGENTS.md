@@ -46,6 +46,7 @@ hit counts, *≥ 0.60.19*; before in `db.sqlite`) and
 | `site/content/pages/` | Page tree — one directory per page |
 | `site/content/collections/` | Headless content (no URL) |
 | `site/content/_groups.yaml` | Admin menu tabs: label, icon, roles, order |
+| `site/content/_dashboard.yaml` | Admin dashboard: cards, boxes, per role *(≥ 0.65)* — optional, written by *Adjust* |
 | `site/content/_plugins/<name>.yaml` | Plugin settings saved in the admin *(≥ 0.15.9)* — written by the admin, `site/config.php` wins |
 | `site/templates/<name>.twig` | Page templates (`layout.twig` = base, never a page template) |
 | `site/templates/<name>.blocks.yaml` | Optional manifest per page template: page fields, builder rules |
@@ -105,6 +106,7 @@ Sort: 10                       # order among siblings (ChildOrder: custom)
 AllowedChildTemplates: article # makes it a stream (comma list)
 ChildOrder: date-desc          # order of the children (≥ 0.18): date-desc | date-asc | title-asc | title-desc | custom
 Group: Catalog                 # admin menu tab for this page + subtree
+NewLabel: New article          # card on the admin dashboard that adds a page here (≥ 0.65)
 Roles: chief-editor            # who may open this page + subtree in the admin (≥ 0.26, comma list)
 Access: members                # public | members (see Members-only access)
 Metatitle: …                   # optional <title> override
@@ -537,6 +539,43 @@ fields:
   `app.log` names the file. Check both after editing them by hand. See
   `vendor/lexislav/station0/docs/admin-access.md`.
 
+## Admin dashboard *(≥ 0.65)*
+
+Cards on top, boxes below. A section gives itself a card: `NewLabel: New
+article` in a page's front matter (usually a stream), `new_label: New banner`
+in a `_collection.yaml`; a map gives one per admin language
+(`NewLabel:` / `  cs: Nový článek` / `  en: New article`). When you build a stream
+or a collection editors add to often, set it. `newlabel` is a reserved field name.
+
+Everything else goes in `site/content/_dashboard.yaml`, or admins do it with
+**Adjust** on the dashboard:
+
+```yaml
+actions:                    # exactly these cards, in this order
+  - page: /blog
+  - collection: banners
+  - new-page                # built in: new-page, page-count, users
+  - link: https://example.com/manual
+    label: Manual
+boxes:                      # exactly these boxes, in this order
+  - core:review             # core:review, core:drafts, core:recent, core:upcoming
+  - core:recent
+  - box: analytics:most-read
+    size: third             # third | half | full
+    settings: { stream: /blog, period: 30d, count: 5 }
+  - analytics:traffic
+hidden: ['core:upcoming']   # left out on purpose; a box in neither list is offered as "new"
+roles:
+  contributor: { boxes: ['core:drafts'] }   # for people with this highest role
+may_adjust: [editor]        # roles that may keep a version of their own
+```
+
+No file = the default dashboard. The file only chooses among what each user
+may do; it grants nothing. Moves and renames in the admin rewrite its paths;
+after a move by hand, change them yourself. On a site deployed from Git, *Adjust*
+on the live site changes this file there. See
+`vendor/lexislav/station0/docs/dashboard.md`.
+
 ## Admin roles
 
 `admin` ⊃ `chief-editor` *(≥ 0.25)* ⊃ `editor` ⊃ `contributor` *(≥ 0.52)*,
@@ -746,7 +785,9 @@ move, rules in `site/content/_redirects.yaml` (exact, `{slug}` / `{path*}`
 patterns, regex, 410; `lang:` per language *(≥ 0.11)*), 404 log — with a
 daily trend chart, referrers (links from your own site point to the page to
 fix), folder clusters, bulk "Redirect selected" and CSV export *(≥ 0.17.2)*,
-history kept `logDays` (90). Rule list *(≥ 0.24)*: search, kind filter,
+history kept `logDays` (90). *(≥ 0.65)* The log, its dashboard widget and
+`redirects:404` show the misses of people; search engines and bots have filters
+of their own (`--kind=people|engines|bots|all`). Rule list *(≥ 0.24)*: search, kind filter,
 50 per page, hits + last hit of every rule (`countAll`, default true; *≥ 0.25.2*
 per rule: *Count hits* in the form, `count: false`). A drag & drop move to
 another parent asks the editor whether to add the redirect *(≥ 0.28.1,
@@ -769,7 +810,8 @@ salted hash tells visitors apart within a day). Bots, prefetches,
 `collect: server` (default, no script) | `beacon` (script only — HTML served
 from a CDN / proxy cache) | `both` (+ time on page); the script comes through
 `{{ head_tags() }}`. Admin **Tools → Traffic** (periods with comparison,
-click-to-filter, CSV), a "Traffic" dashboard widget, a "Traffic (30 days)"
+click-to-filter, CSV), a "Traffic" dashboard widget, a *Most read* box per
+section *(≥ 0.65, added with Adjust)*, a "Traffic (30 days)"
 panel on the page form, optional tree badges (`badges: true`). Data in
 `writable/analytics.sqlite` (raw hits `rawDays` 30, daily rollups
 `retentionMonths` 25); console `analytics:rollup|stats|export|purge`. When
@@ -940,6 +982,7 @@ For a WordPress move, redirect `/feed` to the new feed with a rule. See
 - `vendor/lexislav/station0/docs/multilingual.md` — languages, translations, slugs.
 - `vendor/lexislav/station0/docs/media.md` — uploads, limits, the image field, shrinking, `_media.yaml`.
 - `vendor/lexislav/station0/docs/admin-access.md` — roles, contributors and review, two-factor sign-in, trusted devices.
+- `vendor/lexislav/station0/docs/dashboard.md` — dashboard cards, boxes, *Adjust* *(≥ 0.65)*.
 - `vendor/lexislav/station0/docs/content-history.md` — previous versions: what makes one, restoring, storage *(≥ 0.61)*.
 - `vendor/lexislav/station0/docs/content-query.md` — `pages()`, `where`, facets, relations.
 - `vendor/lexislav/station0/docs/search.md` — full-text search, the search log.
