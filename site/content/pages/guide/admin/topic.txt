@@ -151,7 +151,8 @@ Demo: /admin
     Every save that changes the text of a page or a collection item keeps
     the version it replaced *(≥ 0.61)*. **History** at the end of the right
     column lists them with author and time and compares each with the
-    current text, field by field. *Restore this version* brings the text
+    current text, field by field; of a changed block you see only the
+    fields that changed *(≥ 0.66)*. *Restore this version* brings the text
     back; *Open in the form* lets you adjust it first. A restore is an
     ordinary save, so you can undo it the same way.
 
