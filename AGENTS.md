@@ -609,8 +609,8 @@ edit them by hand, and don't name a template `pending`.
 
 Content history *(≥ 0.61)*: every save that changes the text of a page or
 item keeps the version it replaced — *History* on the edit form compares
-and restores (never status, dates, address, template or order; a restore can
-be undone the same way). On by default, 20 versions per entry and language:
+field by field, inside blocks too *(≥ 0.66)*, and restores (never status,
+dates, address, template or order; a restore can be undone the same way). On by default, 20 versions per entry and language:
 `"history" => ["keep" => 20]` in `site/config.php`, `false` = off. A save that
 changes nothing makes no version. Tasks saving through the repositories are
 recorded; a file edited by hand only with the next save that changes it — for
