@@ -33,6 +33,7 @@ Demo: /members
       Create one in the admin (*Users*) or with
       `php vendor/bin/console user:create jane jane@example.com member`.
       How members differ from admins and editors: [Users and roles](/guide/users-and-roles).
+    - A member can delete their own account at `/login` *(≥ 0.68)*.
     - A signed-in admin or editor — that's why you can open
       [/members](/members) now.
     - A visitor with a **guest pass** granted by a [site action](/guide/forms)
