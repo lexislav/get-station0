@@ -43,7 +43,8 @@ Summary: Who can do what in the admin. Five fixed roles — admin, chief editor,
     | [Redirects](/guide/redirects): exact rules | ✓ | ✓ | ✓ | — | — |
     | Redirects: patterns, regexes, `force` rules; clear the 404 log | ✓ | ✓ | — | — | — |
     | Clear the search log | ✓ | ✓ | — | — | — |
-    | **Users**: list, create, delete | ✓ | ✓ ² | — | — | — |
+    | **Users**: list, create, edit, suspend, delete | ✓ | ✓ ² | — | — | — |
+    | Sign in as another user | ✓ | — | — | — | — |
     | **Settings** (site info, versions, templates, plugin settings, test e-mail) | ✓ | — | — | — | — |
     | See members-only pages on the site | ✓ | ✓ | ✓ | ✓ | ✓ |
 
@@ -126,9 +127,6 @@ Summary: Who can do what in the admin. Five fixed roles — admin, chief editor,
       editor publishes directly; proposed changes to live content *(≥ 0.57)*
       are for contributors too.
     - **No custom roles**, and an account has exactly one role.
-    - **No editing of an account** in the admin: you can create and delete
-      users, not change their e-mail or role. To change a role, delete the
-      account and create it again.
     - **No history of who changed what** in the admin. Content is plain
       files — keep it in Git to get history and blame.
 
@@ -152,11 +150,20 @@ Summary: Who can do what in the admin. Five fixed roles — admin, chief editor,
 
       The role defaults to `editor`. The command asks for the password
       (at least 8 characters).
+    - **Changing an account** *(≥ 0.68)*: a name in *Users* opens it. Change
+      the name, e-mail or role there, or **suspend** it: the account keeps
+      everything it wrote but can't sign in anywhere until you restore
+      access (console: `user:suspend`, `user:restore`). Delete only what
+      should never come back.
+    - **Sign in as** *(≥ 0.68)*: an admin can continue as another user, to
+      see the admin as an editor does or the site as a member does. What you
+      save is saved under their name; a bar on top leads back to your
+      account. Other admins, passwords and profiles stay closed.
     - **Passwords:** *Forgot password* on the admin login page sends a reset
       link (needs `MAIL_*` in `.env` — *Site Settings → E-mail* sends a
       test), or
       `php vendor/bin/console user:reset-password ada@example.com`. Members
-      change theirs at `/login`. In *Users*, *send link* mails an account a
+      change theirs at `/login`. In *Users*, *Send link* on an account mails an account a
       one-time link (reset for admin accounts, sign-in for members), and a
       new account can get an invitation instead of a password.
       `MAIL_TRANSPORT=log` in `.env` writes such mail to
@@ -165,7 +172,7 @@ Summary: Who can do what in the admin. Five fixed roles — admin, chief editor,
       code from an authenticator app (QR code + six one-time recovery
       codes). `ADMIN_REQUIRE_2FA=true` (or `admin,chief-editor`) in the
       production `.env` makes it mandatory there; local copies stay optional. Lost phone and
-      codes: *reset 2FA* in *Users*, or
+      codes: turn it off on the account's screen in *Users*, or
       `php vendor/bin/console user:2fa-reset ada`. The secrets are stored
       encrypted with `TWO_FACTOR_KEY` from `.env`, else
       `writable/2fa.key` — move the key with the site *(≥ 0.42)*. The
@@ -175,8 +182,8 @@ Summary: Who can do what in the admin. Five fixed roles — admin, chief editor,
       the password only (`"admin" => ["trustDays" => 30]`, 0 = off); the
       profile lists trusted browsers with *Forget* *(≥ 0.44)*. Reference:
       `vendor/lexislav/station0/docs/admin-access.md`.
-    - **Safety nets:** you can't delete your own account, nor the last
-      admin. Deleting a member ends their sign-ins on the next request.
+    - **Safety nets:** you can't suspend or delete your own account, nor the
+      last admin. Both end the account's sign-ins with its next request.
 
     ## Try it
 

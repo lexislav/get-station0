@@ -618,11 +618,22 @@ hand edits rely on Git. Stored in `writable/history/`: back it up, keep it on
 deploys, don't edit it. Deleting a page deletes its history; images have
 none. See `vendor/lexislav/station0/docs/content-history.md`.
 
+Accounts *(≥ 0.68)*: a name in *Users* opens the account — name, e-mail, role,
+**suspend** / restore (no sign-in anywhere, nothing deleted; console
+`user:suspend|user:restore <user>`), delete. Prefer suspending. An admin can
+**sign in as** another user (never another admin): the admin as an editor, or the
+site as a member for up to an hour; what is saved is saved under that user's
+name. In a site action or template such a member visit is
+`$ctx->visitor()->isImpersonated()` / `visitor.impersonated`. Event
+`user.deleted` (`user_id`, `email`, `username`, `roles`, `by`): when a site keeps
+data about people (form entries…), add a task that erases it. See
+`vendor/lexislav/station0/docs/admin-access.md` → "Managing accounts".
+
 Two-factor sign-in *(≥ 0.41)*: each admin account can add an
 authenticator-app code (TOTP) on its profile, with one-time recovery codes.
 `ADMIN_REQUIRE_2FA=true` (or roles: `admin,chief-editor`) in the production
 `.env` makes it mandatory (`"admin" => ["require2fa" => …]` in `site/config.php`) (those accounts reach only their profile until it's on). A locked-out
-user: *reset 2FA* on the *Users* screen, or
+user: *Two-factor sign-in → Turn off* on the account's screen in *Users*, or
 `php vendor/bin/console user:2fa-reset <user>`. Accounts with 2FA can't sign in
 at the public `loginPath` (`login.error` = `two_factor`). *(≥ 0.42)* The
 secrets are stored encrypted: key `TWO_FACTOR_KEY` in `.env`, else
@@ -654,6 +665,10 @@ Per page / section: `Access: members` or `Access: public` in front matter
 `staff`, `label`, `email`) and `access` (`loginPath`, `logoutPath`, …).
 Sign-out is a POST with the `csrf` fields. Member accounts:
 `php vendor/bin/console user:create <user> <email> member`.
+*(≥ 0.68)* Members delete their own account with a POST to `access.deletePath`;
+`login.twig` shows the form when `login.canDelete` (password field when
+`login.deleteNeedsPassword`). A site made earlier copies the form and the new
+`login.error` / `login.notice` texts from the skeleton's `login.twig`.
 
 ## Site actions — handling forms *(≥ 0.9)*
 

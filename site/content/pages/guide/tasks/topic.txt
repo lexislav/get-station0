@@ -52,7 +52,8 @@ Summary: Your own scripts — imports, exports, reports — run from the admin o
     saves* to see the run. `$task->event('path')` tells it which page.
 
     Events: `page.saved`, `page.moved`, `page.deleted`,
-    `collection.item.saved`, `collection.item.deleted`; the part after `:`
+    `collection.item.saved`, `collection.item.deleted`, `user.deleted`
+    *(≥ 0.68)*; the part after `:`
     filters by path prefix or collection name. `visibility.changed`
     *(≥ 0.15.6)* fires on the first request after a `PublishAt` / `ExpireAt`
     passed; `$task->event('pages')` and `$task->event('items')` list what
