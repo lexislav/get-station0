@@ -963,6 +963,14 @@ For a WordPress move, redirect `/feed` to the new feed with a rule. See
   working file locks. `writable/db.sqlite` (accounts) is only checked, never
   repaired: back it up. Check every database with `sqlite:check` or in the
   admin at *Settings → Databases*.
+  *(≥ 0.68.1)* While other processes still write to the file, or on network
+  storage, the repair pauses the writes for a minute or more (views, misses and
+  searches of that time are not counted) and the next write does it. A repair
+  that fails comes back after 5 and 30 minutes; after the third failure nothing is
+  written for up to 24 hours, and the admin and `app.log` say so. By hand: pause
+  the writes, download the file, `php vendor/bin/console sqlite:repair
+  <copy.sqlite>` (it refuses the site's own files), upload — steps in
+  `vendor/lexislav/station0/docs/analytics.md` → "Repair by hand".
 - **Links:** build them with `url(page)` — every page has one canonical URL
   (lower-case, no trailing slash) and other spellings cost a 301 *(≥ 0.15.4)*.
 - **Forms and caching:** printing `csrf.name` / `csrf.value` starts a session
