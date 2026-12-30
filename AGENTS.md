@@ -42,7 +42,7 @@ hit counts, *≥ 0.60.19*; before in `db.sqlite`) and
 | Path | What |
 |---|---|
 | `site/config.php` | Config factory `fn($station0Root, $siteRoot, $projectRoot): array` — name, timezone, paths, `access`, `thumbs`, `tasks`, `plugins`, mail |
-| `.env` | `BASE_URL`, `DEBUG`, `ADMIN_PATH`, `HTTPS`, `ADMIN_LOCALE` (`en`/`cs`), `TIMEZONE`, `MAIL_*` (SMTP when `MAIL_HOST` ≠ localhost or `MAIL_USERNAME` set, else PHP `mail()`; `MAIL_TRANSPORT=log` = to `writable/logs/mail.log`, *≥ 0.28*; test: admin *Settings → E-mail* or `console mail:test <email>`, *≥ 0.36*), `TASKS_*` |
+| `.env` | `BASE_URL`, `DEBUG`, `ADMIN_PATH`, `HTTPS`, `ADMIN_LOCALE` (`en`/`cs`), `TIMEZONE`, `MAIL_*` (SMTP when `MAIL_HOST` ≠ localhost or `MAIL_USERNAME` set, else PHP `mail()`; `MAIL_HOST` may be empty for `mail()`, *≥ 0.68.3*; `MAIL_TRANSPORT=log` = to `writable/logs/mail.log`, *≥ 0.28*; test: admin *Settings → E-mail* or `console mail:test <email>`, *≥ 0.36*), `TASKS_*` |
 | `site/content/pages/` | Page tree — one directory per page |
 | `site/content/collections/` | Headless content (no URL) |
 | `site/content/_groups.yaml` | Admin menu tabs: label, icon, roles, order |
@@ -767,6 +767,9 @@ Keep `{{ head_tags() }}` in the `<head>` of `layout.twig` *(≥ 0.14)*: plugins
 print their tags there (empty without them). Plugins may add their own field
 sections to the page form, stored in front matter under their prefix
 (`Seo_description`); don't name template page fields with a plugin prefix.
+Such a section stands on the *SEO & sharing* tab unless the plugin places it
+elsewhere *(≥ 0.68.4)*: `pageFields(…, placement: 'meta')` = right column,
+`'content'` = first content tab (older versions skip a plugin that uses it).
 A plugin can also prefill a template's own page field on the form of a **new**
 page, depending on who is signed in *(≥ 0.67, `Registrar::fieldDefault()`)*,
 e.g. the editor's author page; for the same value for everybody use the
