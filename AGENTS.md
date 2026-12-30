@@ -746,6 +746,11 @@ Keep `{{ head_tags() }}` in the `<head>` of `layout.twig` *(≥ 0.14)*: plugins
 print their tags there (empty without them). Plugins may add their own field
 sections to the page form, stored in front matter under their prefix
 (`Seo_description`); don't name template page fields with a plugin prefix.
+A plugin can also prefill a template's own page field on the form of a **new**
+page, depending on who is signed in *(≥ 0.67, `Registrar::fieldDefault()`)*,
+e.g. the editor's author page; for the same value for everybody use the
+field's `default`. See `vendor/lexislav/station0/docs/plugins.md` → "Field
+defaults".
 
 Admin CSP *(≥ 0.27)*: the admin runs inline scripts only with the request's
 nonce (`script-src 'self' 'nonce-…'`). A third-party plugin's admin
