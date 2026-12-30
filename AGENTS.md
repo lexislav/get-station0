@@ -669,6 +669,12 @@ Sign-out is a POST with the `csrf` fields. Member accounts:
 `login.twig` shows the form when `login.canDelete` (password field when
 `login.deleteNeedsPassword`). A site made earlier copies the form and the new
 `login.error` / `login.notice` texts from the skeleton's `login.twig`.
+*(≥ 0.68.2)* They change their own e-mail address the same way
+(`access.emailPath`, `login.canChangeEmail`, `login.emailNeedsPassword`): the new
+address gets a link to a page with a confirm button, the old one a notice. Copy
+**both** the form and the `login.confirmEmail` part; without the second the link
+opens a page with nothing to confirm. Own mail texts:
+`site/templates/emails/email-change.twig`, `email-changed.twig`.
 
 ## Site actions — handling forms *(≥ 0.9)*
 

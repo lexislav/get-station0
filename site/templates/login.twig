@@ -2,7 +2,8 @@
   Member sign-in page at access.loginPath (/login), see site/config.php.
   Station0 handles the POSTs; this template gets `login`:
   error, notice, email, next, retryAfter, canDelete, deleteNeedsPassword,
-  paths (login, link, password, logout, delete).
+  canChangeEmail, emailNeedsPassword, confirmEmail (email, selector, token),
+  paths (login, link, password, logout, delete, email, emailConfirm).
 #}
 {% extends 'layout.twig' %}
 
@@ -19,22 +20,39 @@
     delete_password: 'Wrong password. The account was not deleted.',
     delete_unconfirmed: 'Tick the box to confirm.',
     delete_staff: 'This account also enters the admin. Ask an administrator to delete it.',
-    impersonated: 'You are signed in as this member. Only they can change the password or delete the account.',
+    impersonated: 'You are signed in as this member. Only they can change the password or address, or delete the account.',
+    email_invalid: 'Enter a valid e-mail address.',
+    email_same: 'That is already your address.',
+    email_password: 'Wrong password. The address was not changed.',
+    email_staff: 'This account also enters the admin. An administrator changes its address there.',
+    email_link_invalid: 'The confirmation link is invalid, expired or already used. The address was not changed.',
 } %}
 {% set notices = {
     link_sent: 'If that address belongs to a member, a sign-in link is on its way.',
     password_set: 'Your password has been changed.',
     signed_out: 'You are signed out.',
     account_deleted: 'Your account has been deleted.',
+    email_link_sent: 'If the new address can be used, a confirmation link is on its way to it. Your address changes once you confirm it there.',
+    email_changed: 'Your e-mail address has been changed.',
 } %}
 
 {% block body %}
 <article class="narrow">
-    <h1>Sign in</h1>
+    <h1>{{ login.confirmEmail ?? visitor.member ? 'Your account' : 'Sign in' }}</h1>
     {% if login.error %}<p class="notice notice--error">{{ errors[login.error] ?? login.error }}</p>{% endif %}
     {% if login.notice %}<p class="notice notice--ok">{{ notices[login.notice] ?? login.notice }}</p>{% endif %}
 
-    {% if visitor.member %}
+    {% if login.confirmEmail ?? null %}
+        <form class="form" method="post" action="{{ login.paths.emailConfirm }}">
+            <input type="hidden" name="{{ csrf.nameKey }}" value="{{ csrf.name }}">
+            <input type="hidden" name="{{ csrf.valueKey }}" value="{{ csrf.value }}">
+            <input type="hidden" name="selector" value="{{ login.confirmEmail.selector }}">
+            <input type="hidden" name="token" value="{{ login.confirmEmail.token }}">
+            <h2>Confirm the new address</h2>
+            <p>From now on you will sign in with <strong>{{ login.confirmEmail.email }}</strong>.</p>
+            <button type="submit">Confirm the change</button>
+        </form>
+    {% elseif visitor.member %}
         <p>You are signed in as <strong>{{ visitor.label }}</strong>. Go to the <a href="{{ url('/members') }}">members area</a>.</p>
         {% if not visitor.staff %}
         <form class="form" method="post" action="{{ login.paths.password }}">
@@ -44,6 +62,20 @@
             <label>New password <input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
             <label>Repeat it <input type="password" name="password_confirm" minlength="8" required autocomplete="new-password"></label>
             <button type="submit">Change password</button>
+        </form>
+        {% endif %}
+        {% if login.canChangeEmail ?? false %}
+        <form class="form" method="post" action="{{ login.paths.email }}">
+            <input type="hidden" name="{{ csrf.nameKey }}" value="{{ csrf.name }}">
+            <input type="hidden" name="{{ csrf.valueKey }}" value="{{ csrf.value }}">
+            <h2>Change e-mail address</h2>
+            <p class="muted">Your address now: {{ visitor.email }}. The new one gets a link to confirm the change.</p>
+            <label>New address <input type="email" name="email" maxlength="249" required autocomplete="email"></label>
+            {% if login.emailNeedsPassword %}
+            <label>Password <input type="password" name="password" required autocomplete="current-password"></label>
+            <p class="muted">No password? Sign out, get a new sign-in link and come back here within 20 minutes.</p>
+            {% endif %}
+            <button type="submit">Send confirmation link</button>
         </form>
         {% endif %}
         {% if login.canDelete ?? false %}
