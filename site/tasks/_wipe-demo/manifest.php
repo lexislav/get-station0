@@ -64,7 +64,7 @@ return [
     'site/content/pages/guide/analytics/topic.txt' => 'cd48644ad04774950180fe279f0562d64bd76dae',
     'site/content/pages/guide/collections/collections-list.webp' => 'c130ab93938aef5f02513d8ba3efcb3eb44eafc9',
     'site/content/pages/guide/collections/topic.txt' => '6035814e0e4a02b704548c684d53ee349f194d7f',
-    'site/content/pages/guide/console/topic.txt' => '5aade1c297c8b531741bde0e3f4806c3c0fcee91',
+    'site/content/pages/guide/console/topic.txt' => 'e60bb8d666c94a9d7044e8a168d415fb175b0abd',
     'site/content/pages/guide/editor-layout/editor-layout-add-block.webp' => 'e9ac08dfc35c1d057594732592cde0bf1d7cca45',
     'site/content/pages/guide/editor-layout/editor-layout-details.webp' => '771732e411be46ad1b999920faa92b59d284ea18',
     'site/content/pages/guide/editor-layout/editor-layout-person.webp' => '99ddcd5808c2300eb162dcaeb9c6b4043be4eaa5',

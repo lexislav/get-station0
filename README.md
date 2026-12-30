@@ -1049,7 +1049,7 @@ payload.
 | `TIMEZONE` | `Europe/Prague` | Site timezone for `PublishAt`, `ExpireAt` and other front-matter dates |
 | `ADMIN_BLOCK_COLLAPSE` | `remember` | Initial block state in the editor: `remember`, `expanded`, `collapsed` |
 | `SITE_PATH` | `./site` | Move `site/` elsewhere (absolute path) |
-| `MAIL_*` | | SMTP for password resets, member sign-in links, links sent from *Users* and your own actions' e-mail; `MAIL_TRANSPORT=log` writes mail to `writable/logs/mail.log` instead (development, *station0 ≥ 0.28*). Without SMTP (`MAIL_HOST=localhost`, no `MAIL_USERNAME`) mail goes through PHP `mail()`; `MAIL_FROM` must be a real address. *Site Settings → E-mail* shows the way mail is sent and sends a test e-mail, also `console mail:test <email>` (*station0 ≥ 0.36*) |
+| `MAIL_*` | | SMTP for password resets, member sign-in links, links sent from *Users* and your own actions' e-mail; `MAIL_TRANSPORT=log` writes mail to `writable/logs/mail.log` instead (development, *station0 ≥ 0.28*). Without SMTP (`MAIL_HOST=localhost`, or empty with *station0 ≥ 0.68.3*, and no `MAIL_USERNAME`) mail goes through PHP `mail()`; `MAIL_FROM` must be a real address. *Site Settings → E-mail* shows the way mail is sent and sends a test e-mail, also `console mail:test <email>` (*station0 ≥ 0.36*) |
 | `ADMIN_REQUIRE_2FA` | | `true` or a list of roles (`admin,chief-editor`): two-factor sign-in is mandatory for them — set it in production only *(station0 ≥ 0.41)* |
 | `TWO_FACTOR_KEY` | | Key of the encrypted 2FA secrets; unset = `writable/2fa.key`, generated *(station0 ≥ 0.42)* |
 | `TASKS_RUNNER` | `auto` | How site tasks run in the background: `auto`, `spawn`, `fastcgi`, `inline` |

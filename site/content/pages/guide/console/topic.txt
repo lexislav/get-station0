@@ -77,9 +77,9 @@ Summary: Everything you can do from the terminal — run it from the project roo
     (two-factor sign-in). Errors are logged to `writable/logs/app.log`.
 
     Mail goes through SMTP once `MAIL_HOST` (not `localhost`) or
-    `MAIL_USERNAME` is set, otherwise through PHP `mail()`; a failing SMTP
-    server is not retried with `mail()`. `MAIL_FROM` has to be a real
-    address. *Site Settings → E-mail* shows which way is used and sends a
+    `MAIL_USERNAME` is set, otherwise through PHP `mail()`
+    (`MAIL_HOST` may then be empty too *(≥ 0.68.3)*); a failing SMTP server is
+    not retried with `mail()`. `MAIL_FROM` has to be a real address. *Site Settings → E-mail* shows which way is used and sends a
     test e-mail — on failure with the SMTP server's answer *(≥ 0.36)*.
 
     ## Updating Station0
