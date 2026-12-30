@@ -90,7 +90,7 @@ return [
     'site/content/pages/guide/queries/queries-used-by.webp' => '66bd82ed683666efd9ada834ab7429a25f708fd8',
     'site/content/pages/guide/queries/topic.txt' => 'dcfcb2691b67d08d1a10ae9fe4fc3e070a976a59',
     'site/content/pages/guide/redirects/redirects-404-path.webp' => '3447e25f139a4079a198a88fc3d322ee8a9fd745',
-    'site/content/pages/guide/redirects/redirects-404.webp' => '307a927a3fba63852c44e3581c86c8b0d1316bf6',
+    'site/content/pages/guide/redirects/redirects-404.webp' => 'cbe0a064a7804b9827f2a6060d481fb86a7173cd',
     'site/content/pages/guide/redirects/redirects-rule-form.webp' => 'a7d191e894d01578d00b128b792e0ac7f88d00c8',
     'site/content/pages/guide/redirects/redirects-rules.webp' => '3d74d802241e4cf093a5f395b04417650b760957',
     'site/content/pages/guide/redirects/topic.txt' => '816f23b0b80fba783722e6f60470d6fdac86abd9',
